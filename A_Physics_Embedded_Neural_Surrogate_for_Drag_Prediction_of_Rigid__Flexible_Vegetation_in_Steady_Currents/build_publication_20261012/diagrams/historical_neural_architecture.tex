@@ -1,0 +1,39 @@
+\documentclass[border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,txfonts,tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\begin{document}
+\begin{minipage}{183.462mm}
+\centering
+\begin{tikzpicture}[
+  x=1mm,y=1mm,
+  block/.style={draw=black,line width=0.6pt,rounded corners=1.5pt,
+    fill=white,minimum height=15mm,inner xsep=1.7mm,inner ysep=1.5mm,
+    align=center,font=\fontsize{8.5}{10}\selectfont},
+  phys/.style={block,fill=gray!8},
+  learn/.style={block,fill=gray!4},
+  arr/.style={-{Latex[length=1.8mm,width=1.2mm]},line width=0.6pt},
+  note/.style={font=\fontsize{8.5}{10}\selectfont,align=left}
+]
+\node[block,text width=22mm] (raw) at (13,0) {17 raw variables};
+\node[block,text width=27mm] (feat) at (46,0) {23 engineered\\features};
+\node[learn,text width=28mm] (enc) at (82,0) {Encoder\\$256\times5\rightarrow10$};
+\node[learn,text width=31mm] (param) at (55,-25) {Parameter network\\6 effective parameters};
+\node[phys,text width=32mm] (beam) at (97,-25) {Five-mode beam\\10 FSI iterations};
+\node[phys,text width=28mm] (fphys) at (137,-25) {$F_{\mathrm{physics}}$\\stem + leaves};
+\node[learn,text width=33mm] (res) at (137,0) {Bounded residual\\$\left|F_r/F_p\right|\leq0.13$};
+\node[block,text width=18mm] (out) at (171,-25) {$F_{\mathrm{pred}}$};
+\draw[arr] (raw) -- (feat);
+\draw[arr] (feat) -- (enc);
+\draw[arr] (feat.south) -- (46,-12) -- (32,-12) -- (32,-25) -- (param.west);
+\draw[arr] (param) -- (beam);
+\draw[arr] (beam) -- (fphys);
+\draw[arr] (enc) -- (res);
+\draw[arr] (fphys) -- (out);
+\draw[arr] (res) -| (out);
+\draw[arr,dashed] (fphys.north) -- node[right,font=\fontsize{8.5}{10}\selectfont]{detached scale} (res.south);
+\node[note,anchor=west] at (0,-43) {Historical comparator; the detached scale carries no force-error gradient into the physical branch.};
+\end{tikzpicture}
+\par\vspace{3mm}{\fontsize{8.5}{10}\selectfont Historical beam normalization is inconsistent (manuscript Appendix B.2); no corrected or protocol-matched neural experiment is claimed.\par}
+\end{minipage}
+\end{document}

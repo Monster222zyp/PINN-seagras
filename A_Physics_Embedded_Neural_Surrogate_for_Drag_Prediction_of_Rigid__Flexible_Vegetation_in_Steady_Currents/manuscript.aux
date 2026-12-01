@@ -1,0 +1,154 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\emailauthor{liruipeng@westlake.edu.cn}{Ruipeng Li}
+\emailauthor{fandixia@westlake.edu.cn}{Dixia Fan}
+\Newlabel{cor1}{1}
+\citation{Vogel1984,Alben2002,Gosselin2010,deLangre2008}
+\citation{Raissi2019,Karniadakis2021}
+\citation{Karpatne2017}
+\Newlabel{affil1}{a}
+\Newlabel{affil2}{b}
+\Newlabel{affil3}{c}
+\Newlabel{affil4}{d}
+\Newlabel{affil5}{e}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.7}\protected@file@percent }
+\newlabel{sec:introduction}{{1}{1}{Introduction}{section.7}{}}
+\citation{ZhuPrevious}
+\citation{ZhuPrevious}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Experimental basis and problem definition}{2}{section.13}\protected@file@percent }
+\newlabel{sec:problem}{{2}{2}{Experimental basis and problem definition}{section.13}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Rigid--flexible vegetation model}{2}{subsection.14}\protected@file@percent }
+\newlabel{eq:force_decomp}{{1}{2}{Rigid--flexible vegetation model}{equation.15}{}}
+\newlabel{eq:stem_drag}{{2}{2}{Rigid--flexible vegetation model}{equation.16}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Experimental matrix used in the present study.}}{2}{table.20}\protected@file@percent }
+\newlabel{tab:dataset}{{1}{2}{Experimental matrix used in the present study}{table.20}{}}
+\newlabel{eq:moment}{{3}{2}{Rigid--flexible vegetation model}{equation.17}{}}
+\newlabel{eq:dimensionless}{{4}{2}{Rigid--flexible vegetation model}{equation.18}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Experimental matrix and synthetic training samples}{2}{subsection.19}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Physics-structured modular surrogate}{3}{section.21}\protected@file@percent }
+\newlabel{sec:method}{{3}{3}{Physics-structured modular surrogate}{section.21}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Modular solver-response learning}{3}{subsection.22}\protected@file@percent }
+\newlabel{sec:modular}{{3.1}{3}{Modular solver-response learning}{subsection.22}{}}
+\newlabel{eq:modular_scale}{{5}{3}{Modular solver-response learning}{equation.23}{}}
+\newlabel{eq:modular_coordinates}{{6}{3}{Modular solver-response learning}{equation.24}{}}
+\newlabel{eq:modular_shield}{{7}{3}{Modular solver-response learning}{equation.25}{}}
+\newlabel{eq:modular_assembly}{{8}{3}{Modular solver-response learning}{equation.26}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Source-fitted experimental correction}{3}{subsection.27}\protected@file@percent }
+\newlabel{sec:correction}{{3.2}{3}{Source-fitted experimental correction}{subsection.27}{}}
+\newlabel{eq:modular_gain}{{9}{3}{Source-fitted experimental correction}{equation.28}{}}
+\newlabel{eq:gain_fit}{{10}{3}{Source-fitted experimental correction}{equation.29}{}}
+\newlabel{eq:modular_mix}{{11}{3}{Source-fitted experimental correction}{equation.30}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Training-only model selection and inference}{3}{subsection.31}\protected@file@percent }
+\newlabel{sec:selection}{{3.3}{3}{Training-only model selection and inference}{subsection.31}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Historical neural comparator}{4}{subsection.33}\protected@file@percent }
+\newlabel{sec:neural}{{3.4}{4}{Historical neural comparator}{subsection.33}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5}Independent latent-closure follow-up}{4}{subsection.34}\protected@file@percent }
+\newlabel{sec:latent_followup_method}{{3.5}{4}{Independent latent-closure follow-up}{subsection.34}{}}
+\newlabel{eq:latent_multiplier}{{12}{4}{Independent latent-closure follow-up}{equation.35}{}}
+\newlabel{eq:angle_invariants}{{13}{4}{Independent latent-closure follow-up}{equation.36}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Evaluation protocol}{4}{section.37}\protected@file@percent }
+\newlabel{sec:protocol}{{4}{4}{Evaluation protocol}{section.37}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Cross-material transfer and eight-anchor calibration}{4}{subsection.38}\protected@file@percent }
+\newlabel{sec:transfer_protocol}{{4.1}{4}{Cross-material transfer and eight-anchor calibration}{subsection.38}{}}
+\newlabel{eq:anchor_gain}{{14}{4}{Cross-material transfer and eight-anchor calibration}{equation.39}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Modular surrogate for drag prediction. Source and synthetic solver labels train angle-specific RBFs. Source data determine the gain, and out-of-fold (OOF) errors select the teacher and blend. Predicted force ratios and tip angles enter the fixed physical assembly to give $A$, followed by the corrected force $p$. Here $Q$ is the column-force scale, $S_c$ is the shielding factor and $G_g$ is the stiffness-dependent gain for geometry $g$. Eight target measurements optionally fit four nonnegative output scales after the source model is frozen. Solid arrows indicate inference; dashed arrows indicate fitting or selection. Target solver labels are excluded, and inference requires no MATLAB execution.}}{5}{figure.32}\protected@file@percent }
+\newlabel{fig:modular_architecture}{{1}{5}{Modular surrogate for drag prediction. Source and synthetic solver labels train angle-specific RBFs. Source data determine the gain, and out-of-fold (OOF) errors select the teacher and blend. Predicted force ratios and tip angles enter the fixed physical assembly to give $A$, followed by the corrected force $p$. Here $Q$ is the column-force scale, $S_c$ is the shielding factor and $G_g$ is the stiffness-dependent gain for geometry $g$. Eight target measurements optionally fit four nonnegative output scales after the source model is frozen. Solid arrows indicate inference; dashed arrows indicate fitting or selection. Target solver labels are excluded, and inference requires no MATLAB execution}{figure.32}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Conventional splits across all three materials}{5}{subsection.40}\protected@file@percent }
+\newlabel{sec:normal_protocol}{{4.2}{5}{Conventional splits across all three materials}{subsection.40}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Representation and synthetic-data ablations}{5}{subsection.41}\protected@file@percent }
+\newlabel{sec:ablation_protocol}{{4.3}{5}{Representation and synthetic-data ablations}{subsection.41}{}}
+\newlabel{eq:total_scale}{{15}{5}{Representation and synthetic-data ablations}{equation.42}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Sensitivity to more flexible source corrections}{6}{subsection.43}\protected@file@percent }
+\newlabel{sec:robust_protocol}{{4.4}{6}{Sensitivity to more flexible source corrections}{subsection.43}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Metrics, baseline, and implementation checks}{6}{subsection.44}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Results}{6}{section.48}\protected@file@percent }
+\newlabel{sec:results}{{5}{6}{Results}{section.48}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Cross-material transfer}{6}{subsection.49}\protected@file@percent }
+\newlabel{sec:transfer_results}{{5.1}{6}{Cross-material transfer}{subsection.49}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Solver-embedded latent-closure follow-up}{6}{subsection.52}\protected@file@percent }
+\newlabel{sec:latent_followup_results}{{5.2}{6}{Solver-embedded latent-closure follow-up}{subsection.52}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Exploratory cross-material transfer to Rguijiao on the common non-anchor target subset and the separate full target set.}}{7}{table.50}\protected@file@percent }
+\newlabel{tab:transfer_matched}{{2}{7}{Exploratory cross-material transfer to Rguijiao on the common non-anchor target subset and the separate full target set}{table.50}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Source validation on the fixed 38-row subset. Entries are the mean $\pm $ sample SD of three initialization-seed metrics; the SD is not a confidence interval.}}{7}{table.53}\protected@file@percent }
+\newlabel{tab:latent_followup_source}{{3}{7}{Source validation on the fixed 38-row subset. Entries are the mean $\pm $ sample SD of three initialization-seed metrics; the SD is not a confidence interval}{table.53}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Conventional training and test performance}{7}{subsection.57}\protected@file@percent }
+\newlabel{sec:normal_results}{{5.3}{7}{Conventional training and test performance}{subsection.57}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Exploratory transfer to Rguijiao. Rows show widths of 20 and 10 mm; columns show orientation labels 0 and 180, which identify leaf arrangements rather than a common angle for every leaf. Lines connect only the 19 saved predictions per curve. Black circles mark 17 common test observations per curve; open diamonds mark two calibration anchors at $U=0.475$ and 0.500 m s$^{-1}$, with their range shaded. Every method's common68 score excludes all eight anchors. The separate target76 evaluation uses all observations for MATLAB and the no-anchor modular model only. Relative to MATLAB, the no-anchor model improves two curves and worsens two on both subsets. Its inference needs no MATLAB execution, although training uses source and synthetic solver labels.}}{8}{figure.51}\protected@file@percent }
+\newlabel{fig:target_curves}{{2}{8}{Exploratory transfer to Rguijiao. Rows show widths of 20 and 10 mm; columns show orientation labels 0 and 180, which identify leaf arrangements rather than a common angle for every leaf. Lines connect only the 19 saved predictions per curve. Black circles mark 17 common test observations per curve; open diamonds mark two calibration anchors at $U=0.475$ and 0.500 m s$^{-1}$, with their range shaded. Every method's common68 score excludes all eight anchors. The separate target76 evaluation uses all observations for MATLAB and the no-anchor modular model only. Relative to MATLAB, the no-anchor model improves two curves and worsens two on both subsets. Its inference needs no MATLAB execution, although training uses source and synthetic solver labels}{figure.51}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Representation and synthetic-data ablations}{8}{subsection.63}\protected@file@percent }
+\newlabel{sec:ablation_results}{{5.4}{8}{Representation and synthetic-data ablations}{subsection.63}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}More flexible source corrections}{8}{subsection.65}\protected@file@percent }
+\newlabel{sec:robust_results}{{5.5}{8}{More flexible source corrections}{subsection.65}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Retrospective target curves for the four Rguijiao configurations in the frozen latent follow-up. Crosses are the 76 experimental records; dashed blue curves are the stored MATLAB predictions. Orange squares and purple triangles show the mean predictions of \texttt  {angle\_frozen} and \texttt  {angle\_coupled} over seeds 7, 42 and 123, with translucent bands denoting the sample SD across seeds. The target labels were read only after the source-only freeze and did not determine candidate, seed or checkpoint selection. The orientation labels identify arrangements rather than a common angle for every leaf.}}{9}{figure.56}\protected@file@percent }
+\newlabel{fig:latent_followup_curves}{{3}{9}{Retrospective target curves for the four Rguijiao configurations in the frozen latent follow-up. Crosses are the 76 experimental records; dashed blue curves are the stored MATLAB predictions. Orange squares and purple triangles show the mean predictions of \texttt {angle\_frozen} and \texttt {angle\_coupled} over seeds 7, 42 and 123, with translucent bands denoting the sample SD across seeds. The target labels were read only after the source-only freeze and did not determine candidate, seed or checkpoint selection. The orientation labels identify arrangements rather than a common angle for every leaf}{figure.56}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Source-only validation and retrospective target results for the frozen latent follow-up. Source validation uses the fixed 114/38 split and reports the mean $\pm $ sample SD over initialization seeds 7, 42 and 123. Target values likewise summarize all three frozen seeds over 76 previously viewed target records; MATLAB is the stored reference column and has no seed variation. The target rows were read only after freezing and were not used for candidate, seed or checkpoint selection.}}{10}{table.54}\protected@file@percent }
+\newlabel{tab:latent_followup_summary}{{4}{10}{Source-only validation and retrospective target results for the frozen latent follow-up. Source validation uses the fixed 114/38 split and reports the mean $\pm $ sample SD over initialization seeds 7, 42 and 123. Target values likewise summarize all three frozen seeds over 76 previously viewed target records; MATLAB is the stored reference column and has no seed variation. The target rows were read only after freezing and were not used for candidate, seed or checkpoint selection}{table.54}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Retrospective target performance by configuration for the two angle-conditioned effective closures. Values for the learned models are means over seeds 7, 42 and 123; the displayed $R^2$ and RMSE remain based on all 19 records in each configuration. The two orientation labels identify arrangements and are not treated as common angles for every leaf.}}{10}{table.55}\protected@file@percent }
+\newlabel{tab:latent_followup_per_config}{{5}{10}{Retrospective target performance by configuration for the two angle-conditioned effective closures. Values for the learned models are means over seeds 7, 42 and 123; the displayed $R^2$ and RMSE remain based on all 19 records in each configuration. The two orientation labels identify arrangements and are not treated as common angles for every leaf}{table.55}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion}{10}{section.67}\protected@file@percent }
+\newlabel{sec:discussion}{{6}{10}{Discussion}{section.67}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Interpretation of the modular representation}{10}{subsection.68}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}What the latent follow-up does and does not establish}{10}{subsection.69}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Conventional held-out test performance: mean $\pm $ sample SD across five overlapping splits. Each split has 48 pooled test records and 16 per material.}}{11}{table.58}\protected@file@percent }
+\newlabel{tab:normal_test}{{6}{11}{Conventional held-out test performance: mean $\pm $ sample SD across five overlapping splits. Each split has 48 pooled test records and 16 per material}{table.58}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Conventional held-out performance by material and leaf width: mean $\pm $ sample SD across five overlapping splits, each with 180 training and 48 test records. Every group has eight test records per split, four per orientation.}}{11}{table.59}\protected@file@percent }
+\newlabel{tab:six_groups}{{7}{11}{Conventional held-out performance by material and leaf width: mean $\pm $ sample SD across five overlapping splits, each with 180 training and 48 test records. Every group has eight test records per split, four per orientation}{table.59}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Transfer, calibration, and within-material prediction}{11}{subsection.70}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Exploratory test RMSE under distinct evaluation regimes on a common horizontal scale: (a) common68, with all eight anchors excluded for every method; (b) the separate target76 evaluation for MATLAB and the no-anchor modular surrogate; and (c) five conventional splits with 180 training and 48 test records, ordered by seeds 1, 7, 42, 123, and 200. Thin gray connectors in (c) pair MATLAB and modular errors on identical test rows. Eight-anchor calibration increases common68 RMSE relative to the no-anchor model and has no target76 score. The conventional splits overlap and describe partition sensitivity, not independent experimental replications.}}{12}{figure.60}\protected@file@percent }
+\newlabel{fig:test_errors}{{4}{12}{Exploratory test RMSE under distinct evaluation regimes on a common horizontal scale: (a) common68, with all eight anchors excluded for every method; (b) the separate target76 evaluation for MATLAB and the no-anchor modular surrogate; and (c) five conventional splits with 180 training and 48 test records, ordered by seeds 1, 7, 42, 123, and 200. Thin gray connectors in (c) pair MATLAB and modular errors on identical test rows. Eight-anchor calibration increases common68 RMSE relative to the no-anchor model and has no target76 score. The conventional splits overlap and describe partition sensitivity, not independent experimental replications}{figure.60}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Source-selected representation ablations scored against experimental force on all target observations ($n=76$). Teacher and corrected predictions share the same target records.}}{12}{table.64}\protected@file@percent }
+\newlabel{tab:representation_ablation}{{8}{12}{Source-selected representation ablations scored against experimental force on all target observations ($n=76$). Teacher and corrected predictions share the same target records}{table.64}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.4}Comparison with the finite-difference model}{12}{subsection.71}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Paired differences between the modular surrogate and MATLAB in conventional testing: (a) RMSE reduction, $\mathrm  {RMSE}_{\mathrm  {MATLAB}}-\mathrm  {RMSE}_{\mathrm  {modular}}$, and (b) $R^2$ gain, $R^2_{\mathrm  {modular}}-R^2_{\mathrm  {MATLAB}}$. Positive values favor the modular model. Small markers show the five split-wise differences, ordered from top to bottom by seeds 1, 7, 42, 123 and 200; large markers and intervals show their mean $\pm $ sample SD. Each group has eight test records per split, four per orientation. SD is computed from the paired differences and describes variation across overlapping splits, not a confidence interval. All six groups are shown, including the slightly unfavorable mean result for PVC at 20 mm.}}{13}{figure.61}\protected@file@percent }
+\newlabel{fig:normal_six_groups}{{5}{13}{Paired differences between the modular surrogate and MATLAB in conventional testing: (a) RMSE reduction, $\mathrm {RMSE}_{\mathrm {MATLAB}}-\mathrm {RMSE}_{\mathrm {modular}}$, and (b) $R^2$ gain, $R^2_{\mathrm {modular}}-R^2_{\mathrm {MATLAB}}$. Positive values favor the modular model. Small markers show the five split-wise differences, ordered from top to bottom by seeds 1, 7, 42, 123 and 200; large markers and intervals show their mean $\pm $ sample SD. Each group has eight test records per split, four per orientation. SD is computed from the paired differences and describes variation across overlapping splits, not a confidence interval. All six groups are shown, including the slightly unfavorable mean result for PVC at 20 mm}{figure.61}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Flexible source-residual corrections evaluated on the full target set ($n=76$). All three source-selected rules are retained.}}{13}{table.66}\protected@file@percent }
+\newlabel{tab:robust_correction}{{9}{13}{Flexible source-residual corrections evaluated on the full target set ($n=76$). All three source-selected rules are retained}{table.66}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.5}Limitations}{13}{subsection.72}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Conventional-test predictions for guijiao, 20 mm, selected after inspecting the six groups for the largest relative reduction in mean RMSE. Columns show orientation labels 0 and 180; (a,b) show drag force and (c,d) signed residuals, prediction minus experiment. Crosses denote measurements, open circles MATLAB and squares all eligible modular test predictions. Measurements and MATLAB are drawn once per distinct input; modular markers use fixed seed offsets of up to $\pm 0.008$ m s$^{-1}$ horizontally for visibility only. Both orientations use the same force and residual scales. All 40 test appearances from five overlapping splits are included, representing 26 unique rows: 20 appearances of 13 rows per orientation. The annotated RMSEs are means of five group-level test metrics; the percentage reduction is computed from these means. No curve is fitted through the displayed points.}}{14}{figure.62}\protected@file@percent }
+\newlabel{fig:normal_group_detail}{{6}{14}{Conventional-test predictions for guijiao, 20 mm, selected after inspecting the six groups for the largest relative reduction in mean RMSE. Columns show orientation labels 0 and 180; (a,b) show drag force and (c,d) signed residuals, prediction minus experiment. Crosses denote measurements, open circles MATLAB and squares all eligible modular test predictions. Measurements and MATLAB are drawn once per distinct input; modular markers use fixed seed offsets of up to $\pm 0.008$ m s$^{-1}$ horizontally for visibility only. Both orientations use the same force and residual scales. All 40 test appearances from five overlapping splits are included, representing 26 unique rows: 20 appearances of 13 rows per orientation. The annotated RMSEs are means of five group-level test metrics; the percentage reduction is computed from these means. No curve is fitted through the displayed points}{figure.62}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Conclusions}{15}{section.73}\protected@file@percent }
+\newlabel{sec:conclusions}{{7}{15}{Conclusions}{section.73}{}}
+\@writefile{toc}{\let\numberline\tmptocnumberline}
+\@writefile{toc}{\contentsline {section}{\numberline {Appendix~A}Conventional training-set metrics}{15}{appendix.78}\protected@file@percent }
+\newlabel{app:training}{{Appendix~A}{15}{Conventional training-set metrics}{appendix.78}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {A.10}{\ignorespaces Conventional training-set performance: mean $\pm $ sample SD across five overlapping splits. Each split has 180 pooled training records and 60 per material; these are fitted-set scores.}}{16}{table.79}\protected@file@percent }
+\newlabel{tab:normal_train}{{A.10}{16}{Conventional training-set performance: mean $\pm $ sample SD across five overlapping splits. Each split has 180 pooled training records and 60 per material; these are fitted-set scores}{table.79}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {Appendix~B}Initial solver-embedded latent pilot}{16}{appendix.80}\protected@file@percent }
+\newlabel{app:latent_pilot}{{Appendix~B}{16}{Initial solver-embedded latent pilot}{appendix.80}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {Appendix~C}Historical latent physics-embedded neural comparator}{16}{appendix.83}\protected@file@percent }
+\newlabel{app:neural}{{Appendix~C}{16}{Historical latent physics-embedded neural comparator}{appendix.83}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {Appendix~C.1}Architecture and feature representation}{16}{subsection.84}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {Appendix~C.2}Beam relations and historical normalization}{16}{subsection.87}\protected@file@percent }
+\newlabel{app:beam}{{Appendix~C.2}{16}{Beam relations and historical normalization}{subsection.87}{}}
+\newlabel{eq:mode_expansion}{{C.2}{16}{Beam relations and historical normalization}{equation.88}{}}
+\newlabel{eq:modes}{{C.3}{16}{Beam relations and historical normalization}{equation.89}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {B.11}{\ignorespaces Initial latent pilot with seed 7 and a 100-epoch budget. All six controls are retained. Checkpoints use source validation only; target metrics describe 76 previously viewed records and are retrospective.}}{17}{table.81}\protected@file@percent }
+\newlabel{tab:latent_pilot_summary}{{B.11}{17}{Initial latent pilot with seed 7 and a 100-epoch budget. All six controls are retained. Checkpoints use source validation only; target metrics describe 76 previously viewed records and are retrospective}{table.81}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {B.7}{\ignorespaces Archived 100-epoch latent pilot: total force and signed prediction-minus-experiment residuals for all four Rguijiao configurations and all 76 retrospective target records. MATLAB is the stored reference; the coupled prediction uses the source-selected epoch-0 checkpoint. No target labels determined the checkpoint. Curves connect the saved measured velocities, and arrangement labels retain the original input-angle conventions.}}{17}{figure.82}\protected@file@percent }
+\newlabel{fig:latent_pilot_curves}{{B.7}{17}{Archived 100-epoch latent pilot: total force and signed prediction-minus-experiment residuals for all four Rguijiao configurations and all 76 retrospective target records. MATLAB is the stored reference; the coupled prediction uses the source-selected epoch-0 checkpoint. No target labels determined the checkpoint. Curves connect the saved measured velocities, and arrangement labels retain the original input-angle conventions}{figure.82}{}}
+\newlabel{eq:eigen}{{C.5}{17}{Beam relations and historical normalization}{equation.91}{}}
+\newlabel{eq:distributed_load}{{C.6}{17}{Beam relations and historical normalization}{equation.92}{}}
+\newlabel{eq:galerkin}{{C.7}{17}{Beam relations and historical normalization}{equation.93}{}}
+\newlabel{eq:correct_modal_stiffness}{{C.9}{17}{Beam relations and historical normalization}{equation.95}{}}
+\bibcite{Alben2002}{{1}{2002}{{Alben et~al.}}{{Alben, Shelley, and Zhang}}}
+\bibcite{deLangre2008}{{2}{2008}{{de Langre}}{{}}}
+\bibcite{Gosselin2010}{{3}{2010}{{Gosselin et~al.}}{{Gosselin, de Langre, and Machado-Almeida}}}
+\bibcite{Karniadakis2021}{{4}{2021}{{Karniadakis et~al.}}{{Karniadakis, Kevrekidis, Lu, Perdikaris, Wang, and Yang}}}
+\@writefile{lof}{\contentsline {figure}{\numberline {C.8}{\ignorespaces Historical neural architecture. The bounded neural residual uses a detached physical-force scale, shown by the dashed connection. The beam block in the historical implementation has the length-normalization inconsistency described in \ref {app:beam}; this diagram is not evidence of a corrected or protocol-matched neural experiment. The main RBF method is defined in Section~\ref {sec:modular}.}}{18}{figure.86}\protected@file@percent }
+\newlabel{fig:architecture}{{C.8}{18}{Historical neural architecture. The bounded neural residual uses a detached physical-force scale, shown by the dashed connection. The beam block in the historical implementation has the length-normalization inconsistency described in \ref {app:beam}; this diagram is not evidence of a corrected or protocol-matched neural experiment. The main RBF method is defined in Section~\ref {sec:modular}}{figure.86}{}}
+\newlabel{eq:leaf_drag}{{C.11}{18}{Beam relations and historical normalization}{equation.97}{}}
+\newlabel{eq:column_drag}{{C.12}{18}{Beam relations and historical normalization}{equation.98}{}}
+\newlabel{eq:physics_force}{{C.13}{18}{Beam relations and historical normalization}{equation.99}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {Appendix~C.3}Bounded residual and training objective}{18}{subsection.100}\protected@file@percent }
+\newlabel{eq:residual}{{C.14}{18}{Bounded residual and training objective}{equation.101}{}}
+\newlabel{eq:residual_bound}{{C.15}{18}{Bounded residual and training objective}{equation.102}{}}
+\newlabel{eq:final_force}{{C.16}{18}{Bounded residual and training objective}{equation.103}{}}
+\newlabel{eq:loss}{{C.17}{18}{Bounded residual and training objective}{equation.104}{}}
+\newlabel{eq:load_diagnostic}{{C.19}{18}{Bounded residual and training objective}{equation.106}{}}
+\bibcite{Karpatne2017}{{5}{2017}{{Karpatne et~al.}}{{Karpatne, Atluri, Faghmous, Steinbach, Banerjee, Ganguly, Shekhar, Samatova, and Kumar}}}
+\bibcite{Raissi2019}{{6}{2019}{{Raissi et~al.}}{{Raissi, Perdikaris, and Karniadakis}}}
+\bibcite{Vogel1984}{{7}{1984}{{Vogel}}{{}}}
+\bibcite{ZhuPrevious}{{8}{2026}{{Zhu et~al.}}{{Zhu, Chen, Shao, Yan, Lin, Li, and Fan}}}
+\gdef \@abspage@last{20}

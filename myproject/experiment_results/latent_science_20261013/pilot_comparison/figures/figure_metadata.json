@@ -1,0 +1,12 @@
+{
+  "scope": "完整四配置、76条记录；不是选取表现最佳子组",
+  "models": [
+    "MATLAB",
+    "neural_coupled"
+  ],
+  "selection": "预先指定的耦合潜变量主候选，按源验证选择epoch0；不按目标结果选图",
+  "lines": "只连接实测流速点，无额外插值采样",
+  "palette_surface": "#fcfcfb",
+  "source_freeze_sha256": "b839b38d7ef9620a933f1e1368205e3462ca8e19f16de91d1e1818c4caa95382",
+  "script_sha256": "c35dc002832a6e3c4b029a5235b64c559eb0f1f6f15023beb8d2ad1fb8efb583"
+}

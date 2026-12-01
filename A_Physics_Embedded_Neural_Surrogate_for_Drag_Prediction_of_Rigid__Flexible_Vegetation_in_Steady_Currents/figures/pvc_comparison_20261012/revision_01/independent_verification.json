@@ -1,0 +1,1912 @@
+{
+  "verdict": "CONFIRMED",
+  "scope": "Independent recomputation of saved conventional normal/test predictions; no production plotting script imported or executed; no source, plot, manuscript, or data assets modified.",
+  "verified_at_utc": "2026-10-12T15:29:27.186972+00:00",
+  "source": {
+    "path": "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/regime_comparison_v2/predictions.csv",
+    "sha256": "aea462308ca2ab78913bc9c488a391b15a2fd943930455223953c4e778d8b4b9",
+    "filter": "regime == normal and split == test",
+    "rows_read": 240,
+    "seeds": [
+      1,
+      7,
+      42,
+      123,
+      200
+    ],
+    "configs": 12,
+    "appearances": 240,
+    "held_out_rows_per_configuration_seed": 4,
+    "tolerance": 1e-12
+  },
+  "method": {
+    "implementation": "Fresh inline Python standard-library csv/math/statistics/hashlib implementation. Per-seed RMSE is sqrt(mean of four squared residuals), then five-seed arithmetic mean. Gain is paired MATLAB RMSE minus Modular RMSE. Relative gain is ratio of five-seed means. Separation is row-balanced mean of eligible-seed absolute Modular-MATLAB differences. Matched velocities use sampled-U intersections with equal weight per U and no interpolation.",
+    "orientation_mapping": {
+      "geometry_0": "20 mm label 0",
+      "geometry_1": "20 mm label 180",
+      "geometry_2": "10 mm label 0",
+      "geometry_3": "10 mm label 180"
+    },
+    "force_normalization": "100 * absolute separation / mean experimental force; descriptive scale check, not accuracy metric."
+  },
+  "checks": {
+    "counts": {
+      "coverage": 76,
+      "membership": 335,
+      "configuration_per_seed": 421,
+      "row_separation": 1551,
+      "configuration_metrics": 289,
+      "rankings": 63,
+      "source_group_seed_metrics": 30,
+      "six_group_verification": 30,
+      "matched_velocity": 121,
+      "plot": 3687
+    },
+    "total": 6603,
+    "failure_count": 0,
+    "max_numeric_difference": 8.526512829121202e-14,
+    "failures": [],
+    "verification_note": "All 6603 independent checks pass after applying the documented plotted-point provenance convention. Saved configuration, per-seed, row-separation, group, comparison and ranking values agree within 1e-12; maximum observed absolute difference is 8.526512829121202e-14."
+  },
+  "configuration_results": [
+    {
+      "configuration": "PVC20_label0",
+      "material": "PVC",
+      "width_mm": 20,
+      "orientation_label": 0,
+      "seeds": 5,
+      "test_appearances": 20,
+      "unique_rows": 13,
+      "matlab_mean_rmse_N": 0.15526098696047105,
+      "modular_mean_rmse_N": 0.16265738381990197,
+      "mean_paired_gain_N": -0.007396396859430897,
+      "relative_gain_pct": -4.763847637600046,
+      "improved_seed_count": 2,
+      "tied_seed_count": 0,
+      "worse_seed_count": 3,
+      "separation_row_balanced_mean_N": 0.020741576619745662,
+      "separation_appearance_mean_N": 0.02050241931416903,
+      "normalized_row_balanced_separation_pct": 1.3837935276260624,
+      "per_seed": {
+        "1": {
+          "matlab_rmse_N": 0.19086498583297243,
+          "modular_rmse_N": 0.19961883366490232,
+          "paired_gain_N": -0.008753847831929895,
+          "relative_gain_pct": -4.586408446644301,
+          "absolute_separation_mean_N": 0.02787667887185585,
+          "closer_to_experiment_appearances": 2
+        },
+        "7": {
+          "matlab_rmse_N": 0.19784699952782006,
+          "modular_rmse_N": 0.19419623428917662,
+          "paired_gain_N": 0.0036507652386434386,
+          "relative_gain_pct": 1.845246704451583,
+          "absolute_separation_mean_N": 0.003320537064748816,
+          "closer_to_experiment_appearances": 2
+        },
+        "42": {
+          "matlab_rmse_N": 0.14807586683164928,
+          "modular_rmse_N": 0.14744995472668257,
+          "paired_gain_N": 0.0006259121049667082,
+          "relative_gain_pct": 0.42269690420135886,
+          "absolute_separation_mean_N": 0.006730265390296142,
+          "closer_to_experiment_appearances": 2
+        },
+        "123": {
+          "matlab_rmse_N": 0.18670499505968513,
+          "modular_rmse_N": 0.18731385722293198,
+          "paired_gain_N": -0.0006088621632468483,
+          "relative_gain_pct": -0.32610919865974103,
+          "absolute_separation_mean_N": 0.005272733458826971,
+          "closer_to_experiment_appearances": 3
+        },
+        "200": {
+          "matlab_rmse_N": 0.05281208755022843,
+          "modular_rmse_N": 0.08470803919581632,
+          "paired_gain_N": -0.03189595164558789,
+          "relative_gain_pct": -60.3951730089297,
+          "absolute_separation_mean_N": 0.05931188178511737,
+          "closer_to_experiment_appearances": 1
+        }
+      }
+    },
+    {
+      "configuration": "PVC20_label180",
+      "material": "PVC",
+      "width_mm": 20,
+      "orientation_label": 180,
+      "seeds": 5,
+      "test_appearances": 20,
+      "unique_rows": 11,
+      "matlab_mean_rmse_N": 0.24287920422006531,
+      "modular_mean_rmse_N": 0.24310503908473038,
+      "mean_paired_gain_N": -0.00022583486466502546,
+      "relative_gain_pct": -0.09298238002313607,
+      "improved_seed_count": 3,
+      "tied_seed_count": 0,
+      "worse_seed_count": 2,
+      "separation_row_balanced_mean_N": 0.013669280370065075,
+      "separation_appearance_mean_N": 0.01289730580838735,
+      "normalized_row_balanced_separation_pct": 1.2332875999416508,
+      "per_seed": {
+        "1": {
+          "matlab_rmse_N": 0.28552653294196173,
+          "modular_rmse_N": 0.27537438145758986,
+          "paired_gain_N": 0.010152151484371874,
+          "relative_gain_pct": 3.5555895207943693,
+          "absolute_separation_mean_N": 0.013039501416507115,
+          "closer_to_experiment_appearances": 1
+        },
+        "7": {
+          "matlab_rmse_N": 0.30998233311418305,
+          "modular_rmse_N": 0.304354253819416,
+          "paired_gain_N": 0.005628079294767052,
+          "relative_gain_pct": 1.8156129216221912,
+          "absolute_separation_mean_N": 0.006164747178062296,
+          "closer_to_experiment_appearances": 2
+        },
+        "42": {
+          "matlab_rmse_N": 0.28627638724233123,
+          "modular_rmse_N": 0.27622230895875016,
+          "paired_gain_N": 0.01005407828358107,
+          "relative_gain_pct": 3.512018011834959,
+          "absolute_separation_mean_N": 0.013680851265014227,
+          "closer_to_experiment_appearances": 1
+        },
+        "123": {
+          "matlab_rmse_N": 0.12073089588503946,
+          "modular_rmse_N": 0.12541780272744837,
+          "paired_gain_N": -0.004686906842408911,
+          "relative_gain_pct": -3.882110546808007,
+          "absolute_separation_mean_N": 0.011899221640283855,
+          "closer_to_experiment_appearances": 2
+        },
+        "200": {
+          "matlab_rmse_N": 0.2118798719168112,
+          "modular_rmse_N": 0.23415644846044742,
+          "paired_gain_N": -0.022276576543636212,
+          "relative_gain_pct": -10.513776670764884,
+          "absolute_separation_mean_N": 0.019702207542069246,
+          "closer_to_experiment_appearances": 2
+        }
+      }
+    },
+    {
+      "configuration": "PVC10_label0",
+      "material": "PVC",
+      "width_mm": 10,
+      "orientation_label": 0,
+      "seeds": 5,
+      "test_appearances": 20,
+      "unique_rows": 12,
+      "matlab_mean_rmse_N": 0.09975260491809027,
+      "modular_mean_rmse_N": 0.08678792417208286,
+      "mean_paired_gain_N": 0.012964680746007406,
+      "relative_gain_pct": 12.996834274807235,
+      "improved_seed_count": 5,
+      "tied_seed_count": 0,
+      "worse_seed_count": 0,
+      "separation_row_balanced_mean_N": 0.027698560104368355,
+      "separation_appearance_mean_N": 0.023168677620364404,
+      "normalized_row_balanced_separation_pct": 3.356412921331135,
+      "per_seed": {
+        "1": {
+          "matlab_rmse_N": 0.07386039294238184,
+          "modular_rmse_N": 0.05308615474642,
+          "paired_gain_N": 0.020774238195961837,
+          "relative_gain_pct": 28.126357535313588,
+          "absolute_separation_mean_N": 0.030913636422813074,
+          "closer_to_experiment_appearances": 2
+        },
+        "7": {
+          "matlab_rmse_N": 0.11899170840565987,
+          "modular_rmse_N": 0.10473550349628984,
+          "paired_gain_N": 0.014256204909370032,
+          "relative_gain_pct": 11.9808389175896,
+          "absolute_separation_mean_N": 0.012903444129806579,
+          "closer_to_experiment_appearances": 4
+        },
+        "42": {
+          "matlab_rmse_N": 0.11884702098692089,
+          "modular_rmse_N": 0.10732740800872363,
+          "paired_gain_N": 0.011519612978197258,
+          "relative_gain_pct": 9.692807512158836,
+          "absolute_separation_mean_N": 0.011589095833658802,
+          "closer_to_experiment_appearances": 4
+        },
+        "123": {
+          "matlab_rmse_N": 0.09897606545171733,
+          "modular_rmse_N": 0.0831660641023493,
+          "paired_gain_N": 0.01581000134936804,
+          "relative_gain_pct": 15.973560150338063,
+          "absolute_separation_mean_N": 0.016639719260516127,
+          "closer_to_experiment_appearances": 3
+        },
+        "200": {
+          "matlab_rmse_N": 0.08808783680377143,
+          "modular_rmse_N": 0.08562449050663157,
+          "paired_gain_N": 0.0024633462971398595,
+          "relative_gain_pct": 2.796465876017962,
+          "absolute_separation_mean_N": 0.043797492455027454,
+          "closer_to_experiment_appearances": 2
+        }
+      }
+    },
+    {
+      "configuration": "PVC10_label180",
+      "material": "PVC",
+      "width_mm": 10,
+      "orientation_label": 180,
+      "seeds": 5,
+      "test_appearances": 20,
+      "unique_rows": 15,
+      "matlab_mean_rmse_N": 0.16665888557462102,
+      "modular_mean_rmse_N": 0.13788209345178445,
+      "mean_paired_gain_N": 0.028776792122836563,
+      "relative_gain_pct": 17.266881404863256,
+      "improved_seed_count": 3,
+      "tied_seed_count": 0,
+      "worse_seed_count": 2,
+      "separation_row_balanced_mean_N": 0.08359368034663676,
+      "separation_appearance_mean_N": 0.07975981896540357,
+      "normalized_row_balanced_separation_pct": 7.962176893410011,
+      "per_seed": {
+        "1": {
+          "matlab_rmse_N": 0.1781696018362504,
+          "modular_rmse_N": 0.13863688384734643,
+          "paired_gain_N": 0.03953271798890398,
+          "relative_gain_pct": 22.188250734958228,
+          "absolute_separation_mean_N": 0.08562761278805249,
+          "closer_to_experiment_appearances": 3
+        },
+        "7": {
+          "matlab_rmse_N": 0.16477308962596315,
+          "modular_rmse_N": 0.0879781362998027,
+          "paired_gain_N": 0.07679495332616046,
+          "relative_gain_pct": 46.606489870697885,
+          "absolute_separation_mean_N": 0.09184275046588228,
+          "closer_to_experiment_appearances": 3
+        },
+        "42": {
+          "matlab_rmse_N": 0.3043210552982688,
+          "modular_rmse_N": 0.21521167177030975,
+          "paired_gain_N": 0.08910938352795905,
+          "relative_gain_pct": 29.28137306852523,
+          "absolute_separation_mean_N": 0.07132423371760245,
+          "closer_to_experiment_appearances": 4
+        },
+        "123": {
+          "matlab_rmse_N": 0.08037025699495857,
+          "modular_rmse_N": 0.11931574790369716,
+          "paired_gain_N": -0.038945490908738584,
+          "relative_gain_pct": -48.45759160777791,
+          "absolute_separation_mean_N": 0.05136830206335147,
+          "closer_to_experiment_appearances": 2
+        },
+        "200": {
+          "matlab_rmse_N": 0.10566042411766416,
+          "modular_rmse_N": 0.12826802743776625,
+          "paired_gain_N": -0.022607603320102088,
+          "relative_gain_pct": -21.396472244826608,
+          "absolute_separation_mean_N": 0.09863619579212918,
+          "closer_to_experiment_appearances": 2
+        }
+      }
+    },
+    {
+      "configuration": "Rguijiao10_label0",
+      "material": "Rguijiao",
+      "width_mm": 10,
+      "orientation_label": 0,
+      "seeds": 5,
+      "test_appearances": 20,
+      "unique_rows": 14,
+      "matlab_mean_rmse_N": 0.0787125013576971,
+      "modular_mean_rmse_N": 0.06602233719586265,
+      "mean_paired_gain_N": 0.012690164161834447,
+      "relative_gain_pct": 16.122171120145087,
+      "improved_seed_count": 4,
+      "tied_seed_count": 0,
+      "worse_seed_count": 1,
+      "separation_row_balanced_mean_N": 0.022230628501782066,
+      "separation_appearance_mean_N": 0.024660991888941608,
+      "normalized_row_balanced_separation_pct": 4.0623896749793476,
+      "per_seed": {
+        "1": {
+          "matlab_rmse_N": 0.06348442883544318,
+          "modular_rmse_N": 0.05199592822653638,
+          "paired_gain_N": 0.011488500608906806,
+          "relative_gain_pct": 18.096564495659145,
+          "absolute_separation_mean_N": 0.02279537280989176,
+          "closer_to_experiment_appearances": 3
+        },
+        "7": {
+          "matlab_rmse_N": 0.07666958000771543,
+          "modular_rmse_N": 0.056431022376838065,
+          "paired_gain_N": 0.02023855763087736,
+          "relative_gain_pct": 26.39711555592285,
+          "absolute_separation_mean_N": 0.024395376845846153,
+          "closer_to_experiment_appearances": 4
+        },
+        "42": {
+          "matlab_rmse_N": 0.06012475883522702,
+          "modular_rmse_N": 0.0679063872106673,
+          "paired_gain_N": -0.007781628375440282,
+          "relative_gain_pct": -12.942469169424818,
+          "absolute_separation_mean_N": 0.037770340085449106,
+          "closer_to_experiment_appearances": 2
+        },
+        "123": {
+          "matlab_rmse_N": 0.07822337897219639,
+          "modular_rmse_N": 0.05696514480649723,
+          "paired_gain_N": 0.021258234165699157,
+          "relative_gain_pct": 27.176317930800653,
+          "absolute_separation_mean_N": 0.022541881616529834,
+          "closer_to_experiment_appearances": 4
+        },
+        "200": {
+          "matlab_rmse_N": 0.11506036013790345,
+          "modular_rmse_N": 0.09681320335877426,
+          "paired_gain_N": 0.018247156779129192,
+          "relative_gain_pct": 15.8587690471848,
+          "absolute_separation_mean_N": 0.015801988086991195,
+          "closer_to_experiment_appearances": 2
+        }
+      }
+    },
+    {
+      "configuration": "Rguijiao10_label180",
+      "material": "Rguijiao",
+      "width_mm": 10,
+      "orientation_label": 180,
+      "seeds": 5,
+      "test_appearances": 20,
+      "unique_rows": 12,
+      "matlab_mean_rmse_N": 0.06713101820164438,
+      "modular_mean_rmse_N": 0.0742109462123766,
+      "mean_paired_gain_N": -0.007079928010732222,
+      "relative_gain_pct": -10.546433229220401,
+      "improved_seed_count": 2,
+      "tied_seed_count": 0,
+      "worse_seed_count": 3,
+      "separation_row_balanced_mean_N": 0.019511666952103695,
+      "separation_appearance_mean_N": 0.020815078152515938,
+      "normalized_row_balanced_separation_pct": 3.8076191330628633,
+      "per_seed": {
+        "1": {
+          "matlab_rmse_N": 0.06766651437918454,
+          "modular_rmse_N": 0.051123294389579244,
+          "paired_gain_N": 0.0165432199896053,
+          "relative_gain_pct": 24.448163380932616,
+          "absolute_separation_mean_N": 0.013842431240074986,
+          "closer_to_experiment_appearances": 4
+        },
+        "7": {
+          "matlab_rmse_N": 0.06962203563002925,
+          "modular_rmse_N": 0.0899207335670162,
+          "paired_gain_N": -0.02029869793698695,
+          "relative_gain_pct": -29.155565121442315,
+          "absolute_separation_mean_N": 0.03229722556241925,
+          "closer_to_experiment_appearances": 2
+        },
+        "42": {
+          "matlab_rmse_N": 0.050139270338396935,
+          "modular_rmse_N": 0.04281418602087559,
+          "paired_gain_N": 0.007325084317521345,
+          "relative_gain_pct": 14.609475303655854,
+          "absolute_separation_mean_N": 0.011885242417899212,
+          "closer_to_experiment_appearances": 4
+        },
+        "123": {
+          "matlab_rmse_N": 0.08331661846001988,
+          "modular_rmse_N": 0.09694463584000204,
+          "paired_gain_N": -0.013628017379982163,
+          "relative_gain_pct": -16.35690169845488,
+          "absolute_separation_mean_N": 0.026102612729125653,
+          "closer_to_experiment_appearances": 3
+        },
+        "200": {
+          "matlab_rmse_N": 0.0649106522005913,
+          "modular_rmse_N": 0.09025188124440994,
+          "paired_gain_N": -0.025341229043818636,
+          "relative_gain_pct": -39.0401701180069,
+          "absolute_separation_mean_N": 0.01994787881306059,
+          "closer_to_experiment_appearances": 3
+        }
+      }
+    },
+    {
+      "configuration": "Rguijiao20_label0",
+      "material": "Rguijiao",
+      "width_mm": 20,
+      "orientation_label": 0,
+      "seeds": 5,
+      "test_appearances": 20,
+      "unique_rows": 15,
+      "matlab_mean_rmse_N": 0.10227908416172941,
+      "modular_mean_rmse_N": 0.10427063496952857,
+      "mean_paired_gain_N": -0.0019915508077991543,
+      "relative_gain_pct": -1.9471730942076133,
+      "improved_seed_count": 2,
+      "tied_seed_count": 0,
+      "worse_seed_count": 3,
+      "separation_row_balanced_mean_N": 0.0148115186194826,
+      "separation_appearance_mean_N": 0.012889911971492283,
+      "normalized_row_balanced_separation_pct": 1.8257333132511642,
+      "per_seed": {
+        "1": {
+          "matlab_rmse_N": 0.12610508125988243,
+          "modular_rmse_N": 0.12547221161009528,
+          "paired_gain_N": 0.0006328696497871489,
+          "relative_gain_pct": 0.5018589603720295,
+          "absolute_separation_mean_N": 0.0181344555831561,
+          "closer_to_experiment_appearances": 2
+        },
+        "7": {
+          "matlab_rmse_N": 0.1270825051618319,
+          "modular_rmse_N": 0.12921585646927566,
+          "paired_gain_N": -0.0021333513074437704,
+          "relative_gain_pct": -1.6787136079250848,
+          "absolute_separation_mean_N": 0.013359021028240603,
+          "closer_to_experiment_appearances": 1
+        },
+        "42": {
+          "matlab_rmse_N": 0.10563297314133843,
+          "modular_rmse_N": 0.10002032115124765,
+          "paired_gain_N": 0.005612651990090783,
+          "relative_gain_pct": 5.313352283080184,
+          "absolute_separation_mean_N": 0.007975215704444937,
+          "closer_to_experiment_appearances": 2
+        },
+        "123": {
+          "matlab_rmse_N": 0.037466833319399914,
+          "modular_rmse_N": 0.05080963310055119,
+          "paired_gain_N": -0.013342799781151278,
+          "relative_gain_pct": -35.61229652745305,
+          "absolute_separation_mean_N": 0.020363689155804634,
+          "closer_to_experiment_appearances": 1
+        },
+        "200": {
+          "matlab_rmse_N": 0.11510802792619447,
+          "modular_rmse_N": 0.11583515251647312,
+          "paired_gain_N": -0.000727124590278655,
+          "relative_gain_pct": -0.6316888607846503,
+          "absolute_separation_mean_N": 0.00461717838581514,
+          "closer_to_experiment_appearances": 3
+        }
+      }
+    },
+    {
+      "configuration": "Rguijiao20_label180",
+      "material": "Rguijiao",
+      "width_mm": 20,
+      "orientation_label": 180,
+      "seeds": 5,
+      "test_appearances": 20,
+      "unique_rows": 12,
+      "matlab_mean_rmse_N": 0.12306336740780444,
+      "modular_mean_rmse_N": 0.072498899165966,
+      "mean_paired_gain_N": 0.05056446824183843,
+      "relative_gain_pct": 41.0881558882418,
+      "improved_seed_count": 5,
+      "tied_seed_count": 0,
+      "worse_seed_count": 0,
+      "separation_row_balanced_mean_N": 0.059349534946541736,
+      "separation_appearance_mean_N": 0.053326543570619965,
+      "normalized_row_balanced_separation_pct": 5.808243700679972,
+      "per_seed": {
+        "1": {
+          "matlab_rmse_N": 0.10151786499261659,
+          "modular_rmse_N": 0.07055198127077594,
+          "paired_gain_N": 0.030965883721840642,
+          "relative_gain_pct": 30.502891017352262,
+          "absolute_separation_mean_N": 0.041524083388232116,
+          "closer_to_experiment_appearances": 2
+        },
+        "7": {
+          "matlab_rmse_N": 0.16128638855717417,
+          "modular_rmse_N": 0.08747260847457497,
+          "paired_gain_N": 0.0738137800825992,
+          "relative_gain_pct": 45.76565991892928,
+          "absolute_separation_mean_N": 0.07578934769278142,
+          "closer_to_experiment_appearances": 3
+        },
+        "42": {
+          "matlab_rmse_N": 0.07141614390897724,
+          "modular_rmse_N": 0.05152619059358544,
+          "paired_gain_N": 0.019889953315391805,
+          "relative_gain_pct": 27.8507802671933,
+          "absolute_separation_mean_N": 0.02985049387027821,
+          "closer_to_experiment_appearances": 2
+        },
+        "123": {
+          "matlab_rmse_N": 0.13506662183794443,
+          "modular_rmse_N": 0.0919886353501288,
+          "paired_gain_N": 0.043077986487815634,
+          "relative_gain_pct": 31.893880147162815,
+          "absolute_separation_mean_N": 0.045711925846424986,
+          "closer_to_experiment_appearances": 2
+        },
+        "200": {
+          "matlab_rmse_N": 0.14602981774230972,
+          "modular_rmse_N": 0.06095508014076483,
+          "paired_gain_N": 0.08507473760154488,
+          "relative_gain_pct": 58.258470028135825,
+          "absolute_separation_mean_N": 0.07375686705538312,
+          "closer_to_experiment_appearances": 3
+        }
+      }
+    },
+    {
+      "configuration": "guijiao10_label0",
+      "material": "guijiao",
+      "width_mm": 10,
+      "orientation_label": 0,
+      "seeds": 5,
+      "test_appearances": 20,
+      "unique_rows": 13,
+      "matlab_mean_rmse_N": 0.09234236079548089,
+      "modular_mean_rmse_N": 0.07052664610735329,
+      "mean_paired_gain_N": 0.021815714688127597,
+      "relative_gain_pct": 23.624818014394137,
+      "improved_seed_count": 4,
+      "tied_seed_count": 0,
+      "worse_seed_count": 1,
+      "separation_row_balanced_mean_N": 0.05577899233980305,
+      "separation_appearance_mean_N": 0.05516184074411991,
+      "normalized_row_balanced_separation_pct": 14.935680934923218,
+      "per_seed": {
+        "1": {
+          "matlab_rmse_N": 0.01665376669095677,
+          "modular_rmse_N": 0.04987051956385111,
+          "paired_gain_N": -0.033216752872894335,
+          "relative_gain_pct": -199.45489503543664,
+          "absolute_separation_mean_N": 0.029998748469487812,
+          "closer_to_experiment_appearances": 0
+        },
+        "7": {
+          "matlab_rmse_N": 0.11754593002870875,
+          "modular_rmse_N": 0.07692151463822705,
+          "paired_gain_N": 0.0406244153904817,
+          "relative_gain_pct": 34.56046107301191,
+          "absolute_separation_mean_N": 0.034670685127503306,
+          "closer_to_experiment_appearances": 1
+        },
+        "42": {
+          "matlab_rmse_N": 0.09143343949445587,
+          "modular_rmse_N": 0.07249256188278783,
+          "paired_gain_N": 0.018940877611668044,
+          "relative_gain_pct": 20.715481902894552,
+          "absolute_separation_mean_N": 0.08520707739304088,
+          "closer_to_experiment_appearances": 1
+        },
+        "123": {
+          "matlab_rmse_N": 0.12030212696034993,
+          "modular_rmse_N": 0.07308211397525188,
+          "paired_gain_N": 0.04722001298509805,
+          "relative_gain_pct": 39.251187138745415,
+          "absolute_separation_mean_N": 0.06860212235329124,
+          "closer_to_experiment_appearances": 3
+        },
+        "200": {
+          "matlab_rmse_N": 0.11577654080293312,
+          "modular_rmse_N": 0.0802665204766486,
+          "paired_gain_N": 0.03551002032628452,
+          "relative_gain_pct": 30.67117058431313,
+          "absolute_separation_mean_N": 0.05733057037727628,
+          "closer_to_experiment_appearances": 1
+        }
+      }
+    },
+    {
+      "configuration": "guijiao10_label180",
+      "material": "guijiao",
+      "width_mm": 10,
+      "orientation_label": 180,
+      "seeds": 5,
+      "test_appearances": 20,
+      "unique_rows": 12,
+      "matlab_mean_rmse_N": 0.05814485620982309,
+      "modular_mean_rmse_N": 0.07014217255525475,
+      "mean_paired_gain_N": -0.01199731634543165,
+      "relative_gain_pct": -20.633495596132903,
+      "improved_seed_count": 0,
+      "tied_seed_count": 0,
+      "worse_seed_count": 5,
+      "separation_row_balanced_mean_N": 0.016506229709806704,
+      "separation_appearance_mean_N": 0.019300237330041194,
+      "normalized_row_balanced_separation_pct": 3.652348061703682,
+      "per_seed": {
+        "1": {
+          "matlab_rmse_N": 0.041331188772495114,
+          "modular_rmse_N": 0.045191977922687684,
+          "paired_gain_N": -0.00386078915019257,
+          "relative_gain_pct": -9.341103570584522,
+          "absolute_separation_mean_N": 0.00820450400327078,
+          "closer_to_experiment_appearances": 2
+        },
+        "7": {
+          "matlab_rmse_N": 0.04993001473246752,
+          "modular_rmse_N": 0.0534174630860268,
+          "paired_gain_N": -0.003487448353559283,
+          "relative_gain_pct": -6.984673191557328,
+          "absolute_separation_mean_N": 0.006590895923266463,
+          "closer_to_experiment_appearances": 0
+        },
+        "42": {
+          "matlab_rmse_N": 0.06291875781588509,
+          "modular_rmse_N": 0.0775312250039395,
+          "paired_gain_N": -0.01461246718805441,
+          "relative_gain_pct": -23.22434150847969,
+          "absolute_separation_mean_N": 0.022468819694332315,
+          "closer_to_experiment_appearances": 2
+        },
+        "123": {
+          "matlab_rmse_N": 0.06961049219255434,
+          "modular_rmse_N": 0.08016779059819493,
+          "paired_gain_N": -0.010557298405640583,
+          "relative_gain_pct": -15.166245882068061,
+          "absolute_separation_mean_N": 0.032518618359389295,
+          "closer_to_experiment_appearances": 3
+        },
+        "200": {
+          "matlab_rmse_N": 0.06693382753571342,
+          "modular_rmse_N": 0.09440240616542482,
+          "paired_gain_N": -0.0274685786297114,
+          "relative_gain_pct": -41.038410085027905,
+          "absolute_separation_mean_N": 0.026718348669947115,
+          "closer_to_experiment_appearances": 0
+        }
+      }
+    },
+    {
+      "configuration": "guijiao20_label0",
+      "material": "guijiao",
+      "width_mm": 20,
+      "orientation_label": 0,
+      "seeds": 5,
+      "test_appearances": 20,
+      "unique_rows": 13,
+      "matlab_mean_rmse_N": 0.06699037046995773,
+      "modular_mean_rmse_N": 0.07030409796664812,
+      "mean_paired_gain_N": -0.003313727496690387,
+      "relative_gain_pct": -4.946572878226503,
+      "improved_seed_count": 2,
+      "tied_seed_count": 0,
+      "worse_seed_count": 3,
+      "separation_row_balanced_mean_N": 0.022310957870694707,
+      "separation_appearance_mean_N": 0.026346466221819777,
+      "normalized_row_balanced_separation_pct": 4.017313114176559,
+      "per_seed": {
+        "1": {
+          "matlab_rmse_N": 0.07454767432345653,
+          "modular_rmse_N": 0.08572900210287121,
+          "paired_gain_N": -0.011181327779414676,
+          "relative_gain_pct": -14.998895513359368,
+          "absolute_separation_mean_N": 0.03729264110322182,
+          "closer_to_experiment_appearances": 2
+        },
+        "7": {
+          "matlab_rmse_N": 0.055357461565728905,
+          "modular_rmse_N": 0.06350314199048848,
+          "paired_gain_N": -0.008145680424759577,
+          "relative_gain_pct": -14.714692824358954,
+          "absolute_separation_mean_N": 0.01651126599516707,
+          "closer_to_experiment_appearances": 2
+        },
+        "42": {
+          "matlab_rmse_N": 0.07425026648694402,
+          "modular_rmse_N": 0.07093762824601613,
+          "paired_gain_N": 0.0033126382409278954,
+          "relative_gain_pct": 4.461449631982642,
+          "absolute_separation_mean_N": 0.020129875525236835,
+          "closer_to_experiment_appearances": 2
+        },
+        "123": {
+          "matlab_rmse_N": 0.0730454576532289,
+          "modular_rmse_N": 0.07591096035862126,
+          "paired_gain_N": -0.0028655027053923615,
+          "relative_gain_pct": -3.922903350124599,
+          "absolute_separation_mean_N": 0.03653561742468896,
+          "closer_to_experiment_appearances": 1
+        },
+        "200": {
+          "matlab_rmse_N": 0.05775099232043031,
+          "modular_rmse_N": 0.055439757135243524,
+          "paired_gain_N": 0.0023112351851867843,
+          "relative_gain_pct": 4.002070081086986,
+          "absolute_separation_mean_N": 0.021262931060784182,
+          "closer_to_experiment_appearances": 2
+        }
+      }
+    },
+    {
+      "configuration": "guijiao20_label180",
+      "material": "guijiao",
+      "width_mm": 20,
+      "orientation_label": 180,
+      "seeds": 5,
+      "test_appearances": 20,
+      "unique_rows": 13,
+      "matlab_mean_rmse_N": 0.1621535929830346,
+      "modular_mean_rmse_N": 0.10182889686299752,
+      "mean_paired_gain_N": 0.0603246961200371,
+      "relative_gain_pct": 37.20219515971415,
+      "improved_seed_count": 5,
+      "tied_seed_count": 0,
+      "worse_seed_count": 0,
+      "separation_row_balanced_mean_N": 0.08670147394520203,
+      "separation_appearance_mean_N": 0.09383467537532238,
+      "normalized_row_balanced_separation_pct": 11.576736112938939,
+      "per_seed": {
+        "1": {
+          "matlab_rmse_N": 0.17858143401559565,
+          "modular_rmse_N": 0.14435893517501688,
+          "paired_gain_N": 0.03422249884057876,
+          "relative_gain_pct": 19.163525609045166,
+          "absolute_separation_mean_N": 0.06459287181501307,
+          "closer_to_experiment_appearances": 4
+        },
+        "7": {
+          "matlab_rmse_N": 0.15365800987631434,
+          "modular_rmse_N": 0.09932801878125182,
+          "paired_gain_N": 0.05432999109506252,
+          "relative_gain_pct": 35.3577344511978,
+          "absolute_separation_mean_N": 0.0725257300149907,
+          "closer_to_experiment_appearances": 4
+        },
+        "42": {
+          "matlab_rmse_N": 0.14465176024347393,
+          "modular_rmse_N": 0.08106107368199818,
+          "paired_gain_N": 0.06359068656147575,
+          "relative_gain_pct": 43.961225535342,
+          "absolute_separation_mean_N": 0.12912264706774654,
+          "closer_to_experiment_appearances": 4
+        },
+        "123": {
+          "matlab_rmse_N": 0.13858375916580706,
+          "modular_rmse_N": 0.06139853730886201,
+          "paired_gain_N": 0.07718522185694505,
+          "relative_gain_pct": 55.695719557295035,
+          "absolute_separation_mean_N": 0.10645525427593068,
+          "closer_to_experiment_appearances": 4
+        },
+        "200": {
+          "matlab_rmse_N": 0.1952930016139821,
+          "modular_rmse_N": 0.12299791936785869,
+          "paired_gain_N": 0.07229508224612342,
+          "relative_gain_pct": 37.0187777588787,
+          "absolute_separation_mean_N": 0.09647687370293087,
+          "closer_to_experiment_appearances": 4
+        }
+      }
+    }
+  ],
+  "rankings": {
+    "absolute_rmse_gain_N": [
+      "guijiao20_label180",
+      "Rguijiao20_label180",
+      "PVC10_label180",
+      "guijiao10_label0",
+      "PVC10_label0",
+      "Rguijiao10_label0",
+      "PVC20_label180",
+      "Rguijiao20_label0",
+      "guijiao20_label0",
+      "Rguijiao10_label180",
+      "PVC20_label0",
+      "guijiao10_label180"
+    ],
+    "relative_rmse_gain_pct": [
+      "Rguijiao20_label180",
+      "guijiao20_label180",
+      "guijiao10_label0",
+      "PVC10_label180",
+      "Rguijiao10_label0",
+      "PVC10_label0",
+      "PVC20_label180",
+      "Rguijiao20_label0",
+      "PVC20_label0",
+      "guijiao20_label0",
+      "Rguijiao10_label180",
+      "guijiao10_label180"
+    ],
+    "absolute_prediction_separation_N": [
+      "guijiao20_label180",
+      "PVC10_label180",
+      "Rguijiao20_label180",
+      "guijiao10_label0",
+      "PVC10_label0",
+      "guijiao20_label0",
+      "Rguijiao10_label0",
+      "PVC20_label0",
+      "Rguijiao10_label180",
+      "guijiao10_label180",
+      "Rguijiao20_label0",
+      "PVC20_label180"
+    ],
+    "appearance_prediction_separation_N": [
+      "guijiao20_label180",
+      "PVC10_label180",
+      "guijiao10_label0",
+      "Rguijiao20_label180",
+      "guijiao20_label0",
+      "Rguijiao10_label0",
+      "PVC10_label0",
+      "Rguijiao10_label180",
+      "PVC20_label0",
+      "guijiao10_label180",
+      "PVC20_label180",
+      "Rguijiao20_label0"
+    ],
+    "force_normalized_separation_pct": [
+      "guijiao10_label0",
+      "guijiao20_label180",
+      "PVC10_label180",
+      "Rguijiao20_label180",
+      "Rguijiao10_label0",
+      "guijiao20_label0",
+      "Rguijiao10_label180",
+      "guijiao10_label180",
+      "PVC10_label0",
+      "Rguijiao20_label0",
+      "PVC20_label0",
+      "PVC20_label180"
+    ]
+  },
+  "group_means": {
+    "PVC_10": {
+      "matlab_mean_rmse_N": 0.13970794296763064,
+      "modular_mean_rmse_N": 0.11672743044233402,
+      "mean_paired_gain_N": 0.022980512525296627,
+      "relative_gain_pct": 16.44896634876447,
+      "improved_seed_count": 3
+    },
+    "PVC_20": {
+      "matlab_mean_rmse_N": 0.208482249768798,
+      "modular_mean_rmse_N": 0.2105329382480552,
+      "mean_paired_gain_N": -0.002050688479257173,
+      "relative_gain_pct": -0.9836273742879073,
+      "improved_seed_count": 3
+    },
+    "Rguijiao_10": {
+      "matlab_mean_rmse_N": 0.07368420137099013,
+      "modular_mean_rmse_N": 0.07129834291489745,
+      "mean_paired_gain_N": 0.002385858456092682,
+      "relative_gain_pct": 3.2379511641582472,
+      "improved_seed_count": 2
+    },
+    "Rguijiao_20": {
+      "matlab_mean_rmse_N": 0.11608506598481132,
+      "modular_mean_rmse_N": 0.09170909271188275,
+      "mean_paired_gain_N": 0.02437597327292857,
+      "relative_gain_pct": 20.998371380620085,
+      "improved_seed_count": 5
+    },
+    "guijiao_10": {
+      "matlab_mean_rmse_N": 0.0786279707855865,
+      "modular_mean_rmse_N": 0.07063808240720298,
+      "mean_paired_gain_N": 0.00798988837838353,
+      "relative_gain_pct": 10.161636245416327,
+      "improved_seed_count": 4
+    },
+    "guijiao_20": {
+      "matlab_mean_rmse_N": 0.12441493341096477,
+      "modular_mean_rmse_N": 0.08853742635667697,
+      "mean_paired_gain_N": 0.03587750705428781,
+      "relative_gain_pct": 28.83697806257548,
+      "improved_seed_count": 5
+    }
+  },
+  "PVC_vs_guijiao20": [
+    {
+      "pvc_configuration": "PVC20_label0",
+      "guijiao_configuration": "guijiao20_label0",
+      "pvc_minus_guijiao_absolute_gain_N": -0.00408266936274051,
+      "pvc_minus_guijiao_relative_gain_percentage_points": 0.182725240626457,
+      "pvc_minus_guijiao_row_balanced_separation_N": -0.0015693812509490444,
+      "pvc_to_guijiao_row_balanced_separation_ratio": 0.9296587237515958,
+      "pvc_to_guijiao_unique_mean_force_ratio": 2.698907104330055,
+      "pvc_to_guijiao_normalized_separation_ratio": 0.3444574740123793,
+      "common_U_count": 9,
+      "common_U_m_s": "0.07500000000000001;0.1;0.125;0.22500000000000003;0.3;0.375;0.4;0.45;0.475",
+      "common_U_pvc_mean_force_N": 1.3453856928873715,
+      "common_U_guijiao_mean_force_N": 0.593076455978614,
+      "common_U_pvc_to_guijiao_force_ratio": 2.268486093698323,
+      "common_U_pvc_separation_N": 0.02182848547286663,
+      "common_U_guijiao_separation_N": 0.02378338046014783,
+      "common_U_pvc_normalized_separation_pct": 1.622470462430731,
+      "common_U_guijiao_normalized_separation_pct": 4.010171069917745
+    },
+    {
+      "pvc_configuration": "PVC20_label0",
+      "guijiao_configuration": "guijiao20_label180",
+      "pvc_minus_guijiao_absolute_gain_N": -0.067721092979468,
+      "pvc_minus_guijiao_relative_gain_percentage_points": -41.966042797314195,
+      "pvc_minus_guijiao_row_balanced_separation_N": -0.06595989732545637,
+      "pvc_to_guijiao_row_balanced_separation_ratio": 0.23922980401526933,
+      "pvc_to_guijiao_unique_mean_force_ratio": 2.0013826168026894,
+      "pvc_to_guijiao_normalized_separation_ratio": 0.1195322683462951,
+      "common_U_count": 10,
+      "common_U_m_s": "0.07500000000000001;0.1;0.125;0.22500000000000003;0.25;0.275;0.425;0.45;0.475;0.5",
+      "common_U_pvc_mean_force_N": 1.4171717121610405,
+      "common_U_guijiao_mean_force_N": 0.8751316469131083,
+      "common_U_pvc_to_guijiao_force_ratio": 1.6193811721469504,
+      "common_U_pvc_separation_N": 0.014427518259613348,
+      "common_U_guijiao_separation_N": 0.10439884765439282,
+      "common_U_pvc_normalized_separation_pct": 1.01805011600273,
+      "common_U_guijiao_normalized_separation_pct": 11.9295020380812
+    },
+    {
+      "pvc_configuration": "PVC20_label180",
+      "guijiao_configuration": "guijiao20_label0",
+      "pvc_minus_guijiao_absolute_gain_N": 0.0030878926320253614,
+      "pvc_minus_guijiao_relative_gain_percentage_points": 4.853590498203367,
+      "pvc_minus_guijiao_row_balanced_separation_N": -0.008641677500629632,
+      "pvc_to_guijiao_row_balanced_separation_ratio": 0.6126711568945941,
+      "pvc_to_guijiao_unique_mean_force_ratio": 1.9957160628119708,
+      "pvc_to_guijiao_normalized_separation_ratio": 0.30699314812916734,
+      "common_U_count": 6,
+      "common_U_m_s": "0.05;0.1;0.125;0.22500000000000003;0.3;0.32499999999999996",
+      "common_U_pvc_mean_force_N": 0.8228309248186729,
+      "common_U_guijiao_mean_force_N": 0.35040047966986226,
+      "common_U_pvc_to_guijiao_force_ratio": 2.348258557162712,
+      "common_U_pvc_separation_N": 0.014861506648159212,
+      "common_U_guijiao_separation_N": 0.013013544597594948,
+      "common_U_pvc_normalized_separation_pct": 1.8061434250826487,
+      "common_U_guijiao_normalized_separation_pct": 3.7139060454072306
+    },
+    {
+      "pvc_configuration": "PVC20_label180",
+      "guijiao_configuration": "guijiao20_label180",
+      "pvc_minus_guijiao_absolute_gain_N": -0.06055053098470213,
+      "pvc_minus_guijiao_relative_gain_percentage_points": -37.29517753973729,
+      "pvc_minus_guijiao_row_balanced_separation_N": -0.07303219357513696,
+      "pvc_to_guijiao_row_balanced_separation_ratio": 0.15765914635666375,
+      "pvc_to_guijiao_unique_mean_force_ratio": 1.4799292016303962,
+      "pvc_to_guijiao_normalized_separation_ratio": 0.10653154636247135,
+      "common_U_count": 8,
+      "common_U_m_s": "0.05;0.1;0.125;0.15000000000000002;0.22500000000000003;0.25;0.275;0.5",
+      "common_U_pvc_mean_force_N": 1.0602985391028237,
+      "common_U_guijiao_mean_force_N": 0.617232275217527,
+      "common_U_pvc_to_guijiao_force_ratio": 1.7178274398064324,
+      "common_U_pvc_separation_N": 0.009094898473892214,
+      "common_U_guijiao_separation_N": 0.06763037537526476,
+      "common_U_pvc_normalized_separation_pct": 0.8577677077238929,
+      "common_U_guijiao_normalized_separation_pct": 10.957038069895201
+    },
+    {
+      "pvc_configuration": "PVC10_label0",
+      "guijiao_configuration": "guijiao20_label0",
+      "pvc_minus_guijiao_absolute_gain_N": 0.016278408242697794,
+      "pvc_minus_guijiao_relative_gain_percentage_points": 17.94340715303374,
+      "pvc_minus_guijiao_row_balanced_separation_N": 0.005387602233673648,
+      "pvc_to_guijiao_row_balanced_separation_ratio": 1.241477854285684,
+      "pvc_to_guijiao_unique_mean_force_ratio": 1.4859331619435172,
+      "pvc_to_guijiao_normalized_separation_ratio": 0.835487009834211,
+      "common_U_count": 8,
+      "common_U_m_s": "0.05;0.1;0.175;0.22500000000000003;0.3;0.35;0.375;0.4",
+      "common_U_pvc_mean_force_N": 0.6529576953091047,
+      "common_U_guijiao_mean_force_N": 0.5076719017240405,
+      "common_U_pvc_to_guijiao_force_ratio": 1.2861804899811817,
+      "common_U_pvc_separation_N": 0.025005145221166147,
+      "common_U_guijiao_separation_N": 0.019471231909348366,
+      "common_U_pvc_normalized_separation_pct": 3.8295199521814225,
+      "common_U_guijiao_normalized_separation_pct": 3.835396807115889
+    },
+    {
+      "pvc_configuration": "PVC10_label0",
+      "guijiao_configuration": "guijiao20_label180",
+      "pvc_minus_guijiao_absolute_gain_N": -0.047360015374029694,
+      "pvc_minus_guijiao_relative_gain_percentage_points": -24.205360884906916,
+      "pvc_minus_guijiao_row_balanced_separation_N": -0.05900291384083367,
+      "pvc_to_guijiao_row_balanced_separation_ratio": 0.3194704639263075,
+      "pvc_to_guijiao_unique_mean_force_ratio": 1.1018981702901633,
+      "pvc_to_guijiao_normalized_separation_ratio": 0.2899273930568204,
+      "common_U_count": 7,
+      "common_U_m_s": "0.05;0.1;0.175;0.22500000000000003;0.275;0.425;0.5",
+      "common_U_pvc_mean_force_N": 0.7316186456933101,
+      "common_U_guijiao_mean_force_N": 0.7273399294778262,
+      "common_U_pvc_to_guijiao_force_ratio": 1.0058826912177854,
+      "common_U_pvc_separation_N": 0.02020889951191465,
+      "common_U_guijiao_separation_N": 0.08649729055194212,
+      "common_U_pvc_normalized_separation_pct": 2.762217670486502,
+      "common_U_guijiao_normalized_separation_pct": 11.892278568294811
+    },
+    {
+      "pvc_configuration": "PVC10_label180",
+      "guijiao_configuration": "guijiao20_label0",
+      "pvc_minus_guijiao_absolute_gain_N": 0.03209051961952695,
+      "pvc_minus_guijiao_relative_gain_percentage_points": 22.21345428308976,
+      "pvc_minus_guijiao_row_balanced_separation_N": 0.06128272247594206,
+      "pvc_to_guijiao_row_balanced_separation_ratio": 3.746754434798898,
+      "pvc_to_guijiao_unique_mean_force_ratio": 1.8904234266604474,
+      "pvc_to_guijiao_normalized_separation_ratio": 1.9819657236356703,
+      "common_U_count": 10,
+      "common_U_m_s": "0.07500000000000001;0.125;0.175;0.22500000000000003;0.3;0.32499999999999996;0.35;0.375;0.45;0.475",
+      "common_U_pvc_mean_force_N": 1.0850695982925604,
+      "common_U_guijiao_mean_force_N": 0.61763158837447,
+      "common_U_pvc_to_guijiao_force_ratio": 1.7568233534627489,
+      "common_U_pvc_separation_N": 0.09089743471196973,
+      "common_U_guijiao_separation_N": 0.024905352809024305,
+      "common_U_pvc_normalized_separation_pct": 8.377106395295174,
+      "common_U_guijiao_normalized_separation_pct": 4.0323962177148545
+    },
+    {
+      "pvc_configuration": "PVC10_label180",
+      "guijiao_configuration": "guijiao20_label180",
+      "pvc_minus_guijiao_absolute_gain_N": -0.03154790399720054,
+      "pvc_minus_guijiao_relative_gain_percentage_points": -19.935313754850895,
+      "pvc_minus_guijiao_row_balanced_separation_N": -0.0031077935985652644,
+      "pvc_to_guijiao_row_balanced_separation_ratio": 0.9641552391539562,
+      "pvc_to_guijiao_unique_mean_force_ratio": 1.4018491330971374,
+      "pvc_to_guijiao_normalized_separation_ratio": 0.687773895486047,
+      "common_U_count": 10,
+      "common_U_m_s": "0.07500000000000001;0.125;0.15000000000000002;0.175;0.22500000000000003;0.25;0.275;0.45;0.475;0.5",
+      "common_U_pvc_mean_force_N": 1.0451678620664537,
+      "common_U_guijiao_mean_force_N": 0.8166159275931311,
+      "common_U_pvc_to_guijiao_force_ratio": 1.2798769002056447,
+      "common_U_pvc_separation_N": 0.07242918529350223,
+      "common_U_guijiao_separation_N": 0.09340591488128377,
+      "common_U_pvc_normalized_separation_pct": 6.929909340141674,
+      "common_U_guijiao_normalized_separation_pct": 11.438169612560156
+    }
+  ],
+  "coverage_and_membership": {
+    "all_configuration_seed_sets_exact": true,
+    "all_configurations_have_four_test_rows_per_seed": true,
+    "PVC_appearances": 80,
+    "PVC_distinct_rows": 51,
+    "guijiao20_appearances": 40,
+    "guijiao20_distinct_rows": 26,
+    "plotted_points": 313,
+    "plotted_point_recheck_failures": 0,
+    "plotted_point_provenance": {
+      "source_csv_row_mapping": "PASS",
+      "experiment_points": 51,
+      "matlab_points": 102,
+      "modular_force_points": 80,
+      "modular_residual_points": 80,
+      "modular_appearance_points": 80,
+      "modular_source_line_rule": "For each Modular plotted appearance, source_csv_lines is the line for that appearance seed; eligible_seeds records all seeds eligible for the same distinct row.",
+      "baseline_source_line_rule": "Experiment and MATLAB distinct-row marks retain the complete eligible source-line list for that row.",
+      "false_positive_interpretation": "Requiring a Modular appearance source_csv_lines field to list every eligible row seed would be an invalid provenance check; the saved fields intentionally distinguish appearance identity from row membership."
+    }
+  },
+  "claim_assessment": {
+    "PVC10_label180_substantial_separation": {
+      "status": "CONFIRMED",
+      "evidence": "0.08359368034663676 N row-balanced separation; rank 2 of 12; 0.028776792122836563 N mean paired gain, rank 3 of 12; gain is positive in 3/5 seeds and negative in seeds 123 and 200."
+    },
+    "PVC10_label180_does_not_exceed_guijiao20_label180": {
+      "status": "CONFIRMED",
+      "evidence": "PVC 0.08359368034663676 vs guijiao20 label180 0.08670147394520203 N row-balanced separation; PVC +0.028776792122836563 vs +0.06032469612003709 N gain; PVC +17.266881404863256% vs +37.20219515971415%; 3/5 vs 5/5 improved seeds."
+    },
+    "PVC20_smaller_separation_and_slightly_worse_mean_accuracy_with_modular": {
+      "status": "CONFIRMED",
+      "evidence": "PVC20 label0 separation 0.020741576619745662 N and gain -0.007396396859430891 N (-4.763847637600026%); label180 separation 0.013669280370065075 N and gain -0.00022583486466502546 N (-0.09298238002313607%). Group PVC20 mean 0.20848224976879806 -> 0.21053293824805525 N (-0.9836273742879073%)."
+    },
+    "broad_claim_PVC_better_or_stronger_improvement": {
+      "status": "NOT_SUPPORTED",
+      "evidence": "PVC10 improves, but its group gain +16.448966348764454% is below guijiao20 +28.83697806257549%; PVC20 worsens by -0.9836273742879073%. PVC10 label180 is below guijiao20 label180 on both gain and separation, while PVC10 label0 exceeds only guijiao20 label0 separation (0.027698560104368355 vs 0.022310957870694703 N) and gain (+0.012964680746007406 vs -0.003313727496690387 N)."
+    },
+    "separation_equals_accuracy_improvement": {
+      "status": "REFUTED",
+      "evidence": "Rank leaders differ: absolute gain guijiao20 label180, Rguijiao20 label180, PVC10 label180; relative gain Rguijiao20 label180, guijiao20 label180, guijiao10 label0; row-balanced separation guijiao20 label180, PVC10 label180, Rguijiao20 label180."
+    }
+  },
+  "render_inspection": {
+    "files": [
+      "pvc_force_residual.png",
+      "pvc_force_residual.pdf",
+      "pvc_force_residual_pdf_render.png"
+    ],
+    "status": "PASS",
+    "observations": "Actual PNG and PDF render were opened. Four PVC columns show force and signed-residual panels, shared axes, zero residual reference, legend, labels, seed-offset disclosure, overlap disclaimer, and all configuration gain subtitles. No clipping or missing panel/text was observed."
+  },
+  "provenance_interpretation_correction": {
+    "status": "NO_ASSET_DEFECT",
+    "evidence": "The plotted_points.csv seed field identifies each Modular appearance. Its eligible_seeds and source_csv_lines fields intentionally identify all eligible source appearances for the same row; rechecking those as row-level sets against the source CSV gives zero failures. A check that requires eligible_seeds to equal the individual seed would create false failures for rows held out in multiple seeds."
+  },
+  "protected_assets": "No assets other than this independent_verification.json were written by this verification.",
+  "seed_membership": {
+    "PVC10_label0": {
+      "40": [
+        7
+      ],
+      "45": [
+        7,
+        42,
+        123
+      ],
+      "48": [
+        7,
+        42,
+        200
+      ],
+      "50": [
+        7,
+        42
+      ],
+      "38": [
+        1
+      ],
+      "43": [
+        1,
+        123
+      ],
+      "53": [
+        1,
+        123
+      ],
+      "56": [
+        1
+      ],
+      "44": [
+        42,
+        200
+      ],
+      "47": [
+        123
+      ],
+      "51": [
+        200
+      ],
+      "52": [
+        200
+      ]
+    },
+    "PVC10_label180": {
+      "60": [
+        1,
+        7,
+        42,
+        200
+      ],
+      "64": [
+        7
+      ],
+      "69": [
+        7
+      ],
+      "73": [
+        1,
+        7
+      ],
+      "62": [
+        1
+      ],
+      "68": [
+        1,
+        200
+      ],
+      "63": [
+        42
+      ],
+      "74": [
+        42
+      ],
+      "75": [
+        42
+      ],
+      "58": [
+        123
+      ],
+      "61": [
+        123
+      ],
+      "65": [
+        123
+      ],
+      "67": [
+        123
+      ],
+      "66": [
+        200
+      ],
+      "70": [
+        200
+      ]
+    },
+    "PVC20_label0": {
+      "3": [
+        7
+      ],
+      "8": [
+        7
+      ],
+      "10": [
+        1,
+        7,
+        123
+      ],
+      "14": [
+        7,
+        42,
+        200
+      ],
+      "1": [
+        1
+      ],
+      "16": [
+        1
+      ],
+      "18": [
+        1,
+        123
+      ],
+      "7": [
+        42,
+        123
+      ],
+      "9": [
+        42
+      ],
+      "17": [
+        42,
+        200
+      ],
+      "2": [
+        123
+      ],
+      "13": [
+        200
+      ],
+      "15": [
+        200
+      ]
+    },
+    "PVC20_label180": {
+      "19": [
+        7,
+        200
+      ],
+      "23": [
+        7,
+        200
+      ],
+      "29": [
+        7
+      ],
+      "37": [
+        1,
+        7,
+        42
+      ],
+      "25": [
+        1,
+        123
+      ],
+      "26": [
+        1,
+        42,
+        123
+      ],
+      "28": [
+        1,
+        42
+      ],
+      "27": [
+        42
+      ],
+      "21": [
+        123
+      ],
+      "22": [
+        123,
+        200
+      ],
+      "30": [
+        200
+      ]
+    },
+    "Rguijiao10_label0": {
+      "119": [
+        7
+      ],
+      "123": [
+        7
+      ],
+      "128": [
+        1,
+        7,
+        42,
+        123
+      ],
+      "129": [
+        7,
+        123
+      ],
+      "117": [
+        1,
+        200
+      ],
+      "121": [
+        1
+      ],
+      "126": [
+        1,
+        200
+      ],
+      "120": [
+        42
+      ],
+      "124": [
+        42
+      ],
+      "130": [
+        42
+      ],
+      "116": [
+        123
+      ],
+      "122": [
+        123
+      ],
+      "114": [
+        200
+      ],
+      "131": [
+        200
+      ]
+    },
+    "Rguijiao10_label180": {
+      "135": [
+        7,
+        200
+      ],
+      "140": [
+        7,
+        123
+      ],
+      "144": [
+        7
+      ],
+      "148": [
+        7,
+        123,
+        200
+      ],
+      "133": [
+        1,
+        123
+      ],
+      "136": [
+        1,
+        42
+      ],
+      "137": [
+        1,
+        200
+      ],
+      "143": [
+        1
+      ],
+      "138": [
+        42
+      ],
+      "139": [
+        42,
+        123
+      ],
+      "147": [
+        42
+      ],
+      "134": [
+        200
+      ]
+    },
+    "Rguijiao20_label0": {
+      "79": [
+        7
+      ],
+      "83": [
+        7,
+        200
+      ],
+      "88": [
+        7
+      ],
+      "91": [
+        7
+      ],
+      "77": [
+        1,
+        200
+      ],
+      "81": [
+        1
+      ],
+      "82": [
+        1
+      ],
+      "84": [
+        1
+      ],
+      "78": [
+        42,
+        123
+      ],
+      "85": [
+        42,
+        200
+      ],
+      "86": [
+        42
+      ],
+      "90": [
+        42,
+        123
+      ],
+      "89": [
+        123
+      ],
+      "92": [
+        123
+      ],
+      "76": [
+        200
+      ]
+    },
+    "Rguijiao20_label180": {
+      "101": [
+        1,
+        7
+      ],
+      "106": [
+        7
+      ],
+      "107": [
+        1,
+        7,
+        200
+      ],
+      "111": [
+        7
+      ],
+      "96": [
+        1,
+        123
+      ],
+      "99": [
+        1,
+        42,
+        123
+      ],
+      "95": [
+        42,
+        200
+      ],
+      "98": [
+        42
+      ],
+      "104": [
+        42,
+        200
+      ],
+      "100": [
+        123
+      ],
+      "108": [
+        123
+      ],
+      "110": [
+        200
+      ]
+    },
+    "guijiao10_label0": {
+      "190": [
+        7
+      ],
+      "191": [
+        1,
+        7
+      ],
+      "194": [
+        7,
+        123,
+        200
+      ],
+      "206": [
+        7,
+        123,
+        200
+      ],
+      "192": [
+        1
+      ],
+      "195": [
+        1,
+        200
+      ],
+      "201": [
+        1
+      ],
+      "193": [
+        42
+      ],
+      "199": [
+        42
+      ],
+      "202": [
+        42,
+        200
+      ],
+      "208": [
+        42
+      ],
+      "200": [
+        123
+      ],
+      "203": [
+        123
+      ]
+    },
+    "guijiao10_label180": {
+      "211": [
+        7
+      ],
+      "212": [
+        7
+      ],
+      "214": [
+        1,
+        7
+      ],
+      "222": [
+        7,
+        42,
+        200
+      ],
+      "210": [
+        1
+      ],
+      "216": [
+        1
+      ],
+      "218": [
+        1,
+        42,
+        123
+      ],
+      "221": [
+        42,
+        123
+      ],
+      "225": [
+        42,
+        123,
+        200
+      ],
+      "227": [
+        123
+      ],
+      "209": [
+        200
+      ],
+      "219": [
+        200
+      ]
+    },
+    "guijiao20_label0": {
+      "154": [
+        7
+      ],
+      "155": [
+        7
+      ],
+      "162": [
+        7,
+        42
+      ],
+      "166": [
+        1,
+        7,
+        42
+      ],
+      "159": [
+        1,
+        123
+      ],
+      "163": [
+        1
+      ],
+      "169": [
+        1,
+        200
+      ],
+      "153": [
+        42
+      ],
+      "168": [
+        42,
+        123
+      ],
+      "164": [
+        123
+      ],
+      "165": [
+        123,
+        200
+      ],
+      "152": [
+        200
+      ],
+      "157": [
+        200
+      ]
+    },
+    "guijiao20_label180": {
+      "172": [
+        7,
+        42,
+        200
+      ],
+      "176": [
+        7,
+        123
+      ],
+      "180": [
+        7
+      ],
+      "186": [
+        1,
+        7,
+        42,
+        200
+      ],
+      "173": [
+        1
+      ],
+      "174": [
+        1
+      ],
+      "175": [
+        1
+      ],
+      "179": [
+        42
+      ],
+      "189": [
+        42
+      ],
+      "171": [
+        123
+      ],
+      "187": [
+        123
+      ],
+      "188": [
+        123,
+        200
+      ],
+      "178": [
+        200
+      ]
+    }
+  },
+  "asset_verdict": {
+    "status": "PASS_NO_REAL_DEFECT",
+    "correction_required": false,
+    "real_defect_found": false,
+    "interpretation": "The earlier DEFECT_FOUND artifact reflected an incorrect check of per-appearance source lines, not a defect in the PVC bundle. No plot, CSV, JSON companion, source prediction, manuscript, or production plotting asset was corrected."
+  },
+  "PVC_direct_evidence": {
+    "PVC20_label0": {
+      "matlab_mean_rmse_N": 0.15526098696047105,
+      "modular_mean_rmse_N": 0.16265738381990197,
+      "mean_paired_gain_N": -0.007396396859430897,
+      "relative_gain_pct": -4.763847637600046,
+      "improved_seed_count": 2,
+      "tied_seed_count": 0,
+      "worse_seed_count": 3,
+      "separation_row_balanced_mean_N": 0.020741576619745662,
+      "separation_appearance_mean_N": 0.02050241931416903,
+      "normalized_row_balanced_separation_pct": 1.3837935276260624,
+      "per_seed": {
+        "1": {
+          "matlab_rmse_N": 0.19086498583297243,
+          "modular_rmse_N": 0.19961883366490232,
+          "paired_gain_N": -0.008753847831929895,
+          "relative_gain_pct": -4.586408446644301,
+          "absolute_separation_mean_N": 0.02787667887185585,
+          "closer_to_experiment_appearances": 2
+        },
+        "7": {
+          "matlab_rmse_N": 0.19784699952782006,
+          "modular_rmse_N": 0.19419623428917662,
+          "paired_gain_N": 0.0036507652386434386,
+          "relative_gain_pct": 1.845246704451583,
+          "absolute_separation_mean_N": 0.003320537064748816,
+          "closer_to_experiment_appearances": 2
+        },
+        "42": {
+          "matlab_rmse_N": 0.14807586683164928,
+          "modular_rmse_N": 0.14744995472668257,
+          "paired_gain_N": 0.0006259121049667082,
+          "relative_gain_pct": 0.42269690420135886,
+          "absolute_separation_mean_N": 0.006730265390296142,
+          "closer_to_experiment_appearances": 2
+        },
+        "123": {
+          "matlab_rmse_N": 0.18670499505968513,
+          "modular_rmse_N": 0.18731385722293198,
+          "paired_gain_N": -0.0006088621632468483,
+          "relative_gain_pct": -0.32610919865974103,
+          "absolute_separation_mean_N": 0.005272733458826971,
+          "closer_to_experiment_appearances": 3
+        },
+        "200": {
+          "matlab_rmse_N": 0.05281208755022843,
+          "modular_rmse_N": 0.08470803919581632,
+          "paired_gain_N": -0.03189595164558789,
+          "relative_gain_pct": -60.3951730089297,
+          "absolute_separation_mean_N": 0.05931188178511737,
+          "closer_to_experiment_appearances": 1
+        }
+      }
+    },
+    "PVC20_label180": {
+      "matlab_mean_rmse_N": 0.24287920422006531,
+      "modular_mean_rmse_N": 0.24310503908473038,
+      "mean_paired_gain_N": -0.00022583486466502546,
+      "relative_gain_pct": -0.09298238002313607,
+      "improved_seed_count": 3,
+      "tied_seed_count": 0,
+      "worse_seed_count": 2,
+      "separation_row_balanced_mean_N": 0.013669280370065075,
+      "separation_appearance_mean_N": 0.01289730580838735,
+      "normalized_row_balanced_separation_pct": 1.2332875999416508,
+      "per_seed": {
+        "1": {
+          "matlab_rmse_N": 0.28552653294196173,
+          "modular_rmse_N": 0.27537438145758986,
+          "paired_gain_N": 0.010152151484371874,
+          "relative_gain_pct": 3.5555895207943693,
+          "absolute_separation_mean_N": 0.013039501416507115,
+          "closer_to_experiment_appearances": 1
+        },
+        "7": {
+          "matlab_rmse_N": 0.30998233311418305,
+          "modular_rmse_N": 0.304354253819416,
+          "paired_gain_N": 0.005628079294767052,
+          "relative_gain_pct": 1.8156129216221912,
+          "absolute_separation_mean_N": 0.006164747178062296,
+          "closer_to_experiment_appearances": 2
+        },
+        "42": {
+          "matlab_rmse_N": 0.28627638724233123,
+          "modular_rmse_N": 0.27622230895875016,
+          "paired_gain_N": 0.01005407828358107,
+          "relative_gain_pct": 3.512018011834959,
+          "absolute_separation_mean_N": 0.013680851265014227,
+          "closer_to_experiment_appearances": 1
+        },
+        "123": {
+          "matlab_rmse_N": 0.12073089588503946,
+          "modular_rmse_N": 0.12541780272744837,
+          "paired_gain_N": -0.004686906842408911,
+          "relative_gain_pct": -3.882110546808007,
+          "absolute_separation_mean_N": 0.011899221640283855,
+          "closer_to_experiment_appearances": 2
+        },
+        "200": {
+          "matlab_rmse_N": 0.2118798719168112,
+          "modular_rmse_N": 0.23415644846044742,
+          "paired_gain_N": -0.022276576543636212,
+          "relative_gain_pct": -10.513776670764884,
+          "absolute_separation_mean_N": 0.019702207542069246,
+          "closer_to_experiment_appearances": 2
+        }
+      }
+    },
+    "PVC10_label0": {
+      "matlab_mean_rmse_N": 0.09975260491809027,
+      "modular_mean_rmse_N": 0.08678792417208286,
+      "mean_paired_gain_N": 0.012964680746007406,
+      "relative_gain_pct": 12.996834274807235,
+      "improved_seed_count": 5,
+      "tied_seed_count": 0,
+      "worse_seed_count": 0,
+      "separation_row_balanced_mean_N": 0.027698560104368355,
+      "separation_appearance_mean_N": 0.023168677620364404,
+      "normalized_row_balanced_separation_pct": 3.356412921331135,
+      "per_seed": {
+        "1": {
+          "matlab_rmse_N": 0.07386039294238184,
+          "modular_rmse_N": 0.05308615474642,
+          "paired_gain_N": 0.020774238195961837,
+          "relative_gain_pct": 28.126357535313588,
+          "absolute_separation_mean_N": 0.030913636422813074,
+          "closer_to_experiment_appearances": 2
+        },
+        "7": {
+          "matlab_rmse_N": 0.11899170840565987,
+          "modular_rmse_N": 0.10473550349628984,
+          "paired_gain_N": 0.014256204909370032,
+          "relative_gain_pct": 11.9808389175896,
+          "absolute_separation_mean_N": 0.012903444129806579,
+          "closer_to_experiment_appearances": 4
+        },
+        "42": {
+          "matlab_rmse_N": 0.11884702098692089,
+          "modular_rmse_N": 0.10732740800872363,
+          "paired_gain_N": 0.011519612978197258,
+          "relative_gain_pct": 9.692807512158836,
+          "absolute_separation_mean_N": 0.011589095833658802,
+          "closer_to_experiment_appearances": 4
+        },
+        "123": {
+          "matlab_rmse_N": 0.09897606545171733,
+          "modular_rmse_N": 0.0831660641023493,
+          "paired_gain_N": 0.01581000134936804,
+          "relative_gain_pct": 15.973560150338063,
+          "absolute_separation_mean_N": 0.016639719260516127,
+          "closer_to_experiment_appearances": 3
+        },
+        "200": {
+          "matlab_rmse_N": 0.08808783680377143,
+          "modular_rmse_N": 0.08562449050663157,
+          "paired_gain_N": 0.0024633462971398595,
+          "relative_gain_pct": 2.796465876017962,
+          "absolute_separation_mean_N": 0.043797492455027454,
+          "closer_to_experiment_appearances": 2
+        }
+      }
+    },
+    "PVC10_label180": {
+      "matlab_mean_rmse_N": 0.16665888557462102,
+      "modular_mean_rmse_N": 0.13788209345178445,
+      "mean_paired_gain_N": 0.028776792122836563,
+      "relative_gain_pct": 17.266881404863256,
+      "improved_seed_count": 3,
+      "tied_seed_count": 0,
+      "worse_seed_count": 2,
+      "separation_row_balanced_mean_N": 0.08359368034663676,
+      "separation_appearance_mean_N": 0.07975981896540357,
+      "normalized_row_balanced_separation_pct": 7.962176893410011,
+      "per_seed": {
+        "1": {
+          "matlab_rmse_N": 0.1781696018362504,
+          "modular_rmse_N": 0.13863688384734643,
+          "paired_gain_N": 0.03953271798890398,
+          "relative_gain_pct": 22.188250734958228,
+          "absolute_separation_mean_N": 0.08562761278805249,
+          "closer_to_experiment_appearances": 3
+        },
+        "7": {
+          "matlab_rmse_N": 0.16477308962596315,
+          "modular_rmse_N": 0.0879781362998027,
+          "paired_gain_N": 0.07679495332616046,
+          "relative_gain_pct": 46.606489870697885,
+          "absolute_separation_mean_N": 0.09184275046588228,
+          "closer_to_experiment_appearances": 3
+        },
+        "42": {
+          "matlab_rmse_N": 0.3043210552982688,
+          "modular_rmse_N": 0.21521167177030975,
+          "paired_gain_N": 0.08910938352795905,
+          "relative_gain_pct": 29.28137306852523,
+          "absolute_separation_mean_N": 0.07132423371760245,
+          "closer_to_experiment_appearances": 4
+        },
+        "123": {
+          "matlab_rmse_N": 0.08037025699495857,
+          "modular_rmse_N": 0.11931574790369716,
+          "paired_gain_N": -0.038945490908738584,
+          "relative_gain_pct": -48.45759160777791,
+          "absolute_separation_mean_N": 0.05136830206335147,
+          "closer_to_experiment_appearances": 2
+        },
+        "200": {
+          "matlab_rmse_N": 0.10566042411766416,
+          "modular_rmse_N": 0.12826802743776625,
+          "paired_gain_N": -0.022607603320102088,
+          "relative_gain_pct": -21.396472244826608,
+          "absolute_separation_mean_N": 0.09863619579212918,
+          "closer_to_experiment_appearances": 2
+        }
+      }
+    }
+  }
+}

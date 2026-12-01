@@ -1,0 +1,308 @@
+{
+  "status": "PASS",
+  "scope": "Publication consistency, saved-output recomputation and artifact integrity; not experimental validation of physics or new blind testing.",
+  "manuscript": {
+    "path": "A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/manuscript.tex",
+    "sha256": "8f66849acaced9de819dd1bc1f9d0695e7cdfa5208c3ba0e2e6ff40edc1bd01e"
+  },
+  "pdf": {
+    "path": "A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/build_publication_latent_20261015/manuscript.pdf",
+    "sha256": "aa6c6c3596d8c168391e044dcd1df413381d6dcf52ccd268bf726b9457a609b0"
+  },
+  "trace": {
+    "path": "A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/build_publication_latent_20261015/figure_table_trace_final.json",
+    "sha256": "14be9536c021bb99385331fc768dd54a8d9c6269b02ccefc0c12973a4dc0122c"
+  },
+  "verification_script": {
+    "path": "A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/build_publication_latent_20261015/verify_publication.py",
+    "sha256": "ce7dab96dd177934bae701a8fab575ce50f543b639f6962b07ddaa1b5a9994ea"
+  },
+  "independent_verification": {
+    "path": "A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/latent_followup_20261015/independent_verification.json",
+    "sha256": "20140444e97bf4f3e92a5587c889e95b00c5e88ec8b39b76f6d32821a7a508d0"
+  },
+  "metrics": {
+    "status": "PASS",
+    "scalar_comparisons": 656,
+    "max_absolute_difference": 2.220446049250313e-16,
+    "target_csv_count": 24,
+    "source_run_count": 24,
+    "per_config_sample_sd": {
+      "fixed_physics": {
+        "4": {
+          "r2": 1.3597399555105182e-16,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "5": {
+          "r2": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "6": {
+          "r2": 1.3597399555105182e-16,
+          "rmse": 3.3993498887762956e-17,
+          "mae": 0.0
+        },
+        "7": {
+          "r2": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        }
+      },
+      "output_gain": {
+        "4": {
+          "r2": 0.0,
+          "rmse": 3.3993498887762956e-17,
+          "mae": 3.3993498887762956e-17
+        },
+        "5": {
+          "r2": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "6": {
+          "r2": 6.798699777552591e-17,
+          "rmse": 0.0,
+          "mae": 3.3993498887762956e-17
+        },
+        "7": {
+          "r2": 0.0,
+          "rmse": 0.0,
+          "mae": 3.3993498887762956e-17
+        }
+      },
+      "scalar_load": {
+        "4": {
+          "r2": 1.3597399555105182e-16,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "5": {
+          "r2": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "6": {
+          "r2": 1.3597399555105182e-16,
+          "rmse": 3.3993498887762956e-17,
+          "mae": 0.0
+        },
+        "7": {
+          "r2": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        }
+      },
+      "neural_frozen": {
+        "4": {
+          "r2": 0.0028075999866338215,
+          "rmse": 0.006208840997781902,
+          "mae": 0.006149459504280829
+        },
+        "5": {
+          "r2": 0.00800556933608383,
+          "rmse": 0.003223283779893605,
+          "mae": 0.002423012823988127
+        },
+        "6": {
+          "r2": 0.03576436731390343,
+          "rmse": 0.010005588059825408,
+          "mae": 0.01002362876498816
+        },
+        "7": {
+          "r2": 0.011295318828086248,
+          "rmse": 0.003775514225675443,
+          "mae": 0.003391147860917578
+        }
+      },
+      "neural_coupled": {
+        "4": {
+          "r2": 0.0017526530756886516,
+          "rmse": 0.003812565302427296,
+          "mae": 0.0034073619321676875
+        },
+        "5": {
+          "r2": 0.003446597797167923,
+          "rmse": 0.0013899754757759285,
+          "mae": 0.0010378600336302646
+        },
+        "6": {
+          "r2": 0.016353034868100483,
+          "rmse": 0.004608192595660876,
+          "mae": 0.004389185652886726
+        },
+        "7": {
+          "r2": 0.0047224849799071935,
+          "rmse": 0.0015739164557070128,
+          "mae": 0.0015583167923898468
+        }
+      },
+      "plain_ann": {
+        "4": {
+          "r2": 0.10364875718301601,
+          "rmse": 0.04914112827269381,
+          "mae": 0.005296686520132873
+        },
+        "5": {
+          "r2": 0.5606926617771932,
+          "rmse": 0.30346540207109424,
+          "mae": 0.2153440036172482
+        },
+        "6": {
+          "r2": 0.1753469585206047,
+          "rmse": 0.03234813884973276,
+          "mae": 0.028895857557912175
+        },
+        "7": {
+          "r2": 0.2394774532037403,
+          "rmse": 0.09405593089565294,
+          "mae": 0.06597670745983522
+        }
+      },
+      "angle_frozen": {
+        "4": {
+          "r2": 0.11444897252043572,
+          "rmse": 0.07364435637316942,
+          "mae": 0.05807489321480317
+        },
+        "5": {
+          "r2": 0.0006949440534870559,
+          "rmse": 0.0004501965910958612,
+          "mae": 0.0009715678343354066
+        },
+        "6": {
+          "r2": 0.0001210202500573495,
+          "rmse": 9.915991707813082e-05,
+          "mae": 5.835436275340217e-05
+        },
+        "7": {
+          "r2": 0.0013859575624420519,
+          "rmse": 0.0007565028567722678,
+          "mae": 0.0011027299756964583
+        }
+      },
+      "angle_coupled": {
+        "4": {
+          "r2": 0.027079364873383333,
+          "rmse": 0.030753222974711357,
+          "mae": 0.02430609564765258
+        },
+        "5": {
+          "r2": 0.0005817848829146365,
+          "rmse": 0.00028726378403301636,
+          "mae": 0.0016574166069877965
+        },
+        "6": {
+          "r2": 1.0610372135604143e-05,
+          "rmse": 7.737620470567195e-06,
+          "mae": 6.734791060697787e-06
+        },
+        "7": {
+          "r2": 0.0006011887614515872,
+          "rmse": 0.0002437963312987969,
+          "mae": 0.00039955368713381537
+        }
+      }
+    },
+    "scope": "CSV target metrics and seed aggregates; source aggregates from frozen source_metrics.json, without re-solving or retraining"
+  },
+  "protected_files": {
+    "status": "PASS",
+    "files": {
+      "myproject/train_latent_physics_pinn.py": {
+        "expected": "42dbe70e41a37c9174f8ec65b418c143cf349d1a47a252df53db808a80bfa12a",
+        "actual": "42dbe70e41a37c9174f8ec65b418c143cf349d1a47a252df53db808a80bfa12a",
+        "matches": true
+      },
+      "myproject/matlab/calculate_drag_coefficient_v2.m": {
+        "expected": "35461c7642e0b67322e7de7b82297f4323d2a92ade54131672d2d45b576fcf8d",
+        "actual": "35461c7642e0b67322e7de7b82297f4323d2a92ade54131672d2d45b576fcf8d",
+        "matches": true
+      },
+      "myproject/data/pinn_training_data.mat": {
+        "expected": "79c55a367e4b9b54169ea11a425239ef437dd48d94113090ad1d3e38494aaff9",
+        "actual": "79c55a367e4b9b54169ea11a425239ef437dd48d94113090ad1d3e38494aaff9",
+        "matches": true
+      },
+      "myproject/data/pinn_training_data_synth.mat": {
+        "expected": "605bfa7d081b87ffbdfee8f76cafcf0885432fc77b2e1914cb15f9c603b89f84",
+        "actual": "605bfa7d081b87ffbdfee8f76cafcf0885432fc77b2e1914cb15f9c603b89f84",
+        "matches": true
+      },
+      "myproject/runs/pinn_drag/LATEST.txt": {
+        "expected": "a7439b4527b3d0396b409ea2cab210af20d930fa5bb19781efe3da6e13b5e618",
+        "actual": "a7439b4527b3d0396b409ea2cab210af20d930fa5bb19781efe3da6e13b5e618",
+        "matches": true
+      }
+    }
+  },
+  "freeze_manifests": [
+    {
+      "status": "PASS",
+      "file_count": 103,
+      "path": "myproject/experiment_results/latent_science_20261013_followup/formal_seed7_42_123_300/freeze_manifest.json",
+      "sha256": "cada8cbb1444b202c80348a48a57180426ac1cacf138a08e31c62f36235fb678"
+    },
+    {
+      "status": "PASS",
+      "file_count": 41,
+      "path": "myproject/experiment_results/latent_science_20261013/pilot_seed7_100epochs/freeze_manifest.json",
+      "sha256": "b839b38d7ef9620a933f1e1368205e3462ca8e19f16de91d1e1818c4caa95382"
+    }
+  ],
+  "trace_hash_records": 191,
+  "unique_trace_files": 82,
+  "figures": 8,
+  "tables": 11,
+  "uncited_labels": [],
+  "prior_trace_unchanged_records": 49,
+  "prior_trace_unchanged_unique_files": 30,
+  "prior_pdfs_unchanged": {
+    "build_publication_ai_20261012/manuscript.pdf": "afc84206df9c6a99ff57c63560651071b4ef277e7539ffd8700851f1292b701d",
+    "build_publication_restrained_20261012/manuscript.pdf": "66a31e00d130f46e5cc40f66893d125a875b8c5550087477944a4c41a47c8875",
+    "build_publication_differences_20261012/manuscript.pdf": "338465b7bd5ad49d80ea7f2b5a30fdf516539c3fb630dac7ff427c3d1a1ecdb7"
+  },
+  "pages": 20,
+  "embedded_font_subsets": 38,
+  "latex_warnings": 0,
+  "overfull_boxes": 0,
+  "underfull_hboxes": 30,
+  "underfull_vboxes": 4,
+  "page_bound_words_checked": 12512,
+  "xml_control_characters_removed_for_parsing_only": 8,
+  "visual_review": {
+    "contact_sheet": {
+      "path": "A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/build_publication_latent_20261015/page_review/contact.png",
+      "sha256": "0736c2eb7a4cb69920c2946d852f3b4e8ba0fc4ad154f5929390bd55400896a7"
+    },
+    "inspected_full_pages": [
+      5,
+      8,
+      10,
+      11,
+      18
+    ],
+    "observations": "All-page contact sheet and equation, source table, target figure, summary/config tables and archived pilot page inspected; no clipping or overlap observed. Underfull diagnostics retained."
+  },
+  "reproduction": {
+    "status": "PASS",
+    "byte_identical_files": [
+      "figures/latent_followup_20261015/latent_followup_target_curves.pdf",
+      "figures/latent_followup_20261015/latent_followup_target_curves.png",
+      "figures/latent_followup_20261015/plotted_points.json",
+      "tables/publication_20261015/latent_followup_per_config.tex",
+      "tables/publication_20261015/latent_followup_source.tex",
+      "tables/publication_20261015/latent_followup_summary.tex",
+      "tables/publication_20261015/latent_pilot_summary.tex"
+    ],
+    "canonical_report_unchanged": true
+  },
+  "limitations": [
+    "Target previously viewed; retrospective only.",
+    "Three-seed SD is not an independent experimental confidence interval.",
+    "All angle-aware checkpoints selected at 300-epoch cap; convergence unestablished.",
+    "Internal physical parameters and shapes not independently identified.",
+    "Author metadata, disclosures, release permissions and preceding-study bibliography remain TODOs."
+  ]
+}

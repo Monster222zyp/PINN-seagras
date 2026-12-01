@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "pdf": "build_publication_restrained_20261012/manuscript.pdf",
+  "pdf_sha256": "66a31e00d130f46e5cc40f66893d125a875b8c5550087477944a4c41a47c8875",
+  "manuscript_sha256": "fda2ec1e61efa5e166682dad0a74eb1c485bb62b6914a962197f8b1e78fdf644",
+  "page_count": 14,
+  "trace_hash_records_checked": 50,
+  "uncited_labels": [],
+  "unchanged_artifacts": [
+    "fig:target_curves",
+    "fig:test_errors",
+    "fig:normal_six_groups",
+    "fig:architecture",
+    "tab:dataset",
+    "tab:transfer_matched",
+    "tab:normal_test",
+    "tab:six_groups",
+    "tab:representation_ablation",
+    "tab:robust_correction",
+    "tab:normal_train"
+  ],
+  "unchanged_artifact_scope": "Compared data hashes, actual captions, actual citing prose, rendered asset hashes, transformation scripts and historical TikZ block against the previous final trace. No quantitative recomputation was needed for this framework-only revision.",
+  "latex_package_warnings": [],
+  "overfull_boxes": 0,
+  "underfull_hboxes": 23,
+  "underfull_vboxes": 3,
+  "text_outside_page_bounds": [],
+  "bbox_extraction_note": "Removed 6 XML-invalid control glyphs from pdftotext output before parsing; bounding-box coordinates were preserved.",
+  "visual_review": {
+    "all_pages_contact_sheet": true,
+    "full_page_images_opened": [
+      5,
+      13,
+      14
+    ],
+    "framework_independent_pdf_raster_opened": true,
+    "result": "No observed clipping, collisions or caption overlap; framework is readable at its final page size."
+  },
+  "independent_framework_review": {
+    "status": "accepted",
+    "defects": [],
+    "report": "figures/framework_20261012_restrained/revision_01/independent_verification.json",
+    "figure_pdf_sha256": "41bd66ce8cc8209991ada63fb958bae517b64be25f2a33b69214017a41fbf30d",
+    "scope": "Separate reviewer inspected actual PNG/PDF raster, algorithm paths, typography, geometry, embedded fonts and export hashes. Integrated manuscript pages were inspected by the parent session."
+  },
+  "scope": "Presentation and integration only; author/declaration/bibliographic TODOs and existing scientific limitations remain."
+}

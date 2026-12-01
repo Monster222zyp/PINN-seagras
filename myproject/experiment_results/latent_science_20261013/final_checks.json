@@ -1,0 +1,109 @@
+{
+  "status": "PASS",
+  "date": "2026-10-13",
+  "scope": "本清单记录既有数值/协议检查及本次收尾复核；不把数值PASS解释为实验物理验证。",
+  "protected_hashes": {
+    "status": "PASS",
+    "files": {
+      "myproject/train_latent_physics_pinn.py": {
+        "sha256": "42dbe70e41a37c9174f8ec65b418c143cf349d1a47a252df53db808a80bfa12a",
+        "matches_PROTECTED_INPUTS": true
+      },
+      "myproject/matlab/calculate_drag_coefficient_v2.m": {
+        "sha256": "35461c7642e0b67322e7de7b82297f4323d2a92ade54131672d2d45b576fcf8d",
+        "matches_PROTECTED_INPUTS": true
+      },
+      "myproject/data/pinn_training_data.mat": {
+        "sha256": "79c55a367e4b9b54169ea11a425239ef437dd48d94113090ad1d3e38494aaff9",
+        "matches_PROTECTED_INPUTS": true
+      },
+      "myproject/data/pinn_training_data_synth.mat": {
+        "sha256": "605bfa7d081b87ffbdfee8f76cafcf0885432fc77b2e1914cb15f9c603b89f84",
+        "matches_PROTECTED_INPUTS": true
+      },
+      "myproject/runs/pinn_drag/LATEST.txt": {
+        "sha256": "a7439b4527b3d0396b409ea2cab210af20d930fa5bb19781efe3da6e13b5e618",
+        "matches_PROTECTED_INPUTS": true
+      }
+    }
+  },
+  "freeze": {
+    "status": "PASS",
+    "manifest": "pilot_seed7_100epochs/freeze_manifest.json",
+    "sha256": "b839b38d7ef9620a933f1e1368205e3462ca8e19f16de91d1e1818c4caa95382",
+    "evaluation_freeze_hash_matches": true,
+    "physics_version": "geometrically_exact_normal_drag_jacobi_v1",
+    "physics_config": {
+      "n_modes": 9,
+      "n_quad": 64,
+      "tolerance": 1e-09,
+      "max_newton": 40,
+      "rho": 1000.0,
+      "continuation_ratio": 1.6,
+      "initial_load": 0.25
+    }
+  },
+  "target_evaluation": {
+    "status": "PASS",
+    "rows": 76,
+    "original_row_ids": "76..151 inclusive",
+    "config_ids": [4, 5, 6, 7],
+    "interpretation": "历史已查看的回顾性留出检验；不用于选型"
+  },
+  "independent_recomputation": {
+    "status": "PASS",
+    "models": [
+      "fixed_physics",
+      "output_gain",
+      "scalar_load",
+      "neural_frozen",
+      "neural_coupled",
+      "plain_ann"
+    ],
+    "check": "从六个逐行目标预测CSV重算总体R2、RMSE、MAE，与comparison.json在1e-12相对/绝对容差内一致",
+    "four_config_metrics_preserved": true
+  },
+  "visual_assets": {
+    "png": {
+      "path": "pilot_comparison/figures/target_force_residual.png",
+      "status": "PASS",
+      "pixel_size": [3540, 1800],
+      "sha256": "0105de34be8273ef2525fdb9294837f62e1324242be2d25eec8a8429b032736b",
+      "visual_check": "四配置、共享力轴、共享残差轴、图例、零线、坐标标签和底部说明完整；未发现裁切或标签重叠"
+    },
+    "pdf": {
+      "path": "pilot_comparison/figures/target_force_residual.pdf",
+      "status": "PASS",
+      "pages": 1,
+      "sha256": "9cbbc72801d0a7c694499cd44de9a810a396c310119edaa6ea78bb1a9f5f79b5",
+      "visual_check": "PDF渲染与PNG版面一致，四个配置和残差面板完整"
+    }
+  },
+  "existing_checks": {
+    "physics_checks": {
+      "path": "physics_checks.json",
+      "status": "PASS",
+      "sha256": "72ac31d126beb8b609c7ef5369c1ec608c8010740482766434f0f398da66764b",
+      "scope": "显式9模态/64点、源输入和乘子范围的数值验收"
+    },
+    "protocol_checks": {
+      "path": "protocol_checks.json",
+      "status": "PASS",
+      "sha256": "d5aa589396886385cf6cd180db9c136686c9aa9a1bd5d2b3aee8f8da1482d30d",
+      "scope": "数据隔离、行映射、训练选择、状态恢复和冻结拒绝路径"
+    },
+    "independent_review": {
+      "path": "independent_review.json",
+      "status": "READY_FOR_PILOT",
+      "scope": "显式9模态/64点的定向独立审查；不认证实验有效性"
+    }
+  },
+  "artifact_hashes": {
+    "comparison_json": "4a9a9f91047c7b970ea7785db0baa87c05fe6c54ef644d610fbac4437ed24f02",
+    "comparison_csv": "f02ae75c5c752f085cf60e370f707dd104e18a2f8f9f349a0bb86a34384d48a4",
+    "results_md": "032da9acc88cc90a62b4d4d7798e57002a4d738aee877917ddb54c37f6462cfd",
+    "figure_metadata": "d4824e4cde66f4342bdbc4cd7c6f16a3816f0d569ce0e950527fdbb4f24f34a1",
+    "freeze_manifest": "b839b38d7ef9620a933f1e1368205e3462ca8e19f16de91d1e1818c4caa95382"
+  },
+  "scientific_boundary": "本轮预测未达标；数值自洽、数据隔离和协议通过不等于当前物理假设得到实验验证。"
+}

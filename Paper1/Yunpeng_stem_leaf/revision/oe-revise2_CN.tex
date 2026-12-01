@@ -1,0 +1,966 @@
+\documentclass[final,5p,times,twocolumn,authoryear]{elsarticle}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[switch]{lineno}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage[utf8]{inputenc}
+\usepackage{CJKutf8}
+\usepackage{textcomp}
+\usepackage{natbib}
+\usepackage{multirow}
+\usepackage{cuted}
+\usepackage{caption}
+
+% ============================================================
+% 中文对照版（仅用于作者检查，勿提交）
+% 与 oe-revise2.tex 内容一一对应，两版同步维护。
+% 数学公式、图表数据、参数符号与参考文献保留英文原样；
+% 章节标题、正文、图表标题与注释译为中文；
+% 本轮修改内容仍以蓝色 \textcolor{blue}{...} 标出。
+% ============================================================
+
+% 在文档导言区添加TikZ库和样式定义
+% 在文档导言区添加
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows}
+
+% 定义流程图样式
+\tikzstyle{startstop} = [rectangle, rounded corners, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=red!30]
+\tikzstyle{process} = [rectangle, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=orange!30]
+\tikzstyle{decision} = [diamond, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=green!30]
+\tikzstyle{arrow} = [thick,->,>=stealth]
+
+\usepackage{algorithm}
+\usepackage{algorithmic}
+
+\journal{Ocean Engineering}
+
+\begin{document}
+\begin{CJK}{UTF8}{gbsn}
+
+\begin{frontmatter}
+
+\title{定常流下刚-柔复合生物结构的阻力建模 \\ \large （中文对照版，仅用于作者检查，勿提交）}
+
+\author[affil1,affil2]{Yunpeng Zhu(\begin{CJK*}{UTF8}{bsmi}朱雲\end{CJK*}\begin{CJK*}{UTF8}{gbsn}鹏\end{CJK*})}
+\address[affil1]{College of Environmental and Resource Sciences, Zhejiang University, Hangzhou, Zhejiang, China}
+\address[affil2]{School of Engineering, Westlake University, Hangzhou, China}
+
+\author[affil2]{Botao Chen(\begin{CJK*}{UTF8}{gbsn}陈博涛\end{CJK*})}
+
+\author[affil2]{Xinhao Shao(\begin{CJK*}{UTF8}{gbsn}邵鑫浩\end{CJK*})}
+
+\author[affil2]{Yuqi Yan(\begin{CJK*}{UTF8}{gbsn}严雨绮\end{CJK*})}
+
+\author[affil3,affil4]{Ke Lin(\begin{CJK*}{UTF8}{gbsn}林柯\end{CJK*})}
+
+\address[affil3]{Advanced Institute for Ocean Research, Southern University of Science and Technology, Shenzhen, 518055, China}
+
+\address[affil4]{Shenzhen Research Institute of Shanghai Jiao Tong University, Shenzhen, 518063, China}
+
+\author[affil2,affil5]{Ruipeng Li(\begin{CJK*}{UTF8}{gbsn}李瑞鹏\end{CJK*})}
+\address[affil5]{Institute of Advanced Technology, Westlake Institute for Advanced Study, Hangzhou, China}
+\ead{liruipeng@westlake.edu.cn}
+
+\author[affil2,affil5]{Dixia Fan(\begin{CJK*}{UTF8}{gbsn}范迪夏\end{CJK*})}
+\ead{fandixia@westlake.edu.cn}
+
+
+\begin{abstract}
+对海岸水生植被水动力阻力的可靠预测，对于评估其在海岸防护中的作用以及设计基于自然的工程干预措施至关重要。现有模型大多将复合植物理想化为刚性圆柱或完全柔性的梁，而未考虑刚性茎与柔性叶片水动力响应的显著差异。针对这一局限，本研究提出一种茎-叶解耦框架，将总阻力分解为刚性茎的形状阻力与依赖变形的柔性叶片阻力之和。大幅叶片挠曲通过基于 Euler--Bernoulli 梁理论的迭代流固耦合（FSI）过程求解，而相邻叶片间的尾流干扰用几何屏蔽系数表示。
+\textcolor{blue}{该模型在拖曳水槽测量数据上进行了评估，Cauchy 数跨度达四个数量级（0.015--400）。在所测试的构型中，模型达到至少 0.86 的 Nash--Sutcliffe 效率，并将相对理想得分（NSE 或 KGE）的偏差降低约 13.5\%--88.1\%。通过显式考虑茎与叶片力学行为的差异，所提框架为预测定常流条件下的植被阻力提供了更具物理基础的途径，并可为基于自然的海岸防护系统的评估与设计提供支持。}
+\end{abstract}
+
+\begin{keyword}
+阻力模型 \sep 叶片重构 \sep 沉水植被 \sep 海岸工程
+\end{keyword}
+
+\end{frontmatter}
+\linenumbers
+
+\section{引言}
+水生植被占据生物圈与水圈之间的动态界面，在海洋、河口与近岸环境中发挥生态系统工程师的作用。包括海草床、海藻林与红树林在内的植被生境提供支撑海岸韧性的生态与物理服务，因此已成为基于自然的海岸防护的重要组成部分。从生物地球化学角度看，这些生境通过氮磷的同化吸收贡献于蓝碳封存并调节养分循环 \citep{DELOSSANTOS2020735502,WAYCOTT2005343,Matsumoto2024}。其结构复杂的冠层还为海洋生物提供庇护所、育幼场与产卵场，从而支持跨多个营养级的生物多样性 \citep{Whitfield2017}，并常伴随局部冲刷与泥沙输运等耦合过程 \citep{QI2026104906,yang2026explainable}。在水动力活跃的近岸环境中，植被与水流直接相互作用，从流动中提取动量并耗散动能，从而降低局部流速并削弱潮汐强迫 \citep{he2019surface}。生物结构与流体运动之间的这种耦合，是植被生境调节水动力荷载、提升暴露于强潮流与风暴潮的近岸基础设施韧性的核心 \citep{2021JHyDy,YANG2024100429,chen2022green,Arkema2017}。
+
+\begin{figure*}[h]
+\centering
+\includegraphics[width=0.95\linewidth]{main_figure.png}
+\caption{具有复合生物力学结构的海岸植被建模框架概念图：从定常流下完全淹没的、具有刚性茎与柔性叶片的真实海岸植被，到简化物理模型，以及相应的拖曳水槽水弹性实验装置。}
+\label{fig:1}
+\end{figure*}
+
+从广义流体力学角度看，这些大型水生植物与流场之间的水-力相互作用，是一类涉及异质刚-柔复合力学的结构、\textcolor{red}{兼具基础性与高度复杂性的问题（理由：「兼具…性」堆砌、与「结构、」搭配生硬，AI 翻译腔）}。\textcolor{red}{此类多要素系统的物理存在（理由：「物理存在」直译生硬，建议「此类多要素系统本身即对周围流场…」）}对周围流场施加重大的水动力荷载（表现为阻力），改变局部速度剖面、尾流轨迹与湍流结构 \citep{nepf2012flow,Meng2024,Zhang_Zhao_Nepf_2024}。当水流流经结构时，柔性元件的结构弯曲与局部流动分离之间的耦合，形成了经典的非线性流固耦合（FSI）与水弹性问题。在该机制下，有效迎风投影面积与瞬态定常阻力系数（$C_d$）高度相互依赖，并随速度相关的结构重构持续演化。因此，对定常流下过渡状态阻力的可靠力学描述，对于宏观数值建模、基于自然的海岸防护优化，以及细长离岸结构 Morison 方程中的非线性阻力参数化至关重要。这种对刚-柔 FSI 的物理化处理，广泛适用于耦合自然系统中的输运与结构响应相关工程问题 \citep{LIU2025104838,ELRAHI2023115227}。
+
+\textcolor{blue}{\textcolor{red}{尽管这一课题对海岸工程至关重要（理由：「课题」书面套话，整句为英文句式直译）}，但天然植被阻力的预测仍然具有挑战性，因为植物形态与力学特性差异很大。}
+虽然经典水力学常将粗糙元视为静止的，天然植被却与来流动态相互作用 \citep{HU201828,ZHANG2022104124}。一种尤为普遍但认识不足的构型是复合生物力学架构，其特征是刚度的异质分布：相对刚性、不可变形的支撑茎与高度柔性、可重构的叶片相耦合 \citep{ZHANG2021103192,ZHANG2021}。
+\textcolor{blue}{在强流作用下，茎在本文考虑的条件下近似表现为刚性钝体，而柔性叶冠则经历水弹性重构并逐渐与来流趋于一致。
+}
+
+现有植被阻力建模方法通常依赖两种理想化之一，二者均不能充分代表具有复合架构的植物的力学。经典刚柱方法将整株植物表示为静止障碍物的阵列。尽管该简化计算高效，但它排除了柔性植物元件的水弹性重构，因此可能高估水动力阻力 \citep{Caroppi2021,LUHAR20112003,LUHAR201620}。另一个极端是，基于修正 Cauchy 数标度的模型通常将植物表示为单个柔性悬臂或等效均匀条带 \citep{Chapman2015,LEI2019138}。这些模型能复现主要支撑结构的整体弯曲响应，但没有显式考虑叶片的独立水动力贡献。对于由相对刚性茎与高柔性叶片组成的植物，这一局限尤为重要。在这类植物中，叶片可能贡献总阻力的 60\% 以上，同时其重构模式与茎显著不同。因此，作用在叶片元件上的大量表面摩擦与压差阻力，无法仅由支撑结构的整体变形可靠地推断。具有物理代表性的模型必须区分茎与叶片的响应，才能确定复合水生植被的总阻力。
+
+除了区分茎与叶片的阻力贡献外，另一个尚未解决的问题涉及单株植物内部各元件之间的水动力相互作用。已有研究大多在植被斑块尺度或冠层尺度考察屏蔽效应或阻塞效应，通常通过体积阻力系数表征集体流阻 \citep{nepf2012flow,Tanino200834,kim2011closure}。然而，此类体积化公式不能完全解析复合植物多元件之间形成的自屏蔽 \citep{Zhang2020,Zhang2020103192,kim2024steady}。由于叶片相对于来流占据不同位置，上游叶片改变局部速度场并产生尾流，与同一茎上的下游叶片相互作用。因此，每片叶片的水动力荷载不仅取决于其几何与柔性，还取决于其在植物内的位置以及暴露于邻近元件尾流的程度。现有半经验模型通常缺乏解析这些细尺度相互作用所需的空间分辨率，因而无法区分孤立叶片与簇内叶片的阻力。结果，它们往往无法表征致密多叶形态下结构堆积密度与集体阻力之间的强非线性关系。
+
+\textcolor{blue}{此处考虑的刚性核心/柔性附肢拓扑结构，也可能为海底管道、立管与海上平台的海洋生物污损研究提供参考，但需针对这些几何与荷载条件进行验证。}
+
+\textcolor{blue}{本研究提出一种面向具有复合刚度的水下植被的通用茎-叶解耦力学框架。与将整株植物表示为固定钝体的刚柱类比不同，所提框架区分刚性茎与柔性叶片的力学与水动力效应。与将植物表示为单个可变形体的均匀化柔性梁模型不同，本公式基于迭代 Euler--Bernoulli 梁 FSI 求解器获得的重构几何计算叶片力贡献。此外，几何屏蔽函数表示上游叶片柱引起的局部流场暴露变化。因此，该框架针对速度、叶片刚度与叶片布置的不同组合，同时提供总水动力及其对应的茎、叶贡献。为评估该框架，开展了拖曳水槽实验，覆盖 Ca 数达四个数量级的参数空间。潜在应用包括更大尺度海岸与生态水动力模型中的植被阻力评估与参数化，但需针对目标植物几何与流动条件进行独立验证。}
+
+\section{理论模型}
+\label{sec:theory}
+
+本研究开发了一个预测具有复合生物力学特性的水生植被水动力阻力的框架。该框架不将整株植物表示为单个刚性或柔性圆柱，也不在考虑茎重构的同时忽略叶片贡献，而是将茎与叶片视为力学上不同的部件。茎被假设为相对刚性的，保持直立且变形可忽略；叶片则布置为多列，并发生显著的流动诱导重构。其变形改变迎流面积，从而改变叶片组产生的阻力。通过分别解析这些部件的水动力响应，该框架由刚性茎与柔性叶片的联合贡献确定植被总阻力。
+
+\subsection{物理模型与解耦力叠加}\label{subsec:superposition}
+
+我们定义一个通用植被单元，由支撑 $N$ 列柔性叶片的刚性直立茎组成，如图~\ref{fig:modelleaf} 所示；本研究取 $N=3$，以捕捉天然叶序的空间复杂性，同时保持几何可控性。\textcolor{blue}{为清晰起见，下文中的 \textit{leaf}（叶）泛指植物的柔性叶状元件（并用于下文符号，如 $F_{\mathrm{leaf},j}$），\textit{blade}（叶片）指单个模型元件，\textit{blade column}（叶片柱）指垂直对齐的一组叶片，而 \textit{canopy}（冠层）专用于多株尺度。}这一选择与代表性海岸植被的形态一致：主要盐沼物种如\textit{Spartina alterniflora} 表现出围绕中央茎周向分布的多个叶片，此前关于沼泽植物的水动力研究也曾用多叶仿生模型表示过这种构型 \citep{zhang2022reconfiguration}。单叶柱无法捕捉叶片间遮蔽效应（该效应使总阻力相对孤立叶片显著降低），而将柱数增加到三以上则会迅速加剧叶柱相互作用的几何与组合复杂性，却不改变基本机制。因此，三柱布置是在保持真实多柱遮蔽的同时、在实验与分析上均可行所需的最小构型。\textcolor{red}{需要强调的是，（理由：空泛强调套语，可删）}本文发展的公式描述的是定常流下单株带叶植物的水动力响应，斑块或冠层尺度上多株邻近植物之间的相互作用超出本文范围。
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{../model-leaf.jpg}
+\caption{植被模型的几何参数定义：（a）侧视图，展示总高度 $H_s$ 的刚性中央茎与高度 $h$ 的柔性叶片；（b）俯视图，详述三柱径向布置，标注茎直径 $D_s$、叶长 $L$、叶厚 $t$ 以及相对于来流参考轴测量的初始方位角 $\theta$。}
+\label{fig:modelleaf}
+\end{figure}
+
+\textcolor{blue}{该模型的核心前提是解耦叠加原理，即假设总时均水动力 $F_{\mathrm{total}}$ 可表示为刚性茎阻力贡献与构型相关的叶片阻力之和：}
+\begin{equation}\label{eq:total_drag}
+F_{\mathrm{total}} = F_{\mathrm{stem}} + \sum_{j=1}^{N} F_{\mathrm{leaf},j}.
+\end{equation}
+该假设具有物理依据，因为多列叶片主要向外延伸，直接与自由流速度剖面相互作用，而非完全被细长主茎的狭窄边界层或近尾流阴影所包围。茎被理想化为高度 $H_s$、直径 $D_s$ 的刚性圆柱。由于其抗弯刚度（$EI_{\mathrm{stem}}$）足够高，在所测试的水动力荷载下无可测量的弯曲，故将茎视为结构不变的（$EI_{\mathrm{stem}} \to \infty$）。因此其阻力贡献采用经典二次钝体方程建模：
+\begin{equation}\label{eq:stem_drag}
+F_{\mathrm{stem}} = \frac{1}{2} \rho C_{d,\mathrm{stem}} A_{\mathrm{proj,stem}} U^2,
+\end{equation}
+其中 $\rho$ 为流体密度，$U$ 为自由流速度，$A_{\mathrm{proj,stem}} = D_s H_s$ 为竖直圆柱的恒定正面投影面积，$C_{d,\mathrm{stem}} = 1.2$ 为亚临界雷诺数区圆截面柱的阻力系数 \citep{beattie1971lift}。该分量提供独立于\textcolor{blue}{柔性叶片重构}的静态基准阻力。
+
+尽管本模型将茎视为有效刚性的，\textcolor{red}{但值得注意的是，（理由：常见转折套语，建议「然而，」）}自然界中的茎与叶鞘仍保留一定柔性，某些物种的抗弯刚度可与叶片媲美 \citep{albayrak2014flow}。在本构型中，茎高与叶长之比设定为小于天然植被的典型值，且茎由刚性 3D 打印聚乳酸（PLA）制作，因此茎挠曲在所测试速度范围内可忽略，支持本文采用的刚性茎理想化。该假设对于海洋工程应用尤其成立，其中支撑结构（如海上平台或刚性基床）可合理视为有效无穷刚。
+
+\subsection{叶片力学：水弹性重构与阻力}\label{subsec:leaf_mechanics}
+
+与茎不同，每列叶片充当柔性悬臂，在流动下发生显著挠曲或更确切地说是重构。对第 $j$ 列叶片（$j = 1, \dots, N$），阻力由几何投影与尾流屏蔽之间的相互作用支配。力公式表示为：
+\begin{equation}\label{eq:leaf_drag}
+F_{\mathrm{leaf},j} = N_j \cdot \frac{1}{2} \rho C_{d,\mathrm{leaf},j} A_{\mathrm{proj},j}(U) U^2 \cdot C_{s,j},
+\end{equation}
+其中 $N_j$ 为第 $j$ 列的叶片数，$C_{d,\mathrm{leaf},j}$ 为随叶片方位变化的叶片阻力系数，$A_{\mathrm{proj},j}(U)$ 为依赖流速的投影面积，$C_{s,j}$ 为考虑上游元件引起的柱内速度亏缺的屏蔽系数（详见第~\ref{subsec:shielding}~节）。
+
+阻力系数 $C_{d,\mathrm{leaf},j}$ 依正弦律缩减适应叶片方位\textcolor{red}{（\citep{lee2014flexibility}）（理由：引文命令自带英文圆括号，外层再套中文括号构成双重括号，应删其一）}，以体现高速下的流线化效应：
+\begin{equation}\label{eq:cd_leaf}
+C_{d,\mathrm{leaf},j} = C_{d,\mathrm{leaf}}^{\max} \cdot \left|\sin(\theta_{\max,j})\right|,
+\end{equation}
+其中 $C_{d,\mathrm{leaf}}^{\max}$ 为竖直取向叶片（$\theta_{\max,j}=90^\circ$）的参考阻力系数，取为 2.0；$\theta_{\max,j}$ 为相对于来流参考轴测量的最大尖端挠曲角。绝对值保证对所有方位均有 $C_{d,\mathrm{leaf},j} \ge 0$，准确反映高柔性叶片过卷至水平面以上（$\theta > 180^\circ$）时持续的流线化与减阻效应。
+
+此外，有效投影面积 $A_{\mathrm{proj},j}$ 取决于叶片的挠曲剖面 $\theta_j(s;U)$，通过对局部角相对流向的绝对正弦积分获得：
+\begin{equation}\label{eq:proj_area}
+A_{\mathrm{proj},j}(U) = \int_0^L h \cdot \left|\sin\left[\theta_j(s;U)\right]\right| \, \mathrm{d}s,
+\end{equation}
+其中 $h$ 为叶片沿弧长 $s \in [0, L]$ 的恒定横向宽度，$L$ 为叶片总长。当叶片偏转超过竖直平面时，绝对值保证物理一致性。\textcolor{blue}{需注意，式~(\ref{eq:cd_leaf}) 中的 $C_{d,\mathrm{leaf},j}$ 是由尖端角 $\theta_{\max,j}$ 定义的具有代表性的系数，而非对叶片上每一点局部荷载的精确描述。该简化使式~(\ref{eq:leaf_drag}) 至~(\ref{eq:proj_area}) 每叶柱仅用一个系数即可求值，并在第~\ref{sec:appendix_e}~节中针对式~(\ref{eq:beam_eq}) 的完全分布荷载进行了极限情形检验。}
+
+\textcolor{red}{关键的是，上述力公式（理由：「关键的是」与下句「下一步的关键是」重复，建议删除）}显式区分了两个耦合的物理机制，二者共同主导阻力的整体降低：迎风投影面积的几何减小（由局部 $\sin\theta$ 的积分体现）与叶片的水动力流线化（由极端尖端方位 $\sin\theta_{\max}$ 引起的阻力系数减小表征）。由于两种机制均根本上由叶片空间构型驱动，下一步的关键是数学上求解挠曲剖面 $\theta_j(s;U)$。
+
+为确定挠曲剖面 $\theta_j(s)$，我们采用静态平衡条件下的 Euler--Bernoulli 梁理论。无量纲控制方程平衡抗弯刚度（$EI_j$）产生的内部恢复力矩与外部水动力矩：
+\begin{equation}\label{eq:beam_eq}
+\frac{\mathrm{d}^2\theta_j}{\mathrm{d}\hat{s}^2} = 
+-Ca_j \sin\theta_j(\hat{s}) \int_{\hat{s}}^1 \sin^2\!\theta_j(\xi) \, \mathrm{d}\xi,
+\end{equation}
+其中 $\hat{s} = s/L \in [0,1]$ 为自叶片根部度量的无量纲弧长，$\xi$ 为积分哑元，叶片重构的 Cauchy 数用参考阻力系数定义：
+\begin{equation}\label{eq:cauchy}
+Ca_j = \frac{1}{2} \rho C_{d,\mathrm{leaf}}^{\max} \frac{h L^3 U^2}{EI_j},
+\end{equation}
+该式遵循 \citet{Zhang2020} 修正 Cauchy 数的概念框架。被积项 $\sin^2\theta_j$ 源于法向流速分量 $U_n = U|\sin\theta_j|$，它支配薄柔性叶片上的水动力荷载。在该公式中，我们通过假设水动力荷载主要表现为对叶片竖直投影的水平推挤来建模主要弯曲机制。因此，积分号外的几何乘子 $\sin\theta_j(\hat{s})$ 自然出现，表示竖直力臂相对弧长的导数。
+
+式~(\ref{eq:beam_eq}) 在边界条件 $\theta_j(0)=\theta_j^*$（固支根部，其中 $\theta_j^*$ 为初始未变形安装角）与 $\mathrm{d}\theta_j/\mathrm{d}\hat{s}|_{\hat{s}=1}=0$（自由端）下迭代求解。对于空间斜率 $\mathrm{d}w/\mathrm{d}x$ 变得显著的大变形，在数值实现中直接施加基于反双曲正弦映射的几何修正，将 Euler--Bernoulli 理论扩展，保持角度有界并确保大幅卷曲下的收敛性（实现细节见附~\ref{app:numerical_method}）。茎-叶片解耦阻力计算的完整数值流程，整合迭代 FSI 求解器与屏蔽修正，汇总于算法~\ref{alg:solver}。
+
+\begin{algorithm}[!htbp]
+\caption{Stem-blade decoupled drag computation algorithm}
+\label{alg:solver}
+\begin{algorithmic}[1]
+\REQUIRE Free-stream velocity $U$, fluid density $\rho$, model parameters $\{EI_j, N_j\}$, geometry parameters $L, h$, initial undeformed orientation angle $\theta_j^*$, $N=3$
+\ENSURE Total drag $F_{\mathrm{total}}$
+\STATE \textbf{Initialization:} Set $\theta_j^{(0)} \gets \theta_j^*$ for all columns $j=1,\dots,N$; $k \gets 0$
+\STATE Compute stem drag $F_{\mathrm{stem}} \gets \frac{1}{2} \rho C_{d,\mathrm{stem}} A_{\mathrm{proj,stem}} U^2$
+\REPEAT
+    \FOR{$j = 1$ \TO $N$}
+        \STATE Solve Eq.~(\ref{eq:beam_eq}) via finite differences to obtain $\theta_j^{(k+1)}(\hat{s})$
+        \STATE Compute $A_{\mathrm{proj},j}^{(k+1)}$ via Eq.~(\ref{eq:proj_area}) and $C_{d,\mathrm{leaf},j}^{(k+1)}$ via Eq.~(\ref{eq:cd_leaf})
+        \IF{$j = 1$}
+            \STATE $C_{s,1}^{(k+1)} \gets 1.0$
+        \ELSE
+            \STATE Compute $\Delta\theta_j^{(k+1)} = |\theta_{\max,1}^{(k+1)} - \theta_{\max,j}^{(k+1)}|$
+            \STATE Evaluate $C_{s,j}^{(k+1)}$ via Eq.~(\ref{eq:shielding})
+        \ENDIF
+        \STATE Compute $F_{\mathrm{leaf},j}^{(k+1)}$ via Eq.~(\ref{eq:leaf_drag})
+    \ENDFOR
+    \STATE $F_{\mathrm{leaf,total}}^{(k+1)} \gets \sum_{j=1}^{N} F_{\mathrm{leaf},j}^{(k+1)}$
+    \STATE $\Delta F \gets |F_{\mathrm{leaf,total}}^{(k+1)} - F_{\mathrm{leaf,total}}^{(k)}| / F_{\mathrm{leaf,total}}^{(k+1)}$
+    \STATE $k \gets k + 1$
+\UNTIL{$\Delta F < \epsilon$ with $\epsilon = 10^{-4}$}
+\RETURN $F_{\mathrm{total}} = F_{\mathrm{stem}} + F_{\mathrm{leaf,total}}^{(k)}$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{叶片相互作用与屏蔽模型}\label{subsec:shielding}
+
+为表示叶片之间的水动力相互作用，该框架引入屏蔽系数 $C_{s,j}$，量化上游叶柱产生的尾流诱导速度亏缺对下游叶片阻力的削减。在多柱构型中，屏蔽程度取决于叶片的空间布置以及叶柱相对来流的方位。流向变化因此改变各柱的尾流暴露，在植株尺度产生各向异性的阻力响应。
+
+\textcolor{blue}{几何屏蔽模型将各叶柱的阻力削减与变形柱的角向对齐联系起来。前导柱（$j=1$）直接暴露于来流，故赋 $C_{s,1} = 1.0$。对每个下游柱（$j \ge 2$），屏蔽强度由相对角偏 $\Delta\theta_j = |\theta_{\max,1} - \theta_{\max,j}|$ 确定，其中 $\Delta\theta_j$ 度量下游柱最大角挠曲偏离前导柱建立的尾流轨迹的程度。利用本数据集对比了线性、二次、指数、三次与平方根等多种候选函数。最终选择有界线性关系，因为它提供简单的物理解释且吻合度相当：}
+\begin{equation}\label{eq:shielding}
+C_{s,j} = \max\left[0.4,\; \min\left(1.0,\; 1.0 - \chi \left(1 - \frac{\Delta\theta_j}{\theta_{\mathrm{ref}}}\right)\right)\right],
+\end{equation}
+
+\textcolor{blue}{
+其中名义值 $\chi=0.6$ 取自柔性冠层尾流干扰研究中报道的动量亏缺量级 \citep{barsu2016drag}，$C_{s,\min}=0.4=1-\chi$ 为相应的规定下界，$\theta_{\mathrm{ref}}=120^\circ$ 由本三柱布置的最大初始角间距确定。这些量是规定的而非独立校准的。多种候选屏蔽函数使用与模型评估相同的 12 种构型进行比较；因此该比较属于数据集内敏感性，而非独立验证。候选公式的详细比较见第~\ref{sec:appendix_d}~节。
+}
+
+
+该公式根据下游柱相对前导柱尾流的位置区分三种状态：
+\begin{enumerate}
+    \item 完全分离（$\Delta\theta_j \ge \theta_{\mathrm{ref}}$）：角间距足够大，下游柱位于上游尾流之外。此时 $C_{s,j}$ 趋近 1.0，下游柱的阻力贡献接近孤立、无屏蔽柱。
+    \item 最大屏蔽（$\Delta\theta_j = 0^\circ$）：下游柱与前导柱的尾流轨迹完全对齐，因此暴露于最大的速度亏缺。屏蔽系数达到其规定最小值 $C_{s,j} = 0.4$，代表阻力最大削减。
+    \item 过渡屏蔽（$0^\circ < \Delta\theta_j < \theta_{\mathrm{ref}}$）：下游柱与上游尾流部分重叠，经历中等速度亏缺。在该区间内，有界线性关系在最大屏蔽与完全分离极限之间插值，提供尾流边界上空间平均减阻的一阶近似。
+\end{enumerate}
+
+
+\section{实验方法}
+
+\subsection{拖曳水槽设施与实验装置}
+\label{subsec:towing_tank}
+
+实验在专为水生植被大规模水动力研究设计的拖曳水槽中进行。水槽长 5.2~m、宽 1.5~m、深 1.2~m。整个实验过程中水深保持 0.4~m，有效截面积为 $0.6~\mathrm{m}^2$。对 200~mm 高的植物，相对淹没比（水深除以\textcolor{blue}{植物}高度）为 2.0。该比值保证所有测试条件下植被完全淹没，并最大限度地减小自由表面波对水动力测量的潜在影响。根据模型几何，最大投影横向宽度约 163.6~mm，对应最展开的 $60^\circ$ 叶片构型。因此，即使按最大投影包络保守估计，模型固体阻塞率也约为 5.5\%。该值与以往拖曳水槽研究报道的低阻塞水平相当，在这些研究中阻塞效应通常被认为较小，且不常规施加经验修正 \citep{West_Apelt_1982,Hong_Xia_Shi_Xiao_Chen_2014}。\textcolor{blue}{由于 5.5\% 基于最大投影包络，流动诱导的叶片重构会降低而非增大有效阻塞，而改变覆盖密度主要改变叶片竖向间距，不会产生更大的最大包络。}由此产生的壁面诱导阻塞效应，与叶片刚度、覆盖密度与流动诱导重构引起的水动力变化相比，预期可忽略。拖曳小车由高精度伺服电机系统沿导轨驱动。为避免启动时的脉冲波与瞬态晃荡，小车采用带渐变加速与减速阶段的梯形速度剖面；各运动阶段的细节与操作规程详见第~\ref{subsec:protocol}~节。在稳态测量窗口内，小车平稳行进、振动可忽略，并在 0.05$\sim$0.50~m/s 的整个测试范围内保持规定速度于 $\pm 0.01$~m/s 以内。
+
+植被模型由定制刚性框架支撑，该框架悬挂于拖曳小车上并沿水槽中心线放置。数据采集前，采用多轴激光对中系统验证各茎的竖直对中，以保持模型与来流之间名义正交取向。框架由重型结构型材制作，提供足够刚度并使其固有频率远高于测试流场范围内预期的最高涡脱落频率。这一频率分离使安装系统与尾流诱导荷载之间的动态耦合最小化，从而防止结构共振污染测得的力信号。
+
+为保持实验系列中流体性质一致，水温连续监测并控制在 $20 \pm 1^\circ\mathrm{C}$。在该温度下，水的密度与运动黏度分别取 $998.2~\mathrm{kg/m^3}$ 与 $1.002 \times 10^{-6}~\mathrm{m^2/s}$。测试时段之外运行连续过滤系统，以保持图像分析所需的光学清晰度并限制微生物累积。相邻拖曳运行之间设置至少三分钟的静置间隔。
+\textcolor{blue}{初步验证表明，该间隔足以使前一次运行产生的残余湍流与自由表面扰动衰减至可忽略水平，使每次测试在可重复、近静止的条件下开始。}
+
+
+\begin{figure*}[h]
+\centering
+\includegraphics[width=0.95\linewidth]{../exp.jpg}
+\caption{拖曳水槽实验装置与模型构型示意图：（a）实验装置侧视图，展示淹没于水槽中的替代植被模型、安装于小车上的 ATI-Gamma 六轴力传感器与驱动运动系统的丝杠电机；（b）三柱叶片布置（柱\textit{I}、\textit{II} 与 \textit{III}）的俯视定义，初始方位角 $\theta$ 相对来流方向 U 测量，运动方向以箭头表示。}
+\label{fig:conceptual}
+\end{figure*}
+
+\subsection{参数矩阵}
+\label{subsec:parameter_matrix}
+
+\textcolor{blue}{表~\ref{tab:params} 所示的实验参数矩阵覆盖本研究测试的水动力条件。} \textcolor{blue}{固定几何参数包括 $D_s$ 为 0.025~m、$H_s$ 为 0.20~m、$L$ 为 0.08~m。}为考察水弹性响应，抗弯刚度（$EI$）在宽泛谱系（$3.2 \times 10^{-6}$ 至 $1.67 \times 10^{-4}~\mathrm{N\cdot m^2}$）内变化，涵盖从高柔顺到近乎刚性的材料。
+
+\begin{table}[!htbp]
+\centering
+\caption{定义茎-叶几何构型与水力条件的实验参数矩阵。}\label{tab:params}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+参数 & 符号 & 数值 & 单位 \\
+\midrule
+茎直径 & $D_s$ & 0.025 & m \\
+茎高 & $H_s$ & 0.20 & m \\
+叶长 & $L$ & 0.08 & m \\
+叶高 & $h$ & 0.01, 0.02 & m \\
+叶厚 & $t$ & 0.004 & m \\
+抗弯刚度 & $EI$ & \begin{tabular}[c]{@{}c@{}}$3.2\times 10^{-6} \sim$ \\[-0.5ex] $1.67\times 10^{-4}$\end{tabular} & N$\cdot$m$^2$ \\
+方位角 & $\theta$ & 60$^\circ$, 120$^\circ$ & 度 \\
+流速 & $U$ & \textcolor{red}{0.05 - 0.50} & m/s \\ %% 理由：区间符应去掉空格并改用 en-dash（0.05--0.50），与摘要 0.015--400 一致
+覆盖密度 & $\Lambda$ & 25\%, 50\% & - \\
+雷诺数 & $\mathrm{Re}$ & \textcolor{red}{1250 - 12500} & - \\ %% 理由：区间符应去掉空格并改用 en-dash（1250--12500），与摘要 0.015--400 一致
+Cauchy 数 & $\mathrm{Ca}$ & \textcolor{red}{0.01536 - 400} & - \\ %% 理由：区间符应去掉空格并改用 en-dash（0.01536--400），与摘要 0.015--400 一致
+\bottomrule
+\end{tabular}
+\end{table}
+
+为严格保证动力学相似，矩阵内的关键无量纲参数显式定义如下。雷诺数（$\mathrm{Re}$）表征主茎周围的流态，定义为 $\mathrm{Re} = U D_s / \nu$，其中 $\nu$ 为水的运动黏度，$D_s$ 为特征长度。Cauchy 数（$\mathrm{Ca}$）量化宏观水动力与叶片弯曲恢复力之比。与单叶片理论框架（式~\ref{eq:cauchy} 中的 $\mathrm{Ca}_j$）保持一致，系统级 Cauchy 数此处表述为 $\mathrm{Ca} = \rho C_{d,\mathrm{leaf}}^{\max} h L^3 U^2 / (2EI)$。作为支配水弹性重构的主要相似准则，\textcolor{red}{该式准确表示（理由：「准确表示」为 accurately represents 直译，建议「刻画了…」）}有效阻力驱动的变形机制。竖向覆盖密度（$\Lambda$）表示\textcolor{blue}{植物}沿竖直轴的空间固相分数，数学上定义为每列叶片弦高之和与茎总高之比（$\Lambda = \sum h / H_s$）。
+
+与流速、覆盖密度与初始方位的组合变化相耦合，该多维矩阵生成覆盖四个数量级以上（$0.015 \le \mathrm{Ca} \le 400$）的完整 $\mathrm{Ca}$ 空间。这一宽泛参数包络不仅刻画了不同 $\mathrm{Re}$（$1250 \le \mathrm{Re} \le 12500$）下的尾流动力学，\textcolor{red}{更重要的是，确保了对 $\mathrm{Ca} \approx 1$ 附近关键水弹性转变的高分辨率捕捉--在该区域叶片由静态钝体转为动态重构的流线体（理由：「高分辨率捕捉」「动态重构的流线体」过度修辞；「更重要的是」在 L934 再次出现，建议精简）}。
+
+\subsection{植被模型制作与命名}
+\label{subsec:model_fabrication}
+
+制作了一系列物理植被模型以覆盖第~\ref{subsec:parameter_matrix}~节定义的参数范围。中央茎由刚性 PLA 增材制造，以保持几何一致并在实验中茎变形可忽略。各茎在规定的角向位置开有安装槽，使叶片的初始方位可在测试构型间受控复现。茎的下端安装流线型头锥，以减少局部流动扰动并最小化端部效应对水动力测量的影响。
+
+为覆盖抗弯刚度的几个数量级，叶片元件由不同基体材料制作并分为三组：
+\begin{enumerate}
+    \item A 组：由商用聚氯乙烯（PVC）板材切割，保证弦长与长度尺寸均匀，在低流速下近似刚体行为。
+    \item B 组与 C 组：通过硅胶模压工艺制作。将不同配比的液态硅胶浇入 3D 打印阴模并固化。该模压流程保证所有柔性硅胶叶片与 PVC 叶片具有完全相同的三维几何，仅宏观刚度不同。
+\end{enumerate}
+
+\textcolor{blue}{对每个叶片组，抗弯刚度由两个分别确定的量相乘得到：杨氏模量取自材料供应商提供的材料规格，截面惯性矩由游标卡尺对每组多片叶片测量截面尺寸并取平均后计算。}
+
+装配时，所有叶片用耐水胶粘剂牢固锚固于预制茎槽中。为确保各植被构型在水动力分析中一致可辨识，采用 $\mathrm{Stiffness}\_\mathrm{Coverage}\_\mathrm{Orientation}$ 形式的三段式命名约定。三段定义如下：
+
+\begin{itemize}
+    \item 刚度标识：R 表示刚性最高的相对刚性 PVC 叶片（A 组），M 表示中等刚度硅胶叶片（B 组），F 表示柔性软硅胶叶片（C 组）。
+    \item 覆盖标识：50 与 25 分别对应竖向覆盖密度 $\Lambda = 0.50$ 与 $0.25$。
+    \item 方位标识：120 与 60 分别表示初始叶片方位角 $\theta = 120^\circ$ 与 $60^\circ$。
+\end{itemize}
+
+例如，标识 M\_50\_60 表示装配中等刚度 B 组硅胶叶片、竖向覆盖密度 50\%、初始方位角 $60^\circ$ 的模型。
+
+\subsection{仪器与数据采集}
+实验系统用于量化植被模型上的水动力荷载并表征周围流场，包括：
+\begin{itemize}
+\item 阻力测量：使用量程分辨率 0.028 N 的六轴 ATI Gamma 测力传感器测量水动力。传感器安装于拖曳小车与模型支撑框架之间，直接测量植被模型传递的荷载。每个测试系列前，用认证砝码校准传感器以验证其在测量范围内的响应。
+\item 叶片挠曲监测：以 200 帧每秒的高速数字成像记录流动诱导的叶片变形。叶面粘贴的逆反射标记为数字图像相关提供参考特征，从中提取时间分辨的挠曲剖面。
+\item 数据采集：使用配备 24 位模数转换器的 National Instruments PXIe-1082 系统记录传感器信号。所有传感器通道以 1 kHz 同步采样，使力测量与叶片变形记录在时间上关联。
+\end{itemize}
+
+\subsection{实验流程与数据质量控制}
+\label{subsec:protocol}
+
+采用一致的测试流程以改善测量重复性并限制系统误差。每个植被模型测试系列前，对测力传感器调零并在静水条件下检查其动态响应。随后以实验所用的每个拖曳速度获取裸茎的基准阻力测量。这些测量量化茎的阻力贡献并提供速度相关参考，从完整植被模型总阻力中减去，从而分离叶片组产生的水动力荷载。
+
+
+水槽总长 5.2~m。为抑制起始冲击波，小车运动遵循梯形空间剖面。每次测试运行包含三个连续阶段：
+
+\begin{itemize}
+    \item 加速段（1.0~m）：小车逐渐加速至目标速度，避免瞬态晃荡。
+    \item 稳态段（3.0~m）：以恒定速度运动，进行核心数据采集。
+    \item 减速段（1.0~m）：平滑制动并安全停于水槽末端。
+\end{itemize}
+
+在稳态段，模型在完整参数矩阵下测试。\textcolor{blue}{流速范围为 0.05~m/s 至 0.50~m/s，步长 0.025~m/s。}为量化测量不确定度，每个构型的每组参数组合独立重复三次。\textcolor{blue}{实验值报告为三次独立运行的平均值，误差棒为三次运行的最小值至最大值范围。}整个实验过程中，即使高柔性的 C 组构型也未观察到直接的叶-叶接触、碰撞或缠绕。在所有测试流速与初始方位下，相邻叶片在流动诱导重构过程中保持分离。因此，本模型未包含叶片接触与碰撞力学。
+
+\textcolor{blue}{在后处理中，以 1~kHz 采样的力信号采用四阶 Butterworth 低通滤波器处理，截止频率 2~Hz。使用 MATLAB 的 \texttt{filtfilt} 例程实现零相位前向-后向滤波，采用该例程的默认端点处理，每条记录滤波前剔除前 0.5~s 以去除初始瞬态。每次运行的阻力通过对完整 3.0-m 匀速段上的滤波力信号求平均得到。相应的平均时长为 $T_{\mathrm{avg}}=3.0/U$，从 $U=0.05$~m/s 时的 60~s 到 $U=0.50$~m/s 时的 6~s。由于分析关注平均稳态阻力而非非定常力谱，滤波器用于保留均值与低频荷载变化，同时衰减高频波动。}
+\textcolor{blue}{
+这些流程为在测试条件下比较测量平均阻力与模型结果提供了可复现的基础。}
+
+\section{结果与讨论}
+
+\subsection{叶片在总阻力中的主导作用}\label{subsec:blade_dominance}
+
+为评估结构件对水生植被模型总水动力的相对贡献，我们对三种共享相同茎几何的物理模型构型开展了系统性阻力测量：（i）代表传统均匀化近似的刚性圆柱；（ii）带刚性叶片元件的真实 3D 打印植物模型；（iii）由刚性圆柱茎与不同材料、几何参数叶片条带耦合而成的简化物理模型。\textcolor{blue}{所有实验均在本研究测试的雷诺数范围内、完全淹没条件下进行。}图~\ref{fig:model} 给出整个速度谱（$U = 0.05\sim0.50$~$\mathrm{m/s}$）上的实测阻力与对应阻力系数。
+
+阻力系数定义为：
+\begin{equation}\label{eq:cd_definition}
+C_d = \frac{F}{(1/2)\rho U^2 A_{\mathrm{ref}}},
+\end{equation}
+其中 $F$ 为实测阻力，$\rho$ 为流体密度，$U$ 为自由流速度，$A_{\mathrm{ref}}$ 为投影参考面积。参考面积按模型类型的物理几何不同：对圆柱模型，$A_{\mathrm{ref}} = D_s H_s$（仅茎，恒定）；对另外两种类植物模型，$A_{\mathrm{ref}} = H_s \left[ D_s + 2 L |\sin\theta| \Lambda \right]$，包含茎加叶片元件在其初始方位 $\theta$ 下的有效正面投影。尽管参考面积的定义不同，比较的 $C_d$ 在物理上依然公平。每个模型都为其自身形态采用几何上合适的投影面积，从而将固有阻力特性与纯几何缩放效应分离。
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=1.0\linewidth]{../modelnew.jpg}
+\caption{三种模型构型的实测绝对阻力（左轴）与阻力系数（右轴）：（a）裸圆柱模型，（b）真实植物模型，（c）带叶片的简化多叶模型。多叶模型因叶片投影面积产生显著更高的绝对阻力，但表现出更高的整体 $C_d$ 曲线。参考线为 \citet{MAZA201316}、\citet{Stratigaki01122011} 与 \citet{Houser2015} 报道的柔性植被冠层基准阻力系数，供比较。}
+\label{fig:model}
+\end{figure}
+
+图~\ref{fig:model} 的实验数据呈现\textcolor{red}{三个相互关联的发现（理由：three interconnected findings 直译，AI 味，建议「三点发现」）}。第一，真实植物模型的阻力在整个速度谱上紧密跟随简化模型（左 y 轴），实测力从 $U = 0.05$~$\mathrm{m/s}$ 时的 $0.05$~N 到 $U = 0.50$~$\mathrm{m/s}$ 时的 $1.87$~N。相比之下，圆柱模型在低流速（$U < 0.15$~m/s，$\mathrm{Re} < 3.75 \times 10^3$）下偏差相对较小。\textcolor{blue}{然而，在本文测试的中高速度范围（$U \ge 0.15$~$\mathrm{m/s}$，$\mathrm{Re} \ge 3.75 \times 10^3$），其偏差愈发显著，在 $U = 0.50$~$\mathrm{m/s}$ 时达到 $1.28$~N 的绝对偏差。}这一系统性偏差直接源于圆柱模型缺乏显式叶片表示。
+
+\textcolor{blue}{第二，叶片元件对总阻力有显著贡献。叶片贡献比 $\eta_{\mathrm{blade}} = (F_{\mathrm{total}} - F_{\mathrm{stem}})/F_{\mathrm{total}}$（其中 $F_{\mathrm{stem}}$ 由仅茎构型测得）在两种类植物模型中，对 $U \geq 0.2$~$\mathrm{m/s}$ 均超过 63\%（表~\ref{tab:blade_force_ratio}）。在更低流速下，总力与仅茎力接近测力传感器分辨率，其差值产生很大的相对不确定度；相应比值因此仅作完整保留，不解释为已解析的物理趋势。圆柱模型按定义缺乏叶片元件，$\eta_{\mathrm{blade}} \equiv 0\%$，表中以'--'表示。}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{选定流速下的叶片贡献比 $\eta_{\mathrm{blade}}$}
+\label{tab:blade_force_ratio}
+\begin{tabular}{c c c c}
+\toprule
+$U$ (m/s) & 真实植物模型 (\%) & 简化模型 (\%) & 圆柱模型 \\
+\midrule
+0.05 & 94.8 & 91.2 & -- \\
+0.10 & 39.3 & 51.3 & -- \\
+0.15 & 50.3 & 45.0 & -- \\
+0.20 & 77.6 & 76.3 & -- \\
+0.25 & 65.6 & 63.5 & -- \\
+0.30 & 74.0 & 69.5 & -- \\
+0.35 & 79.3 & 77.6 & -- \\
+0.40 & 64.3 & 67.7 & -- \\
+0.45 & 72.6 & 72.1 & -- \\
+0.50 & 69.1 & 69.5 & -- \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.95\linewidth}
+\footnotesize
+\textit{注：}\textcolor{blue}{叶片贡献比量化总阻力中可归因于叶片元件的比例。$U=0.2$~m/s 以下的值不作定量解读，因为两个小力测量值相减会在接近测力传感器分辨率的量级产生很大的相对不确定度。对 $U \geq 0.2$~m/s，两种类植物模型估计的叶片贡献均超过 63\%。圆柱模型缺乏显式叶片表示（以'--'表示）。}
+\end{minipage}
+\end{table}
+
+\textcolor{blue}{第三，各测试模型类型的阻力系数的雷诺数依赖性不同，尤其与图~\ref{fig:model} 右 y 轴绘制的参考数据相比。圆柱模型呈现三阶段 $C_d$ 行为：低 $\mathrm{Re}$ 区（$\mathrm{Re} < 3.75 \times 10^3$），$C_d$ 因小测量力信噪比低而强烈振荡；中 $\mathrm{Re}$ 区（$3.75 \times 10^3 \leq \mathrm{Re} < 7.5 \times 10^3$），$C_d$ 阶梯式下降；高 $\mathrm{Re}$ 区（$7.5 \times 10^3 \leq \mathrm{Re} < 1.25 \times 10^4$），$C_d$ 趋于 $1.13 \pm 0.015$。该值与亚临界实体圆柱的经典参考值一致，为实验装置提供了一致性检验。相比之下，两种类植物模型呈现更平滑的 $C_d-\mathrm{Re}$ 关系，并在中高 $\mathrm{Re}$ 区趋近约 $2.0$。即使以总初始几何投影为参考面积，该值仍高于裸圆柱。在测试模型内，该比较表明多叶几何同时影响总迎风面积与单位投影面积的阻力。显式表示叶片的简化模型比忽略叶片的圆柱表示更接近真实植物。}
+
+\textcolor{blue}{这些发现为测试模型提供两点观察。第一，对 $U\geq0.20$~m/s，叶片贡献总阻力的 63\% 以上。第二，保留独立茎、叶元件的形态简化，比单一刚性圆柱表示更接近地复现实测阻力。该比较仅限于本孤立植物模型与测试速度范围。}
+
+\subsection{叶片参数的影响}
+\label{subsec:leaf_parameters}
+第~\ref{subsec:blade_dominance}~节的结果表明，叶片元件对植被总阻力起主导贡献。基于这一发现，本小节考察阻力系数（$C_d$）如何独立响应三个叶片级参数：竖向覆盖密度（$\Lambda$）、初始叶片方位（$\theta$）与抗弯刚度（$EI$）。这些参数代表植物形态与力学行为的互补方面。覆盖密度描述叶片丰度与沿茎的竖向堆积，初始方位表征轮生叶片相对来流的空间布置，抗弯刚度决定各叶片抗弯能力，因而决定其流动诱导重构的能力。分别考察这些参数，可以区分叶片丰度、空间布置与柔性对水动力响应的影响。
+
+\textcolor{red}{我们旨在为多叶水生植被建立具有物理基础的抽象模型（理由：「旨在…建立」「具有物理基础的抽象模型」生硬，建议「本文为…建立一个物理上可解释的简化模型」）}，以及配套的力学框架与求解方法。通过分析不同构型下 $C_d$ 随 $\mathrm{Re}$ 的演化，\textcolor{red}{本小节阐明各参数对 $C_d-\mathrm{Re}$ 曲线的影响机制（理由：「阐明…机制」套话，建议「分析各参数对…曲线的影响」）}。\textcolor{blue}{以下分析限于测试范围（$3750 \leq \mathrm{Re} \leq 12500$）。}
+
+\subsubsection{覆盖密度效应}\label{subsubsec:coverage_effect}
+
+为考察叶片沿茎高空间密度对水动力的影响，我们比较了两个竖向覆盖密度不同的迎流构型：M\_50\_60（高覆盖，$\Lambda = 0.5$）与 M\_25\_60（低覆盖，$\Lambda = 0.25$）。\textcolor{red}{关键的是，两个构型使用相同的中等刚度材料（理由：「关键的是」与 L156 重复，且此为前提陈述而非关键结论）}，且叶片总数完全相同；覆盖密度的差异仅通过改变叶片沿茎的竖向间距实现。图~\ref{fig:coverage_cd} 展示 $3750 \le \mathrm{Re} \le 12500$ 内阻力系数的演化。如图所示，两个构型均随流速增大呈现特征性的 $C_d$ 阶梯式衰减。该衰减反映柔性叶片弯曲与流线化形式的水弹性重构。具体而言，高覆盖构型在初始叶片变形最小的低流速下达到约 2.80 的峰值 $C_d$，随后随重构加剧而下降，并在高 $\mathrm{Re}$ 区收敛于 1.20 左右。相比之下，低覆盖构型在整个谱系上持续呈现系统性更高的 $C_d$，峰值约 4.38，最终收敛于 1.62 左右。
+
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{../fugailv_cd_new.jpg}
+\caption{叶片总数相同但竖向覆盖不同的构型，其阻力系数随 $\mathrm{Re}$ 的演化。带标记蓝线为高竖向覆盖（M\_50\_60，$\Lambda = 0.5$）的 $C_d$，带标记橙线为低竖向覆盖（M\_25\_60，$\Lambda = 0.25$）。灰线为计算的 $C_d^{Ratio}$。红线为 $C_d^{Ratio} = 1$。\textcolor{blue}{阴影带表示三次重复测量的最小值至最大值范围。}}
+\label{fig:coverage_cd}
+\end{figure}
+
+\textcolor{red}{为严格量化竖向空间分布对阻力特性的调制作用（理由：「严格量化」「调制作用」过度书面化，AI 翻译腔）}，我们计算了两构型之间的 $C_d$ 之比（$C_d^{Ratio} = C_d^{M\_25\_60} / C_d^{M\_50\_60}$），如图~\ref{fig:coverage_cd} 中灰线所示。经验数据表明，\textcolor{red}{这种整体阻力系数的偏离并非静态的，而是与叶片的变形状态动态耦合（理由：「并非静态的…动态耦合」绕口生硬，建议「该偏离随叶片变形状态而变」）}。在较低 $\mathrm{Re}$ 下阻力最大的阶段（叶片大体保持初始伸展姿态），比值约为 1.56（$=4.38 / 2.80$）。随着流速增大、叶片向下游弯曲进入形态学上稳定的高 $\mathrm{Re}$ 区，稀疏构型的 $C_d$ 稳定保持在致密构型的约 1.35 倍（$=1.62 / 1.20$）。
+
+这种持续且动态演化的差异，直接反映叶片竖向空间布置引起的复杂水动力干扰。当竖向间距在 $\Lambda = 0.5$ 下显著压缩时，受限的物理空间严重阻碍流体在叶间间隙中的顺畅穿透。在该干扰下，本应独立的叶片尾流相互缠绕，抑制极低压区，导致阻力产生的非线性衰减。
+
+\textcolor{red}{式~\ref{eq:leaf_drag} 假设（理由：全文其他公式引用均带全角括号（式~(...)），此处漏写）}沿竖向分布的叶片阻力贡献可通过叶片数（$N_j$）线性叠加。尽管该近似没有显式解析竖向相邻叶片之间的水动力相互作用，但其采用是为了限制模型复杂度并避免引入额外经验参数。
+\textcolor{blue}{如第~\ref{subsec:new_drag_model}~节的数据集内评估所示，宏观阻力响应主要由流动诱导的水弹性重构与叶柱间尾流屏蔽支配。结果表明，在本文参数范围内，高阶竖向相互作用起次要作用。保留线性叠加假设在限制模型复杂度的同时保留了主要过程，并相对刚性圆柱近似改善了吻合度。}
+
+\subsubsection{方位效应}
+\label{subsec:position_effect}
+
+在覆盖密度分析之后，我们进一步考察初始叶片空间布置的作用。比较两个构型：M\_50\_120（$\theta = 120^\circ$）与 M\_50\_60（$\theta = 60^\circ$），其中 $\theta$ 为俯视图中叶片\textit{I}相对流向的初始方位角。如图~\ref{fig:conceptual} 所示，尽管两者的空间方位拓扑不同，但由于三柱轮生结构的旋转对称性，其初始正面投影面积相同。图~\ref{fig:position_cd} 展示 $3750 \le \mathrm{Re} \le 12500$ 内阻力系数的演化。
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{../position_cd_new.jpg}
+\caption{不同初始方位构型的阻力系数随雷诺数的演化。M\_50\_120 为初始角 120$^\circ$，M\_50\_60 为初始角 60$^\circ$。\textcolor{blue}{阴影带表示三次重复测量的最小值至最大值范围。}}
+\label{fig:position_cd}
+\end{figure}
+
+M\_50\_60 构型（$\theta = 60^\circ$）在低 $\mathrm{Re}$ 区（$\mathrm{Re} < 5000$）呈现相对较高的初始 $C_d$（约 2.8），随 $\mathrm{Re}$ 增大逐渐下降，在 $\mathrm{Re} > 10000$ 时稳定于 $C_d \approx 1.2$ 附近。这一单调衰减反映叶片\textit{I}与\textit{III}的持续重构过程。初始时，这些叶片因其与来流夹角较大而具有大有效投影面积；随着流速增大，叶片\textit{I}与\textit{III}逐渐向下游弯曲，减小有效投影面积，从而降低阻力系数。
+
+相比之下，M\_50\_120 构型（$\theta=120^\circ$）的 $C_d$ 呈现显著的非单调振荡行为。在低雷诺数（$\mathrm{Re}<5000$）下，$C_d$ 保持约 1.4；当 $\mathrm{Re}=4375$ 时，$C_d$ 增至约 1.60 的峰值；随后随雷诺数增大而下降。这一振荡特性源于叶片的多阶段变形机制。初始时，叶片\textit{III}局部切向相对来流的夹角记为 $\varphi$（需与图~\ref{fig:modelleaf} 定义的固定初始方位角 $\theta$ 区分），其值较小（近乎与来流平行，有效投影面积小）；随流速增大，叶片\textit{III}逐渐弯曲，使 $\varphi$ 趋近 $90^\circ$（局部垂直于来流，有效投影面积增大），从而增大阻力系数；当流速进一步增大（$\mathrm{Re}>7500$，对应 $U>0.3$~m/s），$\varphi$ 相对来流超过 $90^\circ$，此时叶片\textit{III}开始向下游弯曲，有效投影面积减小、$C_d$ 下降，最终在 $\mathrm{Re}=12500$ 时达到 1.06 的最小值。随着叶片\textit{III}的变形，其对叶片\textit{I}的屏蔽效应愈发显著，进一步影响整体阻力特性。
+
+尽管两构型初始投影面积相同，其 $C_d-\mathrm{Re}$ 曲线却存在显著差异，表明初始叶片方位通过对变形路径的影响非线性地调制阻力特性。特别是\textcolor{blue}{整体阻力由叶片\textit{III}的变形过程控制}，其角度变化直接决定系统从低阻状态（$\varphi \approx 0^\circ$）到高阻状态（$\varphi \approx 90^\circ$）再回到低阻状态（$\varphi > 90^\circ$）的转变（如图~\ref{fig:Rguijiao_20} 所示）。
+
+综上，叶片的初始空间布置通过变形路径与屏蔽效应的耦合显著影响 $C_d-\mathrm{Re}$ 曲线。即使在初始投影面积相同的情况下，不同叶片方位也产生截然不同的演化趋势（单调衰减对非单调振荡），\textcolor{red}{凸显水动力响应对几何构型的敏感性（理由：「凸显…敏感性」英文直译，建议「表明…高度依赖几何构型」）}。这种对初始构型的敏感性进一步表明，常规单圆柱模型无法捕捉叶片空间布置对阻力特性的复杂影响。此类模型忽略叶片的详细几何布置，无法表示叶片变形过程中的非线性响应，因此在估计植被阻力时产生系统性预测误差。
+
+\subsubsection{刚度效应}
+\label{subsubsec:stiffness_effect}
+
+在几何参数分析之后，我们进一步考察叶片力学性质的影响。比较三个构型：高刚度 A 组 R\_50\_60、中等刚度 B 组 M\_50\_60 与低刚度 C 组 F\_50\_60。这些构型共享相同的覆盖密度（$\Lambda = 0.5$）与初始方位（$\theta = 60^\circ$），仅叶片刚度不同。选择高覆盖密度（$\Lambda = 0.5$）基于第~\ref{subsubsec:coverage_effect}~节的分析。在该覆盖水平下，阻力系数普遍偏高，使各刚度组的 $C_d$ 差异更显著，便于分离刚度效应。选择初始方位 $60^\circ$ 基于第~\ref{subsec:position_effect}~节的发现。该方位产生更单调的力变化，并有效避免叶-叶屏蔽干扰（屏蔽效应的定量分析见第~\ref{subsubsec:shielding_validation}~与~\ref{subsec:deformation_angles}~节）。图~\ref{fig:stiffness_cd} 展示 $3750 \le \mathrm{Re} \le 12500$ 内阻力系数的演化。
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{../stiffness_cd_new.jpg}
+\caption{不同刚度构型的阻力系数随雷诺数的演化。R\_50\_60 为高刚度叶片（A 组），M\_50\_60 为中等刚度叶片（B 组），F\_50\_60 为低刚度叶片（C 组）。所有构型采用相同的覆盖密度（$\Lambda = 0.5$）与初始方位（$\theta = 60^\circ$），以分离刚度的独立影响。\textcolor{blue}{阴影带表示三次重复测量的最小值至最大值范围。}}
+\label{fig:stiffness_cd}
+\end{figure}
+
+$0.1536 < \mathrm{Ca} < 15.36$ 的高刚度叶片组（A 组）呈现非单调趋势：自 $\mathrm{Re} = 3750$ 时的 $C_d \approx 1.7$ 起，在 $\mathrm{Re} = 6250$ 附近达峰值 $C_d \approx 2.1$，随后带轻微振荡稳定于 $C_d \approx 2.0$ 附近。该行为源于刚性叶片在流动下变形有限，导致有效投影面积变化相对较小；$C_d$ 峰值对应叶片方位被推向垂直于来流的\textcolor{blue}{状态}。详细的角度演化数据见第~\ref{subsec:deformation_angles}~节。
+
+$0.5408 < \mathrm{Ca} < 54.08$ 的中等刚度叶片组（B 组）呈现明显的阶梯式下降趋势：从 $\mathrm{Re} = 3750$ 时的 $C_d \approx 2.8$ 降至 $\mathrm{Re} = 12500$ 时的 $C_d \approx 1.2$。下降速率在 $\mathrm{Re} \approx 6250$ 处显著放缓，直接对应叶片角变化率的减速。中等刚度叶片在流中经历中等变形；随流速增大，叶片逐渐向下游弯曲，减小有效投影面积与阻力系数，并在 $\mathrm{Re} = 11875$ 附近收敛至稳定值。
+
+$4 < \mathrm{Ca} < 400$ 的低刚度叶片组（C 组）同样呈阶梯式下降，但衰减速率显著更快、收敛值更小：从 $\mathrm{Re} = 3750$ 时的 $C_d \approx 2.7$ 快速下降，在 $\mathrm{Re} \approx 7500$ 附近明显减速，最终稳定于 $C_d \approx 0.85$ 附近。高柔性叶片对流动变化极为敏感，在速度谱早期即快速进行大幅角重构以流线化并使阻力最小化。
+
+\textcolor{red}{三个构型的比较揭示刚度对阻力演化的双重调制机制（理由：「揭示…双重调制机制」过度渲染，建议「比较表明刚度对阻力演化有双重影响」）}：（i）刚度越高，极值 $C_d$ 的临界雷诺数越大（A 组在 $\mathrm{Re} = 6250$ 附近出现峰值，而 B 组与 C 组自其最大值附近开始并立即衰减）；（ii）刚度越低，$C_d$ 收敛到稳定状态所需的临界雷诺数越小（C 组在 $\mathrm{Re} \approx 7500$ 附近稳定，而 B 组需要 $\mathrm{Re} \approx 11875$）。该差异源于刚度对流动诱导变形程度的控制：高刚度叶片更长时间保持较大的有效投影面积，而低刚度叶片通过迅速重构快速卸除阻力。
+
+本小节系统考察了覆盖密度、初始空间布置与刚度三个关键参数对单个植被模型阻力系数的独立影响。实验结果表明：（i）覆盖密度主要调制 $C_d$ 的量级，与阻力系数呈非线性关系，揭示叶片间复杂的流体动力学相互作用；（ii）初始空间布置通过变形路径支配 $C_d-\mathrm{Re}$ 曲线的演化形态，即使在初始投影面积相同的情况下也产生显著不同的趋势；（iii）刚度控制流动诱导变形的程度，从而影响极值 $C_d$ 的临界雷诺数与收敛特性。这三个参数的独立作用共同证实：忽略精细叶片结构及其动态响应的常规圆柱模型无法准确表示多叶植被的阻力特性。本研究提出的茎-叶解耦框架，通过显式参数化叶片几何与力学特性，为植被阻力建模提供了物理上更严谨的替代方案。
+
+
+\subsection{新阻力模型验证}
+\label{subsec:new_drag_model}
+\begin{table*}[!htbp]
+\centering
+\small
+\caption{数据集内模型性能比较：带屏蔽系数 $C_s$ 的本模型与 Luhar 模型在不同叶片方位下的对比}
+\label{tab:model_comparison}
+\begin{tabular}{@{}l c c c c c c c c@{}}
+\toprule
+\textbf{构型} & \textbf{NSE w/ $C_s$} & \textbf{NSE Luhar} & \textbf{NSE w/ (\%)} & \textbf{NSE w/o (\%)} & \textbf{KGE w/ $C_s$} & \textbf{KGE Luhar} & \textbf{KGE w/ (\%)} & \textbf{KGE w/o (\%)} \\
+\midrule
+\multicolumn{9}{@{}l@{}}{A 组} \\
+\midrule
+R\_50\_60  & \textbf{0.97} & 0.76 & 88.1 & 88.1 & \textbf{0.95} & 0.57 & 87.6 & 87.6 \\
+R\_50\_120 & \textbf{0.98} & 0.94 & 70.3 & 60.1 & \textbf{0.93} & 0.77 & 71.2 & 56.7 \\
+R\_25\_60  & \textbf{0.95} & 0.74 & 80.2 & 80.2 & \textbf{0.84} & 0.55 & 63.6 & 63.6 \\
+R\_25\_120 & \textbf{0.98} & 0.94 & 61.8 & 66.8 & \textbf{0.92} & 0.78 & 64.6 & 73.7 \\
+\midrule
+\multicolumn{9}{@{}l@{}}{B 组} \\
+\midrule
+M\_50\_60  & \textbf{0.97} & 0.81 & 84.2 & 84.2 & \textbf{0.89} & 0.70 & 63.8 & 63.8 \\
+M\_50\_120 & \textbf{0.97} & 0.97 & 13.5 & $-50.1$ & \textbf{0.95} & 0.86 & 62.8 & 16.6 \\
+M\_25\_60  & \textbf{0.98} & 0.91 & 79.6 & 79.6 & \textbf{0.92} & 0.84 & 49.3 & 49.3 \\
+M\_25\_120 & \textbf{0.93} & 0.91 & 21.0 & $-25.0$ & \textbf{0.87} & 0.84 & 21.4 & $-25.5$ \\
+\midrule
+\multicolumn{9}{@{}l@{}}{C 组} \\
+\midrule
+F\_50\_60  & \textbf{0.86} & 0.81 & 25.9 & 26.3 & \textbf{0.81} & 0.77 & 16.2 & 16.2 \\
+F\_50\_120 & \textbf{0.95} & 0.91 & 45.0 & 29.9 & \textbf{0.87} & 0.76 & 47.0 & 26.2 \\
+F\_25\_60  & \textbf{0.98} & 0.97 & 22.1 & 22.1 & \textbf{0.95} & 0.93 & 34.4 & 34.4 \\
+F\_25\_120 & \textbf{0.87} & 0.78 & 37.8 & 18.7 & \textbf{0.70} & 0.61 & 23.6 & 11.6 \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.9\textwidth}
+\small
+\textit{注：}'w/ $C_s$' 表示带屏蔽系数的本模型；'Luhar' 表示 Luhar \& Nepf (2011) 模型。'w/' 与 'w/o' 分别表示带与不带屏蔽（$C_s \equiv 1$）时的相对改善。负值表示特定构型性能缺口的扩大。各子组内构型按 $60^\circ$ 情形先于 $120^\circ$ 情形排列。
+\end{minipage}
+\end{table*}
+
+为系统评估茎-叶解耦框架在各类植被构型下预测阻力的有效性，本小节将本模型与 \citet{LUHAR20112003} 模型比较。对于复合形态的多叶植被，我们按如下方式改编 Luhar 模型：总阻力由茎阻力与叶片阻力分量组成，
+\begin{equation}\label{eq:luhar_total}
+F_{\mathrm{Luhar}} = F_{\mathrm{stem}} + F_{\mathrm{leaf,Luhar}},
+\end{equation}
+其中茎阻力采用与本模型相同的公式（式~\ref{eq:stem_drag}），叶片阻力则引入 Cauchy 数修正以近似重构效应：
+\begin{equation}\label{eq:luhar_leaf_total}
+F_{\mathrm{leaf,Luhar}} = \sum_{j=1}^{N} F_{\mathrm{leaf,rigid},j} \cdot \mathrm{Ca}^{-1/3},
+\end{equation}
+其中
+\begin{equation}\label{eq:luhar_leaf_rigid}
+F_{\mathrm{leaf,rigid},j} = \frac{1}{2} \rho C_{d,\mathrm{leaf}}^{\max} A_{\mathrm{proj,leaf},j} U^2.
+\end{equation}
+修正项 $\mathrm{Ca}^{-1/3}$ 旨在近似柔性叶片的流动诱导效应。然而，其物理基础源于均匀柔性悬臂的标度律 \citep{LUHAR20112003}，与本研究考察的刚性茎-柔性叶片复合构型不同。
+
+模型性能用 \textcolor{red}{Nash-Sutcliffe（理由：摘要中为 Nash--Sutcliffe（en-dash），此处为连字符，应统一）} 效率（NSE）与 Kling-Gupta 效率（KGE）量化。NSE 定义为：
+\begin{equation}\label{eq:nse}
+\mathrm{NSE} = 1 - \frac{\sum_{i=1}^{n} (F_{\mathrm{obs},i} - F_{\mathrm{sim},i})^2}{\sum_{i=1}^{n} (F_{\mathrm{obs},i} - \bar{F}_{\mathrm{obs}})^2},
+\end{equation}
+其中 $F_{\mathrm{obs}}$ 与 $F_{\mathrm{sim}}$ 分别表示观测值与模拟值，$\bar{F}_{\mathrm{obs}}$ 为观测均值。NSE 取值 $(-\infty, 1]$，越接近 1 表示方差解释能力越优。KGE 进一步将模型性能分解为三个独立分量：相关系数（$r$）、偏差比（$\beta$）与变率比（$\gamma$）：
+\begin{equation}\label{eq:kge}
+\mathrm{KGE} = 1 - \sqrt{(r-1)^2 + (\beta-1)^2 + (\gamma-1)^2},
+\end{equation}
+其中
+\begin{equation}\label{eq:kge_components}
+\beta = \frac{\bar{F}_{\mathrm{sim}}}{\bar{F}_{\mathrm{obs}}}, \quad \gamma = \frac{\sigma_{\mathrm{sim}}/\bar{F}_{\mathrm{sim}}}{\sigma_{\mathrm{obs}}/\bar{F}_{\mathrm{obs}}}.
+\end{equation}
+NSE 与 KGE 因其在水动力学中的广泛接受度而被选为评估指标。NSE 侧重整体拟合优度，KGE 还评估系统性偏差与变率匹配，为不同流态下的模型性能提供互补视角。相对改善百分比定义为：
+\begin{equation}
+\Delta M = \frac{M_{\mathrm{present}} - M_{\mathrm{Luhar}}}{1 - M_{\mathrm{Luhar}}} \times 100\%, \quad M \in \{\mathrm{NSE}, \mathrm{KGE}\}
+\label{eq:relative_improvement}
+\end{equation}
+\textcolor{blue}{这一无量纲量度量本模型消除的基准模型相对理想得分（$M=1$）差距的比例。它不应被解读为力预测误差的百分比降低。
+为用直接误差量级指标补充 NSE 与 KGE，定义残差 $e_i=F_{\mathrm{sim},i}-F_{\mathrm{obs},i}$，并计算四个构型级统计量：
+\begin{align}
+\mathrm{RMSE} &= \sqrt{\frac{1}{n}\sum_{i=1}^{n}e_i^2}, &
+\mathrm{NRMSE} &= \frac{\mathrm{RMSE}}{\max(F_{\mathrm{obs}})-\min(F_{\mathrm{obs}})}\times100\%, \\
+\mathrm{MAE} &= \frac{1}{n}\sum_{i=1}^{n}|e_i|, &
+\mathrm{bias} &= \frac{1}{n}\sum_{i=1}^{n}e_i .
+\end{align}
+正偏差表示模型高估。对每个规定速度，$F_{\mathrm{obs}}$ 为三次独立测量的均值。本模型与 Luhar 模型的构型级结果见表~\ref{tab:direct_error_metrics}。由于模型开发与评估使用同一批构型，本节所有性能统计量均量化数据集内吻合度，而非样本外预测性能。}
+
+\begin{table*}[!htbp]
+\centering
+\begingroup
+\color{blue}
+\small
+\caption{本模型与 Luhar 模型的直接力预测误差。RMSE、MAE 与偏差单位为 N；NRMSE 按各构型内的观测力范围归一化}
+\label{tab:direct_error_metrics}
+\begin{tabular}{@{}l c c c c c c c c@{}}
+\toprule
+& \multicolumn{4}{c}{\textbf{本模型}} & \multicolumn{4}{c}{\textbf{Luhar 模型}} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+\textbf{构型} & \textbf{RMSE} & \textbf{NRMSE (\%)} & \textbf{MAE} & \textbf{偏差} & \textbf{RMSE} & \textbf{NRMSE (\%)} & \textbf{MAE} & \textbf{偏差} \\
+\midrule
+\multicolumn{9}{@{}l@{}}{A 组} \\
+\midrule
+R\_50\_60  & 0.194 & 4.8  & 0.148 & $-0.010$ & 0.590 & 14.5 & 0.405 & $-0.373$ \\
+R\_50\_120 & 0.136 & 4.5  & 0.097 & $-0.064$ & 0.250 & 8.3  & 0.190 & $-0.085$ \\
+R\_25\_60  & 0.184 & 7.4  & 0.134 & $-0.111$ & 0.412 & 16.6 & 0.296 & $-0.293$ \\
+R\_25\_120 & 0.093 & 4.4  & 0.072 & $-0.048$ & 0.168 & 8.0  & 0.132 & $-0.058$ \\
+\midrule
+\multicolumn{9}{@{}l@{}}{B 组} \\
+\midrule
+M\_50\_60  & 0.130 & 5.8  & 0.099 & $-0.090$ & 0.328 & 14.5 & 0.281 & $-0.276$ \\
+M\_50\_120 & 0.112 & 5.4  & 0.085 & $+0.047$ & 0.124 & 5.9  & 0.093 & $-0.048$ \\
+M\_25\_60  & 0.069 & 5.0  & 0.061 & $-0.019$ & 0.133 & 9.6  & 0.113 & $-0.112$ \\
+M\_25\_120 & 0.102 & 8.9  & 0.083 & $+0.048$ & 0.113 & 9.9  & 0.087 & $+0.043$ \\
+\midrule
+\multicolumn{9}{@{}l@{}}{C 组} \\
+\midrule
+F\_50\_60  & 0.167 & 10.6 & 0.149 & $-0.149$ & 0.194 & 12.4 & 0.178 & $-0.178$ \\
+F\_50\_120 & 0.081 & 6.9  & 0.067 & $-0.015$ & 0.109 & 9.3  & 0.081 & $+0.031$ \\
+F\_25\_60  & 0.050 & 4.8  & 0.039 & $+0.008$ & 0.050 & 4.8  & 0.041 & $-0.006$ \\
+F\_25\_120 & 0.093 & 10.2 & 0.067 & $+0.035$ & 0.118 & 13.0 & 0.084 & $+0.058$ \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.9\textwidth}
+\small
+\textit{注：}每种构型含 19 个规定速度。正偏差表示高估，负偏差表示低估。观测值为三次独立运行的均值。
+\end{minipage}
+\endgroup
+\end{table*}
+
+\textcolor{blue}{在 12 种构型中，本模型的 RMSE 为 0.050--0.194~N，范围归一化 NRMSE 为 4.4--10.6\%，MAE 为 0.039--0.149~N，偏差为 $-0.149$ 至 $+0.048$~N。其 RMSE 与 MAE 在全部 12 种构型中均不高于 Luhar 模型。当全部 228 个速度-构型观测合并时，本模型 RMSE 与 MAE 分别为 0.125 与 0.092~N，而 Luhar 模型为 0.263 与 0.165~N。}
+
+\textcolor{blue}{如表~\ref{tab:model_comparison} 所示，在 12 种测试构型中的 11 种里，本模型的数据集内 NSE 与 KGE 值高于 Luhar 模型。对 A 组，NSE 值为 0.95--0.98，对应 NSE 性能缺口降低 61.8\%$\sim$88.1\%；KGE 值为 0.84--0.95，对应 KGE 性能缺口降低 63.6\%$\sim$87.6\%。这些百分比描述所选性能指标的变化，而非力预测误差的百分比降低。}
+
+图~\ref{fig:groupA_force}$\sim$\ref{fig:groupC_force} 给出三个刚度组的阻力-速度关系，比较实验测量与模型预测。对 $10^{-1} < \mathrm{Ca} < 10^{2}$ 的 A 组，图~\ref{fig:groupA_force}(a$\sim$d) 分别对应构型 R\_50\_60、R\_50\_120、R\_25\_60 与 R\_25\_120。
+\textcolor{blue}{在测试速度范围内，本模型与测量吻合良好，而 Luhar 模型在若干构型下偏差较大。}
+
+\begin{figure*}[h]
+\centering
+\includegraphics[width=1.0\linewidth]{PVC-F-new_uncertainty.png}
+\caption{不同覆盖密度与初始叶片方位下 A 组的阻力预测：（a）R\_50\_60，（b）R\_50\_120，（c）R\_25\_60 与（d）R\_25\_120。每个主面板在完整测试速度范围内比较实验测量与刚性、Luhar 与本模型的预测。\textcolor{blue}{实验标记为三次独立运行的均值，竖直误差棒为三次运行的最小值至最大值范围。}实验测量以蓝色圆形标记表示，刚性模型以红色虚线、Luhar 模型以黄色点划线、本模型以紫色实线表示。灰色阴影矩形标识主面板中在插图中放大的部分。插图提供所选中间至高速范围的特写，使实验数据与三个模型预测之间的差异更易区分。}
+\label{fig:groupA_force}
+\end{figure*}
+
+\begin{figure*}[h]
+\centering
+\includegraphics[width=1.0\linewidth]{Rguijiao-F-new__uncertainty.png}
+\caption{不同覆盖密度与初始叶片方位下 B 组的阻力预测：（a）M\_50\_60，（b）M\_50\_120，（c）M\_25\_60 与（d）M\_25\_120。每个主面板在完整测试速度范围内比较实验测量与刚性、Luhar 与本模型的预测。\textcolor{blue}{实验标记为三次独立运行的均值，竖直误差棒为三次运行的最小值至最大值范围。}实验测量以蓝色圆形标记表示，刚性模型以红色虚线、Luhar 模型以黄色点划线、本模型以紫色实线表示。灰色阴影矩形标识主面板中在插图中放大的部分。插图提供所选中间至高速范围的特写，使实验数据与三个模型预测之间的差异更易区分。}
+\label{fig:groupB_force}
+\end{figure*}
+
+\begin{figure*}[h]
+\centering
+\includegraphics[width=1.0\linewidth]{guijiao-F-new_uncertainty.png}
+\caption{不同覆盖密度与初始叶片方位下 C 组的阻力预测：（a）F\_50\_60，（b）F\_50\_120，（c）F\_25\_60 与（d）F\_25\_120。每个主面板在完整测试速度范围内比较实验测量与刚性、Luhar 与本模型的预测。\textcolor{blue}{实验标记为三次独立运行的均值，竖直误差棒为三次运行的最小值至最大值范围。}实验测量以蓝色圆形标记表示，刚性模型以红色虚线、Luhar 模型以黄色点划线、本模型以紫色实线表示。灰色阴影矩形标识主面板中在插图中放大的部分。插图提供所选中间至高速范围的特写，使实验数据与三个模型预测之间的差异更易区分。}
+\label{fig:groupC_force}
+\end{figure*}
+
+引入屏蔽效应进一步增强了特定构型的预测能力。在 $\theta = 120^\circ$ 构型（如 R\_50\_120、R\_25\_120）中，叶片\textit{I}与叶片\textit{III}的空间布置诱发显著尾流屏蔽，引入屏蔽系数 $C_s$ 提供了 6.7\%$\sim$10.5\% 的额外精度提升（表~\ref{tab:model_comparison} 中 'NSE w/' 与 'NSE w/o' 列的比较）。然而，屏蔽的影响呈现强几何依赖性。在叶片分离角较大的 $\theta = 60^\circ$ 构型中，屏蔽效应可忽略，带与不带屏蔽的预测几乎相同（如 R\_50\_60 的 NSE w/ = NSE w/o = 88.1\%）。
+
+\textcolor{blue}{总之，茎-叶解耦模型通过显式表示叶片几何与屏蔽效应，改善了测试雷诺数范围（$3.75 \times 10^3 \le \mathrm{Re} \le 1.25 \times 10^4$）内与测量的吻合度。与 Luhar 模型使用的均匀化不同，本框架通过叠加原理（式~\ref{eq:total_drag}）与屏蔽系数（式~\ref{eq:shielding}）区分茎与叶片的刚度分布。第~\ref{subsubsec:comprehensive_analysis}~至~\ref{subsubsec:shielding_validation}~节在测试构型内考察与屏蔽相关的 $F-U$ 关系与几何效应。}
+
+\subsubsection{综合阻力分析}\label{subsubsec:comprehensive_analysis}
+
+图~\ref{fig:groupA_force} 至~\ref{fig:groupC_force} 给出\textcolor{red}{高（A 组，$10^{-1} < \mathrm{Ca} < 10^{2}$）、中（B 组，$10^{-1} < \mathrm{Ca} < 10^{2}$）与高柔性（C 组，$10^{1} < \mathrm{Ca} < 10^{3}$）（理由：B 组与 A 组 Ca 区间完全相同，且「高、中、高柔性」三级命名与区间量级不对应，疑有一处笔误）}构型下实验测量与模型预测的完整比较。所有对应图中，蓝点为实验测量（$F_{\mathrm{exp}}$），红曲线为刚性模型预测（$F_{\mathrm{rigid}} = F_{\mathrm{stem}} + F_{\mathrm{leaves}}^{\mathrm{rigid}}$），黄曲线为 Luhar 模型预测（$F_{\mathrm{Luhar}}$），紫曲线为所提模型预测（$F_{\mathrm{total}}$）。四个子图统一对应：（a）50\% 覆盖、$60^\circ$；（b）50\% 覆盖、$120^\circ$；（c）25\% 覆盖、$60^\circ$；（d）25\% 覆盖、$120^\circ$。
+
+% 插入表格
+\begin{table}[htbp]
+\centering
+\caption{不同刚度、初始方位与覆盖密度下实验阻力范围汇总。}
+\label{tab:drag_force_ranges}
+\begin{tabular}{llcc}
+\toprule
+\textbf{组别} & \textbf{$\theta$} & \textbf{$\Lambda$} & \textbf{$F_{\mathrm{exp}}$ 范围 (N)} \\
+\midrule
+\multirow{4}{*}{A 组} & \multirow{2}{*}{$60^\circ$}  & 50\% (R\_50\_60)  & 0.017 $\sim$ 4.03 \\
+                                &                              & 25\% (R\_25\_60)  & 0.100 $\sim$ 2.59 \\ \cmidrule{2-4}
+                                & \multirow{2}{*}{$120^\circ$} & 50\% (R\_50\_120) & 0.070 $\sim$ 3.08 \\
+                                &                              & 25\% (R\_25\_120) & 0.004 $\sim$ 2.08 \\
+\midrule
+\multirow{4}{*}{B 组} & \multirow{2}{*}{$60^\circ$}  & 50\% (M\_50\_60)  & 0.030 $\sim$ 2.28 \\
+                                  &                              & 25\% (M\_25\_60)  & 0.070 $\sim$ 1.52 \\ \cmidrule{2-4}
+                                  & \multirow{2}{*}{$120^\circ$} & 50\% (M\_50\_120) & 0.070 $\sim$ 2.11 \\
+                                  &                              & 25\% (M\_25\_120) & 0.030 $\sim$ 1.16 \\
+\midrule
+\multirow{4}{*}{C 组}    & \multirow{2}{*}{$60^\circ$}  & 50\% (F\_50\_60)  & 0.080 $\sim$ 1.65 \\
+                                  &                              & 25\% (F\_25\_60)  & 0.020 $\sim$ 1.12 \\ \cmidrule{2-4}
+                                  & \multirow{2}{*}{$120^\circ$} & 50\% (F\_50\_120) & 0.040 $\sim$ 1.14 \\
+                                  &                              & 25\% (F\_25\_120) & 0.060 $\sim$ 0.92 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+在相同初始方位下比较不同覆盖密度的构型（如各组的子图（a）对（c）、（b）对（d）），实验阻力趋势保持定性一致。覆盖密度从 50\% 降至 25\% 的主要效应是阻力幅值的衰减，其量值范围汇总于表~\ref{tab:drag_force_ranges}。在所有构型中，刚性模型（红）因忽略流动诱导的叶片重构而在整个速度范围内系统性高估实验阻力。
+
+\textcolor{blue}{相比之下，在相同覆盖密度下比较不同初始方位的构型（子图（a）对（b）、（c）对（d））显示方位相关的阻力行为。对 A 组，尤其在测试的 $120^\circ$ 构型（图~\ref{fig:groupA_force}(b) 与~\ref{fig:groupA_force}(d)）中，阻力-速度关系偏离简单二次趋势。在 $\mathrm{Re} = 8125$（$U = 0.325$~m/s）附近，阻力增长率减小。该行为与叶片\textit{III}的两阶段变形及尾流屏蔽一致：叶片先转向垂直，随后在更高流速下弯曲超过 $90^\circ$。对这些构型，本模型的 NSE 值为 0.95$\sim$0.98，KGE 值为 0.84$\sim$0.95，对应相对 Luhar 模型的性能缺口分别降低 61.8\%$\sim$88.1\% 与 63.6\%$\sim$87.6\%。}
+
+\textcolor{blue}{对 B 组，测试的 $60^\circ$ 与 $120^\circ$ 方位比较进一步表明，均匀化的 Luhar 公式不能区分所有方位相关响应。对 $60^\circ$ 构型（图~\ref{fig:groupB_force}(a) 与~\ref{fig:groupB_force}(c)），其低估实测阻力。本模型显式区分两种初始方位（详见第~\ref{sec:appendix_b}~节）。其 $60^\circ$ 构型的 NSE 与 KGE 值分别为 0.97$\sim$0.98 与 0.89$\sim$0.92，对应各自性能缺口分别降低 79.6\%$\sim$84.2\% 与 49.3\%$\sim$63.8\%。对 $120^\circ$ 构型，相应缺口降低为 NSE 13.5\%$\sim$21.0\%，KGE 21.4\%$\sim$62.8\%。}
+
+\textcolor{blue}{对高柔性的 C 组，阻力演化相比 A、B 组呈现更平滑的幂律关系，与 \citet{LUHAR20112003} 定性一致。然而，Luhar 模型仍存在系统性定量偏差：在中高速度范围（$U > 0.30$~m/s），其对测试的 $60^\circ$ 构型低估实验阻力，对测试的 $120^\circ$ 构型高估。在高柔性条件下，叶片迅速趋近有效投影面积后续变化较小的构型。本框架在这些高 $\mathrm{Ca}$ 情形下保持数值稳定，并解析相应的大变形平衡态（无需小变形假设，详见附~\ref{app:numerical_method}）。其对测试的 $60^\circ$ 构型给出 0.86$\sim$0.98 的 NSE 值，对测试的 $120^\circ$ 构型为 0.87$\sim$0.95；这些值表示数据集内吻合度，不确立当前参数范围之外的性能。}
+
+\subsubsection{屏蔽系数验证}
+\label{subsubsec:shielding_validation}
+
+\textcolor{blue}{屏蔽项对数据集内吻合度的影响随所测试几何而变化。如表~\ref{tab:model_comparison} 所示，对 $60^\circ$ 构型（如 R\_50\_60 与 M\_50\_60），带与不带屏蔽的 NSE 性能缺口相对降低几乎相同（如 R\_50\_60：88.1\% 对 88.1\%）。相比之下，对包括 R\_50\_120 在内的若干 $120^\circ$ 构型，NSE 缺口降低从无屏蔽时的 60.1\% 变为有屏蔽时的 70.3\%，KGE 缺口降低从 56.7\% 变为 71.2\%。在模型内，该差异与叶片\textit{I}和\textit{III}角间距较小时的尾流屏蔽相关。}
+
+\textcolor{blue}{对中等柔性构型 M\_50\_120 与 M\_25\_120，无屏蔽的 NSE 缺口降低值为负（$-50.1\%$ 与 $-25.0\%$），表示这些情形的数据集内吻合度比 Luhar 模型更差。因此，屏蔽项对特定测试几何的结果有实质性影响。在这些构型中令 $C_s \equiv 1$ 会在下游叶片上产生更大的预测阻力。}
+\textcolor{blue}{屏蔽系数依赖于预测的叶片变形角。第~\ref{subsec:deformation_angles}~节与表~\ref{tab:model_angle} 在测试条件下将这些角度与实测平衡构型比较；所报告的偏差大多在 $8^\circ$ 以内，最大的偏差出现在 $120^\circ$ 构型的叶片\textit{III} 上。该比较为计算屏蔽系数所用的几何输入提供运动学检验，但不是屏蔽关系的独立验证。}
+\textcolor{blue}{我们使用当前构型比较了线性、二次、指数与平方根候选形式，并保留了有界线性形式，因其解释简单且数据集内吻合度相当。详细比较见第~\ref{sec:appendix_d}~节。}
+\textcolor{blue}{总之，引入屏蔽系数 $C_s$ 改善了若干测试 $120^\circ$ 构型的数据集内吻合度，而对大多数 $60^\circ$ 构型几乎无变化。在将该行为推广到当前布置之外之前，需要独立评估。}
+
+
+\subsection{叶片重构的运动学验证}
+\label{subsec:deformation_angles}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.9\linewidth]{../bianxing.png}
+\caption{$U = 0.2$~m/s 时 $\theta=60^\circ$ 构型的叶片变形模式。（a）角度定义示意图：跟踪标记 $\theta_1$ 与 $\theta_2$ 表征叶片\textit{I}；（b$\sim$d）依次给出 A$\sim$C 组的流动诱导响应。}
+\label{fig:deformation_02}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.9\linewidth]{../bianxing2.png}
+\caption{$U = 0.3$~m/s 时 $\theta=120^\circ$ 构型的叶片变形模式。布局同图~\ref{fig:deformation_02}，其中跟踪标记 $\theta_3$ 与 $\theta_4$ 表征叶片\textit{III}，$\theta_5$ 与 $\theta_6$ 表征叶片\textit{I}，展示高流速下尾流屏蔽的空间演化。}
+\label{fig:deformation_03}
+\end{figure*}
+
+为评估茎-叶解耦框架的几何保真度，本小节将模型预测的叶片平衡构型与高速成像测量系统比较。图~\ref{fig:deformation_02} 与~\ref{fig:deformation_03} 分别展示流速 $0.2$~m/s（初始方位 $60^\circ$）与 $0.3$~m/s（初始方位 $120^\circ$）下变形过程的快照。为跟踪空间方位，沿叶片展向布设多个观测标记（$\theta_i$）。图~\ref{fig:deformation_02}(a) 定义 $60^\circ$ 构型中叶片\textit{I}的观测角（$\theta_1$）与（$\theta_2$）。类似地，图~\ref{fig:deformation_03}(a) 定义 $120^\circ$ 构型中叶片\textit{III}的（$\theta_3$）与（$\theta_4$），以及叶片\textit{I}的（$\theta_5$）与（$\theta_6$）。表~\ref{tab:model_angle} 给出不同流速、材料与方位构型下预测角 $\theta_{i,\mathrm{ref}}$ 与实验实测角 $\theta_i$ 的定量比较。
+
+\textcolor{blue}{在测试的 $\mathrm{Ca}$ 范围内比较实测与预测平衡角。\textcolor{red}{为描述观测差异，按刚度组分别讨论（理由：「为描述…」目的状语冗余，「描述差异」宜作「解释差异」）}。}
+
+\begin{table*}[!t]
+\centering
+\small
+\caption{不同流速、刚度组与初始方位下实验实测（$\theta_i$）与模型预测（$\theta_{i,\mathrm{ref}}$）叶片特征角的比较}
+\label{tab:model_angle}
+\begin{tabular}{@{}l c c c c c c c c c c c c@{}}
+\toprule
+\textbf{构型} & \textbf{$\theta_{1}$} & \textbf{$\theta_{1,\mathrm{ref}}$} & \textbf{$\theta_{2}$} & \textbf{$\theta_{2,\mathrm{ref}}$} & \textbf{$\theta_{3}$} & \textbf{$\theta_{3,\mathrm{ref}}$} & \textbf{$\theta_{4}$} & \textbf{$\theta_{4,\mathrm{ref}}$} & \textbf{$\theta_{5}$} & \textbf{$\theta_{5,\mathrm{ref}}$} & \textbf{$\theta_{6}$} & \textbf{$\theta_{6,\mathrm{ref}}$}  \\
+\midrule
+\multicolumn{13}{@{}l@{}}{A 组} \\
+\midrule
+R\_50\_60 (\textcolor{red}{0.2m/s}, $\mathrm{Re} = 5000$)  & 67 & 70.44 & 80 & 74.75 & -- & -- & -- & -- & -- & -- & -- & -- \\ %% 理由：数字与单位之间缺 ~（不换行空格），应写作 0.2~m/s
+R\_50\_60 (\textcolor{red}{0.3m/s}, $\mathrm{Re} = 7500$)  & 84 & 83.12 & 107 & 92.07 & -- & -- & -- & -- & -- & -- & -- & -- \\ %% 理由：数字与单位之间缺 ~（不换行空格），应写作 0.3~m/s
+R\_50\_60 (\textcolor{red}{0.4m/s}, $\mathrm{Re} = 10000$)  & 96 & 93.41 & 118 & 105.37 & -- & -- & -- & -- & -- & -- & -- & -- \\ %% 理由：数字与单位之间缺 ~（不换行空格），应写作 0.4~m/s
+R\_50\_120 (\textcolor{red}{0.2m/s}, $\mathrm{Re} = 5000$) & -- & -- & -- & -- & 19 & 21.67 & 29 & 22.37 & 130 & 126.26 & 142 & 128.82 \\ %% 理由：数字与单位之间缺 ~（不换行空格），应写作 0.2~m/s
+R\_50\_120 (\textcolor{red}{0.3m/s}, $\mathrm{Re} = 7500$) & -- & -- & -- & -- & 40 & 27.26 & 57 & 30.34 & 131 & 130.75 & 145 & 135.04 \\ %% 理由：数字与单位之间缺 ~（不换行空格），应写作 0.3~m/s
+R\_50\_120 (\textcolor{red}{0.4m/s}, $\mathrm{Re} = 10000$) & -- & -- & -- & -- & 58 & 59.09 & 93 & 73.03 & 135 & 134.50 & 146 & 140.11 \\ %% 理由：数字与单位之间缺 ~（不换行空格），应写作 0.4~m/s
+\midrule
+\multicolumn{13}{@{}l@{}}{B 组} \\
+\midrule
+M\_50\_60 (\textcolor{red}{0.2m/s}, $\mathrm{Re} = 5000$)  & 96 & 90.68 & 102 & 101.9 & -- & -- & -- & -- & -- & -- & -- & -- \\ %% 理由：数字与单位之间缺 ~（不换行空格），应写作 0.2~m/s
+M\_50\_60 (\textcolor{red}{0.3m/s}, $\mathrm{Re} = 7500$)  & 111 & 104.18 & 123 & 118.51 & -- & -- & -- & -- & -- & -- & -- & -- \\ %% 理由：数字与单位之间缺 ~（不换行空格），应写作 0.3~m/s
+M\_50\_60 (\textcolor{red}{0.4m/s}, $\mathrm{Re} = 10000$)  & 119 & 112.55 & 134 & 128.14 & -- & -- & -- & -- & -- & -- & -- & -- \\ %% 理由：数字与单位之间缺 ~（不换行空格），应写作 0.4~m/s
+M\_50\_120 (\textcolor{red}{0.2m/s}, $\mathrm{Re} = 5000$) & -- & -- & -- & -- & 29 & 52.32 & 31 & 64.46 & 143 & 133.46 & 148 & 138.72 \\ %% 理由：数字与单位之间缺 ~（不换行空格），应写作 0.2~m/s
+M\_50\_120 (\textcolor{red}{0.3m/s}, $\mathrm{Re} = 7500$) & -- & -- & -- & -- & 79 & 79.51 & 97 & 97.35 & 142 & 138.88 & 150 & 145.87 \\ %% 理由：数字与单位之间缺 ~（不换行空格），应写作 0.3~m/s
+M\_50\_120 (\textcolor{red}{0.4m/s}, $\mathrm{Re} = 10000$) & -- & -- & -- & -- & 94 & 92.80 & 113 & 112.09 & 149 & 142.61 & 158 & 150.55 \\ %% 理由：数字与单位之间缺 ~（不换行空格），应写作 0.4~m/s
+\midrule
+\multicolumn{13}{@{}l@{}}{C 组} \\
+\midrule
+F\_50\_60 (\textcolor{red}{0.2m/s}, $\mathrm{Re} = 5000$)  & 118 & 120.81 & 137 & 137.11 & -- & -- & -- & -- & -- & -- & -- & -- \\ %% 理由：数字与单位之间缺 ~（不换行空格），应写作 0.2~m/s
+F\_50\_60 (\textcolor{red}{0.3m/s}, $\mathrm{Re} = 7500$)  & 127 & 129.91 & 143 & 146.25 & -- & -- & -- & -- & -- & -- & -- & -- \\ %% 理由：数字与单位之间缺 ~（不换行空格），应写作 0.3~m/s
+F\_50\_60 (\textcolor{red}{0.4m/s}, $\mathrm{Re} = 10000$)  & 131 & 135.68 & 149 & 151.56 & -- & -- & -- & -- & -- & -- & -- & -- \\ %% 理由：数字与单位之间缺 ~（不换行空格），应写作 0.4~m/s
+F\_50\_120 (\textcolor{red}{0.2m/s}, $\mathrm{Re} = 5000$) & -- & -- & -- & -- & 96 & 120.80 & 119 & 137.11 & 140 & 146.52 & 148 & 155.18 \\ %% 理由：数字与单位之间缺 ~（不换行空格），应写作 0.2~m/s
+F\_50\_120 (\textcolor{red}{0.3m/s}, $\mathrm{Re} = 7500$) & -- & -- & -- & -- & 100 & 129.91 & 130 & 146.25 & 140 & 151.07 & 152 & 160.12 \\ %% 理由：数字与单位之间缺 ~（不换行空格），应写作 0.3~m/s
+F\_50\_120 (\textcolor{red}{0.4m/s}, $\mathrm{Re} = 10000$) & -- & -- & -- & -- & 109 & 135.68 & 139 & 151.56 & 147 & 154.09 & 156 & 163.08 \\ %% 理由：数字与单位之间缺 ~（不换行空格），应写作 0.4~m/s
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.9\textwidth}
+\small
+\textit{注：}$\theta_i$ 表示叶片上特定跟踪标记处的实验实测角。对 $60^\circ$ 构型，$\theta_1$ 与 $\theta_2$ 表征叶片\textit{I}。对 $120^\circ$ 构型，$\theta_3$ 与 $\theta_4$ 表征叶片\textit{III}，$\theta_5$ 与 $\theta_6$ 表征叶片\textit{I}。$\theta_{i,\mathrm{ref}}$ 为相应的模型预测角。大部分角偏差在 $8^\circ$ 以内，最大的偏差出现在 $120^\circ$ 构型的叶片\textit{III} 上，为阻力与屏蔽系数计算提供几何检验。构型按刚度水平与初始方位分组。
+\end{minipage}
+\end{table*}
+
+\textcolor{blue}{（1）A 组：在这些条件下，叶片主要通过小挠度弯曲变形。如表~\ref{tab:model_angle} 所示，大部分预测与实测特征角之差在 $8^\circ$ 以内，最大的偏差出现在 $120^\circ$ 构型的叶片\textit{III} 上。例如，对 R\_50\_120 在 $U=0.4$~m/s，实测值 $\theta_5 = 135^\circ$，预测值 $\theta_{5,\mathrm{ref}} = 134.50^\circ$。叶片方位趋近 $90^\circ$ 与投影面积局部最大以及第~\ref{subsubsec:stiffness_effect}~节报告的相应 $C_d$ 峰值一致。}
+
+\textcolor{blue}{（2）B 组：随刚度降低，叶片进入非线性重构区。预测与实测特征角之差大多在 $8^\circ$ 以内，最大的偏差出现在测试的 $120^\circ$ 构型叶片\textit{III} 上。在测试的 $120^\circ$ 构型中，$\mathrm{Re} \approx 6250$ 附近 $C_d$ 曲线的变化与上游叶片\textit{III}上 $\theta_4$ 超过 $90^\circ$ 并在 $\mathrm{Re}=7500$ 达到 $97^\circ$ 相吻合。同一区间内，下游叶片\textit{I}上的 $\theta_6$ 仅从 $148^\circ$ 变为 $150^\circ$。这些角差确定 $\Delta\theta$，用作规定屏蔽系数的几何输入。第~\ref{subsubsec:shielding_validation}~节带与不带屏蔽的比较展示该项如何影响测试 $120^\circ$ 构型的计算阻力。}
+
+\textcolor{blue}{（3）C 组代表大变形区。在较高测试流速下，柔性叶片发生显著卷曲。利用附~\ref{app:numerical_method} 描述的几何映射与自适应松弛，求解器获得这些情形的平衡构型。对表~\ref{tab:model_angle} 报告的值，C 组预测与实测特征角之差大多在 $8^\circ$ 以内，最大的偏差出现在测试的 $120^\circ$ 构型上。}
+
+\textcolor{blue}{对 C 组，$C_d$ 在 $\mathrm{Re} \approx 7500$ 附近趋近平台。同一范围内，实测特征角变化更缓慢；例如 F\_50\_60 中 $\theta_1$ 从 $127^\circ$ 变为 $131^\circ$。角变化率降低与 $C_d$ 变化同时出现，与叶片趋近投影面积变化更缓慢的重构状态一致。}
+
+\textcolor{blue}{在本框架中，有效投影面积与叶片阻力系数依赖于局部挠曲角 $\theta$，因此角偏差通过三角函数项传播到预测力。测试情形下报告的角偏差为该模型输入提供运动学评估。其本身不建立独立的预测有效性。}
+
+\textcolor{blue}{总之，实测与预测角的比较在测试的定常流条件下提供运动学评估。该比较补充基于力的评估，但不构成冠层或现场尺度的独立验证。}
+
+
+
+
+\section{结论}
+\label{sec:conclusion}
+
+本研究通过区分相对刚性茎与柔性叶片的贡献，考察了复合形态水生植被的水动力阻力。开发了茎-叶解耦框架并针对拖曳水槽测量进行评估，其中迭代流固耦合求解器用于解析大幅流动诱导叶片变形。实验与理论联合分析阐明了多叶几何、水弹性重构与尾流屏蔽如何相互作用，调节大型水生植物的植株尺度阻力。主要发现及其更广泛意义总结如下：
+
+
+\textcolor{blue}{第一，在所测试的植物模型中，叶片元件对总阻力有显著贡献。对 $U\geq0.20$~m/s，实测叶片贡献超过总荷载的 63\%。刚柱表示因忽略叶片而低估总阻力，而分量解析模型计入其水弹性重构，并复现高 $\mathrm{Ca}$ 下 $C_d$ 趋于平台的观测倾向。该结果支持对所测试复合结构将茎与叶片分开处理。}
+
+\textcolor{blue}{第二，初始空间布置与材料刚度联合影响水弹性重构路径。例如，大初始角的叶片在进一步与来流对齐之前可经过中间高阻姿态，产生 $C_d-\mathrm{Re}$ 曲线的非单调变化。}
+
+\textcolor{blue}{第三，解耦框架与屏蔽修正改善了测试构型的模型-测量吻合度。该框架将刚性茎的阻力贡献（用固定几何与指定阻力系数评估）与叶片不断演化的水弹性阻力分离。在当前数据集内，模型产生至少 0.86 的 NSE 值，并在 12 种构型中的 11 种里 NSE 与 KGE 值高于 Luhar 模型。应用于浅水参数化或工程设计需要针对目标植物几何与流动条件进行独立评估。}
+
+\textcolor{blue}{\textcolor{red}{当前模型优先考虑一阶水平动力学（理由：「优先考虑」表意模糊（忽略还是简化？），建议「仅保留一阶水平动力学」）}，并假设沿竖轴的线性阻力叠加。较密的测试构型（$\Lambda = 0.5$）可能存在轻微的竖向间隙流抑制。未来工作可将屏蔽公式扩展以表示多层布置中的三维干扰与竖向间隙流效应。}
+
+\textcolor{blue}{式~(\ref{eq:leaf_drag})--(\ref{eq:proj_area}) 中的叶片阻力系数 $C_{d,\mathrm{leaf},j}$ 由每片叶片的单一尖端角定义，这对局部方位沿展向连续变化的叶片而言是一种简化。该简化对等倾角直叶片与式~(\ref{eq:beam_eq}) 的完全分布荷载精确一致；尚未对完整变形形状范围进行系统性检验，留待未来工作。}
+
+此外，当前公式将茎理想化为刚性；将框架扩展至包含一定程度的茎柔性，从而捕捉茎与叶片耦合的大变形响应，仍是未来对更柔顺植被物种研究的重要方向。
+
+
+\textcolor{blue}{屏蔽关系是半经验的，其候选形式使用与模型评估相同的 12 种构型进行比较。所报告的统计量因此量化数据集内吻合度，而非独立预测性能。模型还在测试雷诺数范围内使用常值指定阻力系数，并排除非定常重构、涡致运动、波浪、湍流、浮力、接触、扭转与材料黏弹性。\textcolor{blue}{抗弯刚度由供应商提供的材料规格与卡尺测量的叶片尺寸评估，并以此在表~\ref{tab:params} 中报告。}尚未进行空间分辨率或载荷步长的系统性敏感性研究；数值设置如附录~A 所报告。这些局限，连同孤立单株几何、三柱布置与最低测量力附近的不确定度，限制了对其他植物布置、植被冠层或现场条件的直接外推。}
+
+
+
+\textcolor{blue}{总之，分量解析框架为测试的定常流孤立植物模型提供了茎与叶片贡献的具有物理动机的描述。其在植被斑块、现场条件、基于自然的设计或生物污损海洋基础设施中的使用，需要进一步的独立评估。}
+
+
+
+\section*{致谢}
+本研究得到浙江省重点研发计划（项目号 2023C03133）、广东省基础与应用基础研究基金（项目号 2024A1515240014）与国家重点研发计划（项目号 2026YFE0104400）的资助。Y. Zhu 与 R. Li 感谢泰国农业大学（Kasetsart University）的 Dr. Ratthakrit Reabroy 在讨论与语言改进方面的帮助，该帮助得到国家重点研发计划（项目号 2026YFE0212700）的支持。
+
+\bibliographystyle{../elsarticle-harv-nodoi} 
+\bibliography{../ref}
+
+
+\appendix
+\section{大幅变形的数值实现与鲁棒性增强}\label{app:numerical_method}
+
+本附录详述茎-叶解耦框架的数值实现。尽管 Euler--Bernoulli 梁方程（式~\ref{eq:beam_eq}）在特定边界条件下存在解析解，但叶-流耦合系统因几何非线性与屏蔽效应而缺乏闭式解。因此我们采用有限差分法（FDM）结合自适应松弛迭代构建稳态 FSI 求解器。该方法在宽泛 $\mathrm{Ca}$ 范围（$0.015 < \mathrm{Ca} < 400$）内\textcolor{red}{实现大幅叶片变形的鲁棒计算，同时保持计算效率（理由：「鲁棒」为音译，「同时保持计算效率」属自我表扬，建议「稳定求解大幅叶片变形且开销可控」）}。
+
+\subsection{空间离散与迭代算法}
+
+叶片沿弧长坐标离散为 $N = 200$ 个节点，无量纲位置 $\hat{s} = s/L \in [0,1]$。中心差分近似二阶导数：
+\begin{equation}
+\left.\frac{\mathrm{d}^2\theta}{\mathrm{d}\hat{s}^2}\right|_{\hat{s}_i} \approx \frac{\theta_{i+1} - 2\theta_i + \theta_{i-1}}{(\Delta\hat{s})^2}, \quad \Delta\hat{s} = \frac{1}{N-1}.
+\end{equation}
+边界条件通过幽灵节点施加：固支端（$\hat{s}=0$）满足 $\theta_0 = \theta_{\mathrm{initial}}$；自由端（$\hat{s}=1$）采用镜像对称（$\theta_{N+1} = \theta_{N-1}$）以保证零弯矩。离散化将梁方程转化为线性系统 $\mathbf{A}\boldsymbol{\theta} = \mathbf{b}$，其中 $\mathbf{A}$ 为三对角矩阵，$\mathbf{b}$ 为依赖当前角分布的非线性荷载向量。
+
+求解流程采用双循环迭代架构。外循环（载荷步进）将目标速度 $U_{\mathrm{target}}$ 分解为 $N_{\mathrm{steps}}$ 个增量步，第 $m$ 步速度 $U^{(m)} = U_{\mathrm{target}} \cdot m/N_{\mathrm{steps}}$。上一步的收敛解作为当前步的初值，有效避免大变形中路径跳跃引起的数值发散。内循环（松弛迭代）中，对固定速度 $U^{(m)}$，角场通过自适应松弛更新直至收敛：
+    \begin{equation}
+    \theta_{k+1} = (1-\alpha_k)\theta_k + \alpha_k \theta_{\mathrm{new}}, \quad \alpha_k \in [0.05, 0.8].
+    \end{equation}
+松弛因子 $\alpha_k$ 根据残差演化动态调整：当 $\|\theta_{k+1}-\theta_k\|_\infty$ 振荡时，$\alpha_k \leftarrow 0.5\alpha_k$；当残差单调衰减时，$\alpha_k \leftarrow \min(1.02\alpha_k, 0.8)$。当 $\|\theta_{k+1}-\theta_k\|_\infty < 10^{-4}$ 时达到收敛。
+
+该双循环架构的完整执行流程汇总于正文算法~\ref{alg:solver}。为优化计算效率，架构自适应调整 $N_{\mathrm{steps}}$，从 12（软材料）到 1（刚性材料），总迭代上限 3000；实际平均迭代次数为 $28 \pm 7$，每个速度步计算时间小于 $0.8$~s（Intel i7-12700H）。
+
+\subsection{大幅变形的鲁棒性增强策略}
+
+为应对高柔性材料（$E < 10^5$~Pa）在高流速下普遍存在的数值不稳定，我们实现四重鲁棒性框架。
+
+\begin{enumerate}
+    \item 几何映射修正：叶片卷曲时小挠度假定 $\theta \approx \mathrm{d}w/\mathrm{d}x$ 失效。我们采用反双曲正弦映射将数值斜率转换为物理角：
+    \begin{equation}
+    \theta_{\mathrm{phys}} = \mathrm{asinh}\left(c_1 \cdot \frac{\mathrm{d}w}{\mathrm{d}x}\right) \cdot c_2
+    \end{equation}
+    其中 $c_1 = 0.56$，$c_2 = 0.9$（软材料）或 $c_1 = 0.84$，$c_2 = 1.1$（刚性材料）。该映射在大斜率下呈对数增长，防止非物理角跳变（如瞬时超过 $90^\circ$），并保证 $\sin\theta$ 求值的数值稳定性。
+    
+    \item 扰动冷启动：理论奇点（$\theta_{\mathrm{initial}} = 0^\circ$ 或 $180^\circ$）产生零初始法向力，导致平凡解。我们在首次迭代前引入 $3^\circ$ 扰动：
+    \begin{equation}
+    \theta_{\mathrm{init}}(x) = \theta_{\mathrm{initial}} + 3^\circ \cdot \sin(\pi x/L)
+    \end{equation}
+    该扰动产生足够的初始水动力荷载以引导迭代趋向物理平衡，而不影响最终收敛解。
+    
+    \item 刚度感知松弛：初始松弛因子 $\alpha_0$ 根据杨氏模量 $E$ 自动设定：$E > 10^7$~Pa 时 $\alpha_0 = 0.35$；$E < 10^5$~Pa 时 $\alpha_0 = 0.15$。该策略平衡收敛速度与稳定性，防止软材料模拟中的振荡发散。
+    
+    \item 有界屏蔽系数：为避免屏蔽效应造成过度的阻力衰减，屏蔽系数施加下界约束。该约束保证下游叶片至少保留基准阻力的 40\%，与 PIV 观测到的尾流最大速度亏缺一致。
+\end{enumerate}
+
+\textcolor{blue}{总之，数值流程结合有限差分离散、载荷步进与自适应松弛，获得测试茎-叶构型的稳态解。叶片求解器基于物理，而独立的屏蔽关系仍为半经验性的，如第~\ref{subsec:shielding}~节所述。}
+
+\section{与 Luhar 标度框架的对比分析}
+\label{sec:appendix_b}
+
+遵循 \citet{LUHAR20112003} 提出的标度方法，我们在对数-对数坐标下评估归一化力比 $F/F_r$ 与 $\mathrm{Ca}$ 的关系。重构行为由幂律关系表征：
+\begin{equation}
+\frac{F}{F_r} = \alpha \cdot \mathrm{Ca}^b
+\label{eq:power_law}
+\end{equation}
+其中 $b$ 为重构指数，由变换坐标下线性回归的斜率确定：
+\begin{equation}
+\ln \left( \frac{F}{F_r} \right) = b \cdot \ln(\mathrm{Ca}) + \ln(\alpha)
+\label{eq:log_linear}
+\end{equation}
+
+对高 $\mathrm{Re}$ 区进行的回归揭示一致的 $b = -1.440$ 平均斜率。尽管这证实了基于 Cauchy 的标度对预测宏观趋势的普遍适用性，我们的结果（图~\ref{fig:logca}）揭示传统主曲线方法的基本局限。具体而言，对给定 $\mathrm{Ca}$，实验力比并不塌缩到单条线上，而呈现显著的层级分层。这种竖向偏移表明，初始方位角（$\theta$）、竖向覆盖密度（$\Lambda$）与材料刚度等叶片尺度参数对阻力调制具有一阶影响，无法由单一无量纲组捕捉。
+
+\textcolor{red}{如 \citet{ZHANG2021103192} 的研究所强调（理由：引文已输出「作者 (年份)」，再配「的研究所强调」结构冗余）}，这些复杂相互作用常以经验标度中大面积灰区不确定性的形式表现。我们的发现表明，传统模型虽提供有用的宏观近似，却\textcolor{red}{不可避免地掩盖水动力响应对细尺度形态变化的敏感性（理由：「不可避免地掩盖…敏感性」堆砌且绝对化，建议「可能模糊…之间的联系」）}。例如，两个 $\mathrm{Ca}$ 相同的构型可因变形路径不同而呈现显著不同的 $F/F_r$ 值。
+
+\textcolor{blue}{该比较表明，基于 FDM 的茎-叶公式可复现当前数据集中观测到的构型相关偏移。} \textcolor{blue}{其在其他植被架构与流态下的性能需要独立评估。}
+
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{../logca.png}
+\caption{全部测试构型的实验力比（$F/F_r$）随 Cauchy 数（$\mathrm{Ca}$）的对数-对数表示。明显的大片竖向偏移突出叶片形态与方位造成的分层。}
+\label{fig:logca}
+\end{figure*}
+
+\section{模型验证与变形分析}
+\label{sec:appendix_c}
+
+\textcolor{blue}{本节将模拟的稳态变形与当前数据集中的实验观测比较。图~\ref{fig:PVC_20} 至~\ref{fig:GUIJIAO_20} 展示各构型下叶片的形态重构。各图中从左到右三个子面板分别表示流速 \textcolor{red}{$U = 0.2, 0.3,0.4~\mathrm{m/s}$（理由：第二个逗号后缺空格，与前半段「0.2, 0.3」格式不一致）} 的结果。}
+
+
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth, height=0.38\textheight, keepaspectratio]{../PVC-20.jpg}
+\caption{PVC 叶片（A 组，$\Lambda = 50\%$）的稳态变形比较。子图（a$\sim$c）分别对应正向方位（R\_50\_120）在流速 $U = 0.2, 0.3, 0.4~\mathrm{m/s}$ 下的结果。子图（d$\sim$f）展示相同流速下反向方位（R\_50\_60）的结果。}
+\label{fig:PVC_20}
+\end{figure*}
+
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth, height=0.38\textheight, keepaspectratio]
+{../Rguijiao-20.jpg}
+\caption{中等刚度硅胶叶片（B 组，$\Lambda = 50\%$）的稳态变形比较。子图（a$\sim$c）分别对应正向方位（M\_50\_120）在流速 $U = 0.2, 0.3, 0.4~\mathrm{m/s}$ 下的结果。子图（d$\sim$f）展示相同流速下反向方位（M\_50\_60）的结果。}
+\label{fig:Rguijiao_20}
+\end{figure*}
+
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth, height=0.38\textheight, keepaspectratio]{../GUIJIAO-20.jpg}
+\caption{高柔性硅胶叶片（C 组，$\Lambda = 50\%$）的稳态变形比较。子图（a$\sim$c）分别对应正向方位（F\_50\_120）在流速 $U = 0.2, 0.3, 0.4~\mathrm{m/s}$ 下的结果。子图（d$\sim$f）展示相同流速下反向方位（F\_50\_60）的结果。}
+\label{fig:GUIJIAO_20}
+\end{figure*}
+
+\section{屏蔽系数的敏感性分析}
+\label{sec:appendix_d}
+
+
+\begin{table*}[htbp]
+\centering
+\caption{模型性能比较：不同屏蔽函数（$C_s$）下的 NSE 与 KGE}
+\label{tab:model_comparison_functions}
+% 使用 resizebox 将表格宽度强行锁定为页面文本宽度,实现绝对居中
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l *{4}{c} *{4}{c}@{}}
+\toprule
+\multirow{2}{*}{\textbf{构型}} & \multicolumn{4}{c}{\textbf{NSE}} & \multicolumn{4}{c}{\textbf{KGE}} \\
+\cmidrule(lr){2-5} \cmidrule(l){6-9}
+ & \textbf{线性} & 二次 & 指数 & 平方根 & \textbf{线性} & 二次 & 指数 & 平方根 \\
+\midrule
+\multicolumn{9}{@{}l@{}}{\textbf{A 组}} \\
+\midrule
+R\_50\_60  & \textbf{0.971} & 0.971 & 0.971 & 0.971 & \textbf{0.946} & 0.946 & 0.946 & 0.946 \\
+R\_50\_120 & \textbf{0.981} & 0.981 & 0.973 & 0.981 & \textbf{0.934} & 0.929 & 0.909 & 0.928 \\
+R\_25\_60  & \textbf{0.948} & 0.948 & 0.948 & 0.948 & \textbf{0.837} & 0.837 & 0.837 & 0.837 \\
+R\_25\_120 & \textbf{0.975} & 0.978 & 0.965 & 0.977 & \textbf{0.920} & 0.936 & 0.887 & 0.933 \\
+\midrule
+\multicolumn{9}{@{}l@{}}{\textbf{B 组}} \\
+\midrule
+M\_50\_60  & \textbf{0.969} & 0.969 & 0.969 & 0.969 & \textbf{0.890} & 0.890 & 0.890 & 0.890 \\
+M\_50\_120 & \textbf{0.974} & 0.970 & 0.979 & 0.970 & \textbf{0.948} & 0.933 & 0.966 & 0.929 \\
+M\_25\_60  & \textbf{0.981} & 0.981 & 0.981 & 0.981 & \textbf{0.918} & 0.918 & 0.918 & 0.918 \\
+M\_25\_120 & \textbf{0.931} & 0.927 & 0.935 & 0.923 & \textbf{0.875} & 0.866 & 0.883 & 0.856 \\
+\midrule
+\multicolumn{9}{@{}l@{}}{\textbf{C 组}} \\
+\midrule
+F\_50\_60  & \textbf{0.857} & 0.857 & 0.857 & 0.857 & \textbf{0.809} & 0.809 & 0.809 & 0.809 \\
+F\_50\_120 & \textbf{0.948} & 0.948 & 0.947 & 0.948 & \textbf{0.872} & 0.872 & 0.872 & 0.867 \\
+F\_25\_60  & \textbf{0.977} & 0.977 & 0.977 & 0.977 & \textbf{0.954} & 0.954 & 0.954 & 0.954 \\
+F\_25\_120 & \textbf{0.871} & 0.870 & 0.872 & 0.865 & \textbf{0.704} & 0.703 & 0.705 & 0.697 \\
+\bottomrule
+\end{tabular}%
+} % 结束 resizebox
+
+\vspace{1ex} % 表格与注释之间留出一点透气空间
+\begin{minipage}{\textwidth}
+\small
+\textit{注：}'线性'、'二次'、'指数'与'平方根'分别表示本模型采用线性、二次、指数与平方根形式的屏蔽系数（$C_s$）。所有值四舍五入至三位小数。各子组内构型按 $60^\circ$ 情形先于 $120^\circ$ 情形排列。
+\end{minipage}
+\end{table*}
+
+为系统评估模型预测精度对屏蔽系数（$C_s$）数学公式的响应，本节比较四个代表性有界衰减函数。在所有模型变体中，引入经验下界 $0.4$ 以表示极端尾流干扰下的最大减阻，同时上界 $1.0$ 保证不出现非物理的力放大。\textcolor{red}{为保证双栏布局内数学符号的简洁，同时自然施加物理分离极限（理由：「自然施加」为英文直译、生硬；「数学符号的简洁」表述松散，建议「为简化记号并体现物理分离的极限情形」）}，我们首先定义非负的归一化角对齐参数：
+\begin{equation}
+\zeta = \max\left(0,\; 1 - \frac{\Delta\theta}{\theta_{\mathrm{ref}}}\right),
+\end{equation}
+其中 $\Delta\theta$ 为下游与上游叶片之间的方位偏差角，$\theta_{\mathrm{ref}} = 120^\circ$ 为参考阈值角。$\zeta \ge 0$ 的有界性对防止柱完全分离（$\Delta\theta > \theta_{\mathrm{ref}}$）时非线性公式中的定义域误差（如虚根）至关重要。
+
+四个候选公式通过定义广义几何衰减函数 $f(\zeta)$ 进行数学构造：
+\begin{equation}
+C_s = \max\left[0.4,\;  \textcolor{red}{1.0 - \chi f(\zeta))}\right] %% 理由：f(ζ) 后多一个右括号，应删去
+\label{eq:cs_general}
+\end{equation}
+其中 $\chi$ 表示屏蔽强度系数。$f(\zeta)$ 的具体候选形式评估如下：
+
+\begin{subequations}
+\label{eq:cs_formulations}
+\begin{align}
+\text{线性（采用）：} \quad & f(\zeta) = \zeta \label{eq:cs_linear} \\
+\text{二次：} \quad & f(\zeta) = \zeta^2 \label{eq:cs_quad} \\
+\text{平方根：} \quad & f(\zeta) = \sqrt{\zeta} \label{eq:cs_sqrt} \\
+\text{指数：} \quad & f(\zeta) = \frac{\mathrm{e}^\zeta - 1}{\mathrm{e} - 1} \label{eq:cs_exp}
+\end{align}
+\end{subequations}
+
+表~\ref{tab:model_comparison_functions} 汇总了使用这四个函数时所有测试构型的统计性能（NSE 与 KGE）。\textcolor{blue}{在测试情形中，宏观预测对 $C_s$ 衰减函数的具体数学曲率敏感性有限。} \textcolor{blue}{在空间分离基本绕开上游尾流干扰的 $60^\circ$ 构型中，各测试公式的统计指标几乎相同。}
+
+\textcolor{red}{更重要的是，在尾流干扰被强烈激活的高度复杂 $120^\circ$ 构型中（理由：「被强烈激活」被动式直译、「高度复杂」浮夸；「更重要的是」与 L270 重复）}，\textcolor{red}{四个函数之间的性能差异仍然极为微小（理由：「极为微小」无量化、「仍然」无对比对象，与下句「高度不敏感」语义重复）}。例如，在 A 组构型（R\_50\_120）中，线性函数给出最优 KGE 0.934，优于指数（0.909）与二次（0.929）形式。尽管指数形式在特定高柔性情形下偶尔提供可忽略的统计优势（如 M\_50\_120 中 KGE 0.966 对线性 0.948），但未提供一致的全局优势。类似地，在 C 组（F\_25\_120）中，所有函数收敛到几乎相同的预测（NSE $\approx 0.87$，KGE $\approx 0.70$）。
+
+\textcolor{red}{这种高度不敏感性产生关键物理洞见（理由：yields a crucial physical insight 直译，「产生…洞见」搭配生硬）}：主要 FSI 动力学从根本上由高分辨率有限差分求解器与 Euler--Bernoulli 框架支配，\textcolor{red}{而非过度依赖次级经验调参（理由：「次级经验调参」为生造词，建议「而非依赖过多经验性修正」）}。只要正确规定相位衰减的一般趋势与尾流干扰的物理下界（$0.4$），屏蔽函数的具体几何形状对全局宏观保真度的影响可忽略。
+
+\textcolor{blue}{鉴于该行为，保留有界线性函数，因其简单且提供相当的数据集内吻合度。} \textcolor{blue}{该比较不证明其普遍最优。}
+
+\section{尖端角阻力系数的极限情形检验}
+\label{sec:appendix_e}
+
+为考察式~(\ref{eq:cd_leaf}) 中尖端角系数 $C_{d,\mathrm{leaf},j}$ 与式~(\ref{eq:beam_eq}) 所依据的分布荷载的一致性，我们考虑一片沿全长保持恒定倾角的直叶片，即对 $s \in [0,L]$ 有 $\theta_j(s) = \theta_{\max,j}$。在式~(\ref{eq:beam_eq}) 的分布荷载下，单位长度局部荷载为
+\begin{equation}
+f_j(s) = \tfrac{1}{2}\rho\,C_{d,\mathrm{leaf}}^{\max}\,h\,U^2\,\sin^2\theta_j(s),
+\label{eq:appE_dist_load}
+\end{equation}
+因此与式~(\ref{eq:beam_eq}) 分布荷载相关的柱 $j$ 总力，即驱动弯曲的荷载场积分，为
+\begin{equation}
+F_j^{(\mathrm{dist})} = N_j\,\tfrac{1}{2}\rho\,C_{d,\mathrm{leaf}}^{\max}\,h\,U^2\int_0^L \sin^2\theta_j(s)\,\mathrm{d}s.
+\label{eq:appE_dist}
+\end{equation}
+对应的、以尖端角系数在 $C_{s,j}=1$ 时按式~(\ref{eq:leaf_drag})--(\ref{eq:proj_area}) 计算的力为
+\begin{equation}
+F_j^{(\mathrm{lump})} = N_j\,\tfrac{1}{2}\rho\,U^2\,C_{d,\mathrm{leaf}}^{\max}\left|\sin\theta_{\max,j}\right|\,h\int_0^L\left|\sin\theta_j(s)\right|\,\mathrm{d}s.
+\label{eq:appE_lump}
+\end{equation}
+两力相等的条件为
+\begin{equation}
+\left|\sin\theta_{\max,j}\right|\int_0^L\left|\sin\theta_j(s)\right|\,\mathrm{d}s = \int_0^L\sin^2\theta_j(s)\,\mathrm{d}s.
+\label{eq:appE_cond}
+\end{equation}
+对直叶片情形 $\theta_j(s) = \theta_{\max,j}$，式~(\ref{eq:appE_cond}) 两端均化简为 $L\sin^2\theta_{\max,j}$，因此 $F_j^{(\mathrm{lump})} = F_j^{(\mathrm{dist})}$ 精确成立。这证实了尖端角公式对等倾角直叶片复现了正确的角依赖性。对沿长度光滑弯曲的叶片（如本实验中所观测到的），两种公式预期保持接近；该预期尚未对任意变形形状证明，并在第~\ref{sec:conclusion}~节中记为局限。
+
+\end{CJK}
+\end{document}

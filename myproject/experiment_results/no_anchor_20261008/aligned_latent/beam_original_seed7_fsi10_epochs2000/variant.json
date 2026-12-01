@@ -1,0 +1,32 @@
+{
+  "corrected": false,
+  "seed": 7,
+  "epochs": 2000,
+  "fsi": 10,
+  "device": "cpu",
+  "torch_version": "2.13.0",
+  "change": "none",
+  "training_module_sha256": "42dbe70e41a37c9174f8ec65b418c143cf349d1a47a252df53db808a80bfa12a",
+  "wrapper_sha256": "6a98e3bdacabc8b9b687625eceda7dc6f15295e58ff5eb25e662306019d3171d",
+  "analytical_test": {
+    "L": [
+      0.07999999821186066,
+      0.1599999964237213,
+      0.3199999928474426
+    ],
+    "original_relative_slope_error": [
+      0.9200024604797363,
+      0.8400048017501831,
+      0.6800095438957214
+    ],
+    "corrected_relative_slope_error": [
+      0.00031286460580304265,
+      0.00031286460580304265,
+      0.00031286460580304265
+    ],
+    "original_double_length_ratio": 16.0,
+    "corrected_double_length_ratio": 8.0
+  },
+  "status": "completed",
+  "seconds": 64.2379034999758
+}

@@ -1,0 +1,55 @@
+\documentclass[11pt,a4paper]{letter}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage{hyperref}
+\usepackage{times} 
+
+% --- Author Information ---
+\signature{
+    \textbf{Dr. Dixia Fan \& Dr. Ruipeng Li} \\
+    School of Engineering \\
+    Westlake University \\
+    Hangzhou, Zhejiang, China \\
+    Email: fandixia@westlake.edu.cn, liruipeng@westlake.edu.cn
+}
+
+\address{
+    \textbf{Dr. Dixia Fan \& Dr. Ruipeng Li} \\
+    School of Engineering \\
+    Westlake University \\
+    18 Shilongshan Road \\
+    Hangzhou 310024, Zhejiang, China
+}
+
+\begin{document}
+
+\begin{letter}{
+    \textbf{Editor-in-Chief} \\
+    \textit{Journal of Hydrology} \\
+    Elsevier
+}
+
+\opening{Dear Editor-in-Chief,}
+
+We are writing to submit our original research article entitled \textbf{“Drag Modeling of Aquatic Vegetation with Flexible Blades: A Stem-Leaf Decoupling Approach”} for consideration of publication in the \textit{Journal of Hydrology}.
+
+Accurate prediction of hydrodynamic drag in aquatic vegetation is fundamentally critical for riverine eco-hydraulic engineering. However, conventional macroscopic models typically homogenize composite-morphology plants into single rigid cylinders or flexible beams. This widespread oversimplification significantly neglects the distinct hydro-elastic behavior of flexible foliage, which in reality contributes the vast majority of flow resistance. 
+
+To address this critical knowledge gap, our manuscript proposes a novel and highly rigorous \textbf{stem-blade decoupled framework}. The principal innovations and findings of our study include:
+\begin{itemize}
+    \item \textbf{Decoupled FSI Modeling:} We explicitly partition the total flow resistance into the velocity-invariant form drag of a rigid stem and the dynamic, configuration-dependent hydro-elastic drag of multi-column flexible leaves.
+    \item \textbf{Rigorous Numerical Solver:} By integrating Euler-Bernoulli beam theory with an inverse hyperbolic sine mapping for large deformations, our iterative solver accurately resolves large-amplitude leaf reconfiguration and intra-canopy wake shielding ($C_s$), explicitly bypassing the reliance on traditional empirical scaling laws.
+    \item \textbf{Comprehensive Experimental Validation:} The proposed model was strictly validated against high-precision towing tank experiments spanning four orders of magnitude of Cauchy numbers ($10^{-1} < \mathrm{Ca} < 10^3$). The framework demonstrated exceptional robustness and predictive fidelity across various vegetation configurations and flow regimes.
+\end{itemize}
+
+From a broader ecological engineering perspective, our physically grounded framework provides a highly robust quantitative tool for future Nature-based Solutions (NbS). It empowers eco-hydraulic engineers to design and manage vegetated river corridors, enabling a precise scientific reconciliation between maximizing vital ecosystem services (e.g., water purification, sediment management) and maintaining crucial flood conveyance safety. Given the \textit{Journal of Hydrology}'s strong focus on eco-hydrology and flow-vegetation interactions, we believe our findings align perfectly with the journal's scope and will be of significant interest to your readership.
+
+We confirm that this manuscript is original, has not been published elsewhere, and is not under consideration by another journal. All authors have approved the manuscript and agree with its submission to the \textit{Journal of Hydrology}. There are no conflicts of interest to declare.
+
+Thank you very much for your time and consideration. We look forward to your positive response.
+
+\closing{Sincerely,}
+
+\end{letter}
+\end{document}

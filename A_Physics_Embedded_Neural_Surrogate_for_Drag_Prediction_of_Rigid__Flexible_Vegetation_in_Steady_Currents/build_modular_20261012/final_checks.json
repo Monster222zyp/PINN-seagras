@@ -1,0 +1,12 @@
+{
+  "pdf": "manuscript.pdf",
+  "pages": 15,
+  "latex_warnings": [],
+  "overfull_boxes": 0,
+  "unresolved_references_or_citations": 0,
+  "duplicate_pdf_destinations": 0,
+  "experiment_artifact_hashes_verified": 38,
+  "tex_sha256": "f6ab217bf837fdb8e38232c59b286dd4d772c05c2d1a81b714925ab8a17e5e8c",
+  "pdf_sha256": "f7d3cb2c5a74e91782173b8894d355069e84f805c4cc72b2500355c1e59b2dfb",
+  "visual_review_contact_sheet": "final_pdf_review/contact.png"
+}

@@ -1,0 +1,46 @@
+{
+  "data_policy": "仅源材料原始行的X和实验Y0，无目标标签或求解器监督",
+  "stem_assumption": "0.5*rho*1.2*D*H*U^2",
+  "source_count": 152,
+  "source_below_stem_count": 3,
+  "below_stem_original_row_ids": [
+    38,
+    39,
+    206
+  ],
+  "max_stem_excess_N": 0.014963676261981966,
+  "per_config": {
+    "0": {
+      "n": 19,
+      "below_stem_count": 0
+    },
+    "1": {
+      "n": 19,
+      "below_stem_count": 0
+    },
+    "2": {
+      "n": 19,
+      "below_stem_count": 2
+    },
+    "3": {
+      "n": 19,
+      "below_stem_count": 0
+    },
+    "8": {
+      "n": 19,
+      "below_stem_count": 0
+    },
+    "9": {
+      "n": 19,
+      "below_stem_count": 0
+    },
+    "10": {
+      "n": 19,
+      "below_stem_count": 1
+    },
+    "11": {
+      "n": 19,
+      "below_stem_count": 0
+    }
+  }
+}

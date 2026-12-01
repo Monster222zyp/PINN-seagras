@@ -1,0 +1,200 @@
+{
+  "metrics_verified_from_csv": true,
+  "distillation_aggregate": {
+    "matlab": {
+      "r2_mean": 0.9726962470629564,
+      "r2_sample_sd": 0.0,
+      "r2_each": [
+        0.9726962470629564,
+        0.9726962470629564,
+        0.9726962470629564,
+        0.9726962470629564,
+        0.9726962470629564
+      ]
+    },
+    "hybrid_fixed_gain": {
+      "r2_mean": 0.9760804129159004,
+      "r2_sample_sd": 0.0009931492722511602,
+      "r2_each": [
+        0.9749346164655477,
+        0.9762529533543569,
+        0.975608604202644,
+        0.9759856164867708,
+        0.9776202740701828
+      ]
+    },
+    "distilled_teacher": {
+      "r2_mean": 0.8999935823844556,
+      "r2_sample_sd": 0.00129444056965488,
+      "r2_each": [
+        0.9008276636100119,
+        0.9003914120555685,
+        0.8999539534461869,
+        0.8977949422588408,
+        0.9009999405516699
+      ]
+    },
+    "distilled_corrected": {
+      "r2_mean": 0.8770832675564035,
+      "r2_sample_sd": 0.005324948590501905,
+      "r2_each": [
+        0.8782945922051754,
+        0.8706812648620295,
+        0.8781190208744284,
+        0.8736261622143663,
+        0.8846952976260181
+      ]
+    }
+  },
+  "completed_beam_runs": [
+    {
+      "model": "beam_normalized_seed1_fsi10_epochs2000",
+      "seed": 1,
+      "inference_matlab_required": false,
+      "n": 76,
+      "r2": 0.8191087788715561,
+      "rmse": 0.2667973059319263,
+      "mae": 0.17015961393419848,
+      "best_epoch": 535,
+      "artifact": "beam_normalized_seed1_fsi10_epochs2000/full_evaluation.json"
+    },
+    {
+      "model": "beam_normalized_seed7_fsi10_epochs2000",
+      "seed": 7,
+      "inference_matlab_required": false,
+      "n": 76,
+      "r2": 0.8281306057570503,
+      "rmse": 0.26005904760189996,
+      "mae": 0.16715801379790432,
+      "best_epoch": 584,
+      "artifact": "beam_normalized_seed7_fsi10_epochs2000/full_evaluation.json"
+    },
+    {
+      "model": "beam_normalized_seed7_fsi40_epochs2000",
+      "seed": 7,
+      "inference_matlab_required": false,
+      "n": 76,
+      "r2": 0.776254313822335,
+      "rmse": 0.2967221929413437,
+      "mae": 0.18732142595476226,
+      "best_epoch": 579,
+      "artifact": "beam_normalized_seed7_fsi40_epochs2000/full_evaluation.json"
+    },
+    {
+      "model": "beam_original_seed7_fsi10_epochs2000",
+      "seed": 7,
+      "inference_matlab_required": false,
+      "n": 76,
+      "r2": 0.932542020904487,
+      "rmse": 0.1629256107970789,
+      "mae": 0.11402115813995663,
+      "best_epoch": 843,
+      "artifact": "beam_original_seed7_fsi10_epochs2000/full_evaluation.json"
+    }
+  ],
+  "seed7_leave_one_geometry_out_sensitivity": [
+    {
+      "omitted_geometry": "Rguijiao_20_0",
+      "hybrid_minus_matlab_R2": 0.0029305667826400317
+    },
+    {
+      "omitted_geometry": "Rguijiao_20_180",
+      "hybrid_minus_matlab_R2": -0.007653637850005723
+    },
+    {
+      "omitted_geometry": "Rguijiao_10_0",
+      "hybrid_minus_matlab_R2": 0.0027507965665796164
+    },
+    {
+      "omitted_geometry": "Rguijiao_10_180",
+      "hybrid_minus_matlab_R2": 0.007772941796756583
+    }
+  ],
+  "historical_no_anchor_runs": [
+    {
+      "name": "baseline_2000",
+      "metrics": {
+        "model": {
+          "n": 76,
+          "r2": 0.9434690820107663,
+          "rmse": 0.14914740912422023,
+          "mae": 0.10714601041553051
+        },
+        "matlab": {
+          "n": 76,
+          "r2": 0.9726962464003376,
+          "rmse": 0.10365347646259801,
+          "mae": 0.07863327787306748
+        }
+      }
+    },
+    {
+      "name": "no_residual",
+      "metrics": {
+        "model": {
+          "n": 76,
+          "r2": 0.8882133285579262,
+          "rmse": 0.20973345297786397,
+          "mae": 0.13823971953733186
+        },
+        "matlab": {
+          "n": 76,
+          "r2": 0.9726962464003376,
+          "rmse": 0.10365347646259801,
+          "mae": 0.07863327787306748
+        }
+      }
+    },
+    {
+      "name": "no_component_aux",
+      "metrics": {
+        "model": {
+          "n": 76,
+          "r2": 0.8022305790487495,
+          "rmse": 0.2789666361068821,
+          "mae": 0.18072101147845387
+        },
+        "matlab": {
+          "n": 76,
+          "r2": 0.9726962464003376,
+          "rmse": 0.10365347646259801,
+          "mae": 0.07863327787306748
+        }
+      }
+    },
+    {
+      "name": "baseline_6000",
+      "metrics": {
+        "model": {
+          "n": 76,
+          "r2": 0.9434690820107663,
+          "rmse": 0.14914740912422023,
+          "mae": 0.10714601041553051
+        },
+        "matlab": {
+          "n": 76,
+          "r2": 0.9726962464003376,
+          "rmse": 0.10365347646259801,
+          "mae": 0.07863327787306748
+        }
+      }
+    },
+    {
+      "name": "linear_param_net",
+      "metrics": {
+        "model": {
+          "n": 76,
+          "r2": 0.9299222608124941,
+          "rmse": 0.1660591213951793,
+          "mae": 0.11513543023580783
+        },
+        "matlab": {
+          "n": 76,
+          "r2": 0.9726962464003376,
+          "rmse": 0.10365347646259801,
+          "mae": 0.07863327787306748
+        }
+      }
+    }
+  ]
+}

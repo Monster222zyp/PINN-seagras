@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Source validation on the fixed 38-row subset. Entries are the mean $\pm$ sample SD of three initialization-seed metrics; the SD is not a confidence interval.}
+\label{tab:latent_followup_source}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Model & $R^2$ & RMSE (N) & Parameters \\
+\midrule
+Fixed physics & 0.5817 $\pm$ 0.0000 & 0.4554 $\pm$ 0.0000 & 0 \\
+Output gain & 0.6037 $\pm$ 0.0000 & 0.4432 $\pm$ 0.0000 & 1 \\
+Scalar load & 0.5817 $\pm$ 0.0000 & 0.4554 $\pm$ 0.0000 & 1 \\
+Neural frozen & 0.6165 $\pm$ 0.0002 & 0.4360 $\pm$ 0.0001 & 385 \\
+Neural coupled & 0.6086 $\pm$ 0.0028 & 0.4405 $\pm$ 0.0016 & 385 \\
+Plain ANN & 0.4213 $\pm$ 0.1948 & 0.5307 $\pm$ 0.0881 & 481 \\
+Angle frozen & 0.8233 $\pm$ 0.0009 & 0.2959 $\pm$ 0.0008 & 433 \\
+Angle coupled & 0.7123 $\pm$ 0.0008 & 0.3777 $\pm$ 0.0005 & 433 \\
+\bottomrule
+\end{tabular}
+\end{table}

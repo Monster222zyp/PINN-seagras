@@ -1,0 +1,19 @@
+{
+  "surface": "#ffffff",
+  "palette_type": "Monochrome; no categorical color encoding or accent.",
+  "text": {
+    "#222222": 15.909984431773273,
+    "#444444": 9.739769120526205
+  },
+  "minimum_text_contrast": 9.739769120526205,
+  "text_contrast_threshold": 4.5,
+  "connector_contrast": {
+    "#222222": 15.909984431773273,
+    "#444444": 9.739769120526205
+  },
+  "light_rule_contrast": 3.4522201871078138,
+  "graphical_contrast_threshold": 3.0,
+  "pass": true,
+  "meaning_without_color": "Stage labels, explicit equations, solid inference arrows, dashed fitting arrows.",
+  "categorical_CVD_check": "Not applicable: no hue encodes a series or process category."
+}

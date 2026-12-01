@@ -1,0 +1,21 @@
+{
+  "seed": 7,
+  "arm": "neural_coupled",
+  "train": {
+    "n": 114,
+    "r2": 0.6551412683246811,
+    "rmse": 0.4840909849921806,
+    "mae": 0.3063671685891807
+  },
+  "val": {
+    "n": 38,
+    "r2": 0.6053956131406077,
+    "rmse": 0.4422900490041928,
+    "mae": 0.2591864172060883
+  },
+  "best_epoch": 300,
+  "best_val_force_objective": 0.3546283420644893,
+  "num_parameters": 385,
+  "elapsed_seconds": 918.3246552499477,
+  "roundtrip_exact": true
+}

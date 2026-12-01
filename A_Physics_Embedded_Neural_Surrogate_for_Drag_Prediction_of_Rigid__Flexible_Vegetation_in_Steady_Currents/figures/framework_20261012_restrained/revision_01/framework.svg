@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="520.049764pt" height="255.11811pt" viewBox="0 0 520.049764 255.11811" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>Physics-structured modular RBF surrogate</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>Physics-structured modular RBF surrogate</dc:title>
+    <dc:date>2026-10-12T20:44:24.740428</dc:date>
+    <dc:description>Source fitting, fixed physical force assembly, and optional target calibration</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 255.11811 
+L 520.049764 255.11811 
+L 520.049764 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 11.338583 102.614173 
+L 99.212598 102.614173 
+" clip-path="url(#p4821b9e029)" style="fill: none; stroke: #8a8a8a; stroke-width: 0.45"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 119.055118 102.614173 
+L 240.944882 102.614173 
+" clip-path="url(#p4821b9e029)" style="fill: none; stroke: #8a8a8a; stroke-width: 0.45"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 257.952756 102.614173 
+L 374.173228 102.614173 
+" clip-path="url(#p4821b9e029)" style="fill: none; stroke: #8a8a8a; stroke-width: 0.45"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 394.015748 102.614173 
+L 501.732283 102.614173 
+" clip-path="url(#p4821b9e029)" style="fill: none; stroke: #8a8a8a; stroke-width: 0.45"/>
+   </g>
+   <g id="patch_2">
+    <path d="M 180 53.007874 
+L 180 80.911073 
+" clip-path="url(#p4821b9e029)" style="fill: none; stroke-dasharray: 2.08,1.625; stroke-dashoffset: 0; stroke: #444444; stroke-width: 0.65; stroke-linejoin: miter"/>
+    <path d="M 181.2 78.511073 
+L 180 80.911073 
+L 178.8 78.511073 
+z
+" clip-path="url(#p4821b9e029)" style="fill: #444444; stroke-dasharray: 2.08,1.625; stroke-dashoffset: 0; stroke: #444444; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 447.874016 53.007874 
+L 447.874016 80.911073 
+" clip-path="url(#p4821b9e029)" style="fill: none; stroke-dasharray: 2.08,1.625; stroke-dashoffset: 0; stroke: #444444; stroke-width: 0.65; stroke-linejoin: miter"/>
+    <path d="M 449.074016 78.511073 
+L 447.874016 80.911073 
+L 446.674016 78.511073 
+z
+" clip-path="url(#p4821b9e029)" style="fill: #444444; stroke-dasharray: 2.08,1.625; stroke-dashoffset: 0; stroke: #444444; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 100.346457 155.905512 
+L 117.194538 155.905512 
+" clip-path="url(#p4821b9e029)" style="fill: none; stroke: #222222; stroke-width: 0.65; stroke-linejoin: miter"/>
+    <path d="M 114.794538 154.705512 
+L 117.194538 155.905512 
+L 114.794538 157.105512 
+z
+" clip-path="url(#p4821b9e029)" style="fill: #222222; stroke: #222222; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 242.07874 155.905512 
+L 256.092176 155.905512 
+" clip-path="url(#p4821b9e029)" style="fill: none; stroke: #222222; stroke-width: 0.65; stroke-linejoin: miter"/>
+    <path d="M 253.692176 154.705512 
+L 256.092176 155.905512 
+L 253.692176 157.105512 
+z
+" clip-path="url(#p4821b9e029)" style="fill: #222222; stroke: #222222; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 375.307087 155.905512 
+L 392.155168 155.905512 
+" clip-path="url(#p4821b9e029)" style="fill: none; stroke: #222222; stroke-width: 0.65; stroke-linejoin: miter"/>
+    <path d="M 389.755168 154.705512 
+L 392.155168 155.905512 
+L 389.755168 157.105512 
+z
+" clip-path="url(#p4821b9e029)" style="fill: #222222; stroke: #222222; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 55.275591 166.110236 
+L 55.275591 182.834646 
+L 419.527559 182.834646 
+" clip-path="url(#p4821b9e029)" style="fill: none; stroke: #222222; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 316.062992 182.834646 
+L 316.062992 171.372391 
+" clip-path="url(#p4821b9e029)" style="fill: none; stroke: #222222; stroke-width: 0.65; stroke-linejoin: miter"/>
+    <path d="M 314.862992 173.772391 
+L 316.062992 171.372391 
+L 317.262992 173.772391 
+z
+" clip-path="url(#p4821b9e029)" style="fill: #222222; stroke: #222222; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 419.527559 182.834646 
+L 419.527559 171.372391 
+" clip-path="url(#p4821b9e029)" style="fill: none; stroke: #222222; stroke-width: 0.65; stroke-linejoin: miter"/>
+    <path d="M 418.327559 173.772391 
+L 419.527559 171.372391 
+L 420.727559 173.772391 
+z
+" clip-path="url(#p4821b9e029)" style="fill: #222222; stroke: #222222; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 286.299213 220.251969 
+L 346.517372 220.251969 
+" clip-path="url(#p4821b9e029)" style="fill: none; stroke-dasharray: 2.08,1.625; stroke-dashoffset: 0; stroke: #444444; stroke-width: 0.65; stroke-linejoin: miter"/>
+    <path d="M 344.117372 219.051969 
+L 346.517372 220.251969 
+L 344.117372 221.451969 
+z
+" clip-path="url(#p4821b9e029)" style="fill: #444444; stroke-dasharray: 2.08,1.625; stroke-dashoffset: 0; stroke: #444444; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 498.330709 155.905512 
+L 508.818898 155.905512 
+L 508.818898 233.007874 
+L 445.199163 233.007874 
+" clip-path="url(#p4821b9e029)" style="fill: none; stroke: #222222; stroke-width: 0.65; stroke-linejoin: miter"/>
+    <path d="M 447.599163 234.207874 
+L 445.199163 233.007874 
+L 447.599163 231.807874 
+z
+" clip-path="url(#p4821b9e029)" style="fill: #222222; stroke: #222222; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 316.062992 181.927559 
+C 316.303554 181.927559 316.534296 182.023135 316.704399 182.193239 
+C 316.874502 182.363342 316.970079 182.594083 316.970079 182.834646 
+C 316.970079 183.075208 316.874502 183.30595 316.704399 183.476053 
+C 316.534296 183.646156 316.303554 183.741732 316.062992 183.741732 
+C 315.82243 183.741732 315.591688 183.646156 315.421585 183.476053 
+C 315.251482 183.30595 315.155906 183.075208 315.155906 182.834646 
+C 315.155906 182.594083 315.251482 182.363342 315.421585 182.193239 
+C 315.591688 182.023135 315.82243 181.927559 316.062992 181.927559 
+z
+" clip-path="url(#p4821b9e029)" style="fill: #222222"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #222222" x="180" y="18.740945" transform="rotate(-0 180 18.740945)">Source + synthetic solver labels</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 8.7px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #444444" x="180" y="32.789173" transform="rotate(-0 180 32.789173)">Fit responses; source OOF MATLAB</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8.7px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #444444" x="180" y="45.828543" transform="rotate(-0 180 45.828543)">error selects teacher</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #222222" x="419.527559" y="18.740945" transform="rotate(-0 419.527559 18.740945)">Source MATLAB totals + measurements</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 8.7px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #444444" x="419.527559" y="32.789173" transform="rotate(-0 419.527559 32.789173)">Fit 8 unconstrained gain coefficients</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8.7px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #444444" x="419.527559" y="45.828543" transform="rotate(-0 419.527559 45.828543)">Select α on source OOF experiment loss</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #222222" x="55.275591" y="94.750984" transform="rotate(-0 55.275591 94.750984)">Physical inputs</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #222222" x="180" y="94.750984" transform="rotate(-0 180 94.750984)">Angle-specific RBFs</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #222222" x="316.062992" y="94.750984" transform="rotate(-0 316.062992 94.750984)">Fixed physics</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #222222" x="447.874016" y="94.750984" transform="rotate(-0 447.874016 94.750984)">Source correction</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 8.5px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #222222" x="55.275591" y="120.04626" transform="rotate(-0 55.275591 120.04626)">Flow, stiffness, geometry</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 8.7px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #222222" x="55.275591" y="136.537205" transform="rotate(-0 55.275591 136.537205)">Initial leaf angles</text>
+   </g>
+   <g id="text_13">
+    <!-- $U,E,h,\theta_c,\ldots$ -->
+    <g style="fill: #222222" transform="translate(23.823091 158.780512)">
+     <text>
+      <tspan x="0" y="-0.140625" style="font-style: italic; font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">U</tspan>
+      <tspan x="13.477887" y="-0.140625" style="font-style: italic; font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">E</tspan>
+      <tspan x="25.679285" y="-0.140625" style="font-style: italic; font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">h</tspan>
+      <tspan x="36.604193" y="-0.140625" style="font-style: italic; font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">θ</tspan>
+      <tspan x="8.302917" y="-0.140625" style="font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">,</tspan>
+      <tspan x="20.504315" y="-0.140625" style="font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">,</tspan>
+      <tspan x="31.429224" y="-0.140625" style="font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">,</tspan>
+      <tspan x="46.215796" y="-0.140625" style="font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">,</tspan>
+      <tspan x="51.390765" y="-0.140625" style="font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">…</tspan>
+      <tspan x="42.124136" y="1.584375" style="font-style: italic; font-size: 8.05px; font-family: 'STIXGeneral'; fill: #222222">c</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_14">
+    <!-- $\mathbf{z}=(\log_{10}Ca/3,\,\xi_E)$ -->
+    <g style="fill: #222222" transform="translate(134.6325 120.79626)">
+     <text>
+      <tspan x="0" y="-0.140625" style="font-weight: 700; font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">z</tspan>
+      <tspan x="7.405942" y="-0.140625" style="font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">=</tspan>
+      <tspan x="17.583368" y="-0.140625" style="font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">(</tspan>
+      <tspan x="21.412836" y="-0.140625" style="font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">l</tspan>
+      <tspan x="24.609796" y="-0.140625" style="font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">o</tspan>
+      <tspan x="30.359735" y="-0.140625" style="font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">g</tspan>
+      <tspan x="60.206788" y="-0.140625" style="font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">/</tspan>
+      <tspan x="63.403749" y="-0.140625" style="font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">3</tspan>
+      <tspan x="69.153688" y="-0.140625" style="font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">,</tspan>
+      <tspan x="86.902309" y="-0.140625" style="font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">)</tspan>
+      <tspan x="36.290799" y="1.584375" style="font-size: 8.05px; font-family: 'STIXGeneral'; fill: #222222">1</tspan>
+      <tspan x="40.315756" y="1.584375" style="font-size: 8.05px; font-family: 'STIXGeneral'; fill: #222222">0</tspan>
+      <tspan x="46.774919" y="-0.140625" style="font-style: italic; font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">C</tspan>
+      <tspan x="54.445344" y="-0.140625" style="font-style: italic; font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">a</tspan>
+      <tspan x="76.245362" y="-0.140625" style="font-style: italic; font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">ξ</tspan>
+      <tspan x="81.466309" y="1.584375" style="font-style: italic; font-size: 8.05px; font-family: 'STIXGeneral'; fill: #222222">E</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 8.7px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #222222" x="180" y="136.537205" transform="rotate(-0 180 136.537205)">Normalized force · tip angle</text>
+   </g>
+   <g id="text_16">
+    <!-- $\widehat r_c,\;\widehat\theta_{\mathrm{tip},c}$ -->
+    <g style="fill: #222222" transform="translate(160.45 159.815512)">
+     <text>
+      <tspan x="5.421875" y="-3.0625" style="font-size: 7.536408px; font-family: 'STIXSizeOneSym'; fill: #222222">̂</tspan>
+      <tspan x="0" y="-0.71875" style="font-style: italic; font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">r</tspan>
+      <tspan x="17.115673" y="-0.71875" style="font-style: italic; font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">θ</tspan>
+      <tspan x="4.654575" y="1.00625" style="font-style: italic; font-size: 8.05px; font-family: 'STIXGeneral'; fill: #222222">c</tspan>
+      <tspan x="34.939922" y="1.00625" style="font-style: italic; font-size: 8.05px; font-family: 'STIXGeneral'; fill: #222222">c</tspan>
+      <tspan x="8.746234" y="-0.71875" style="font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">,</tspan>
+      <tspan x="24.021923" y="-4.640625" style="font-size: 9.601942px; font-family: 'STIXSizeOneSym'; fill: #222222">̂</tspan>
+      <tspan x="22.816742" y="1.00625" style="font-size: 8.05px; font-family: 'STIXGeneral'; fill: #222222">t</tspan>
+      <tspan x="25.054614" y="1.00625" style="font-size: 8.05px; font-family: 'STIXGeneral'; fill: #222222">i</tspan>
+      <tspan x="27.292486" y="1.00625" style="font-size: 8.05px; font-family: 'STIXGeneral'; fill: #222222">p</tspan>
+      <tspan x="31.317444" y="1.00625" style="font-size: 8.05px; font-family: 'STIXGeneral'; fill: #222222">,</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 8.7px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #222222" x="316.062992" y="120.09626" transform="rotate(-0 316.062992 120.09626)">Force scale · shielding</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 8.7px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #222222" x="316.062992" y="136.537205" transform="rotate(-0 316.062992 136.537205)">Rigid-stem drag</text>
+   </g>
+   <g id="text_19">
+    <!-- $A=F_{\mathrm{stem}}+\sum_c S_cQ\widehat r_c$ -->
+    <g style="fill: #222222" transform="translate(270.637992 155.905512)">
+     <text>
+      <tspan x="0" y="-0.21875" style="font-style: italic; font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">A</tspan>
+      <tspan x="19.503854" y="-0.21875" style="font-style: italic; font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">F</tspan>
+      <tspan x="63.90337" y="-0.21875" style="font-style: italic; font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">S</tspan>
+      <tspan x="73.744969" y="-0.21875" style="font-style: italic; font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">Q</tspan>
+      <tspan x="82.047886" y="-0.21875" style="font-style: italic; font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">r</tspan>
+      <tspan x="9.326428" y="-0.21875" style="font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">=</tspan>
+      <tspan x="44.554069" y="-0.21875" style="font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">+</tspan>
+      <tspan x="54.731495" y="-0.21875" style="font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">∑</tspan>
+      <tspan x="26.530283" y="1.50625" style="font-size: 8.05px; font-family: 'STIXGeneral'; fill: #222222">s</tspan>
+      <tspan x="29.661697" y="1.50625" style="font-size: 8.05px; font-family: 'STIXGeneral'; fill: #222222">t</tspan>
+      <tspan x="31.89957" y="1.50625" style="font-size: 8.05px; font-family: 'STIXGeneral'; fill: #222222">e</tspan>
+      <tspan x="35.473729" y="1.50625" style="font-size: 8.05px; font-family: 'STIXGeneral'; fill: #222222">m</tspan>
+      <tspan x="57.731495" y="8.476562" style="font-style: italic; font-size: 8.05px; font-family: 'STIXGeneral'; fill: #222222">c</tspan>
+      <tspan x="69.653309" y="1.50625" style="font-style: italic; font-size: 8.05px; font-family: 'STIXGeneral'; fill: #222222">c</tspan>
+      <tspan x="86.702461" y="1.50625" style="font-style: italic; font-size: 8.05px; font-family: 'STIXGeneral'; fill: #222222">c</tspan>
+      <tspan x="87.469761" y="-2.5625" style="font-size: 7.536408px; font-family: 'STIXSizeOneSym'; fill: #222222">̂</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 8.7px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #222222" x="447.874016" y="120.09626" transform="rotate(-0 447.874016 120.09626)">Stiffness-dependent gain</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 8.7px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #222222" x="447.874016" y="136.537205" transform="rotate(-0 447.874016 136.537205)">Total force</text>
+   </g>
+   <g id="text_22">
+    <!-- $p=[1-\alpha+\alpha G_g]A$ -->
+    <g style="fill: #222222" transform="translate(403.254016 158.493012)">
+     <text>
+      <tspan x="0" y="-0.21875" style="font-style: italic; font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">p</tspan>
+      <tspan x="40.330203" y="-0.21875" style="font-style: italic; font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">α</tspan>
+      <tspan x="59.15556" y="-0.21875" style="font-style: italic; font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">α</tspan>
+      <tspan x="65.503491" y="-0.21875" style="font-style: italic; font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">G</tspan>
+      <tspan x="82.178334" y="-0.21875" style="font-style: italic; font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">A</tspan>
+      <tspan x="8.095944" y="-0.21875" style="font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">=</tspan>
+      <tspan x="18.27337" y="-0.21875" style="font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">[</tspan>
+      <tspan x="22.102838" y="-0.21875" style="font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">1</tspan>
+      <tspan x="30.152777" y="-0.21875" style="font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">−</tspan>
+      <tspan x="48.978134" y="-0.21875" style="font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">+</tspan>
+      <tspan x="78.348866" y="-0.21875" style="font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">]</tspan>
+      <tspan x="73.806409" y="1.50625" style="font-style: italic; font-size: 8.05px; font-family: 'STIXGeneral'; fill: #222222">g</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 8.7px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #444444" x="189.92126" y="176.222244" transform="rotate(-0 189.92126 176.222244)">Scale and geometry</text>
+   </g>
+   <g id="text_24">
+    <!-- $\xi_E,\,g$ -->
+    <g style="fill: #444444" transform="translate(372.306988 176.922244)">
+     <text>
+      <tspan x="0" y="-0.140625" style="font-style: italic; font-size: 11.5px; font-family: 'STIXGeneral'; fill: #444444">ξ</tspan>
+      <tspan x="17.748622" y="-0.140625" style="font-style: italic; font-size: 11.5px; font-family: 'STIXGeneral'; fill: #444444">g</tspan>
+      <tspan x="5.220947" y="1.584375" style="font-style: italic; font-size: 8.05px; font-family: 'STIXGeneral'; fill: #444444">E</tspan>
+      <tspan x="10.656947" y="-0.140625" style="font-size: 11.5px; font-family: 'STIXGeneral'; fill: #444444">,</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'STIXGeneral'; text-anchor: start; fill: #222222" x="11.338583" y="216.232283" transform="rotate(-0 11.338583 216.232283)">Optional target calibration</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 8.7px; font-family: 'STIXGeneral'; text-anchor: start; fill: #444444" x="11.338583" y="235.182874" transform="rotate(-0 11.338583 235.182874)">Source model frozen</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 9.2px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #222222" x="226.771654" y="216.032283" transform="rotate(-0 226.771654 216.032283)">8 target measurements</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 8.7px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #444444" x="226.771654" y="235.182874" transform="rotate(-0 226.771654 235.182874)">2 per geometry</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 9.2px; font-family: 'STIXGeneral'; text-anchor: middle; fill: #222222" x="409.606299" y="216.032283" transform="rotate(-0 409.606299 216.032283)">4 nonnegative gains</text>
+   </g>
+   <g id="text_30">
+    <!-- $\widehat F_{\mathrm{few}}=\gamma_g p$ -->
+    <g style="fill: #222222" transform="translate(385.743799 236.572874)">
+     <text>
+      <tspan x="8.609375" y="-5.1875" style="font-size: 7.490972px; font-family: 'STIXSizeTwoSym'; fill: #222222">̂</tspan>
+      <tspan x="0" y="-0.453125" style="font-style: italic; font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">F</tspan>
+      <tspan x="32.571005" y="-0.453125" style="font-style: italic; font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">γ</tspan>
+      <tspan x="41.828413" y="-0.453125" style="font-style: italic; font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">p</tspan>
+      <tspan x="7.50925" y="1.271875" style="font-size: 8.05px; font-family: 'STIXGeneral'; fill: #222222">f</tspan>
+      <tspan x="10.189877" y="1.271875" style="font-size: 8.05px; font-family: 'STIXGeneral'; fill: #222222">e</tspan>
+      <tspan x="13.764037" y="1.271875" style="font-size: 8.05px; font-family: 'STIXGeneral'; fill: #222222">w</tspan>
+      <tspan x="22.393579" y="-0.453125" style="font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">=</tspan>
+      <tspan x="37.285956" y="1.271875" style="font-style: italic; font-size: 8.05px; font-family: 'STIXGeneral'; fill: #222222">g</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_31">
+    <!-- $p$ -->
+    <g style="fill: #222222" transform="translate(498.232854 203.000984)">
+     <text>
+      <tspan x="0" y="-0.921875" style="font-style: italic; font-size: 11.5px; font-family: 'STIXGeneral'; fill: #222222">p</tspan>
+     </text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p4821b9e029">
+   <rect x="0" y="0" width="520.049764" height="255.11811"/>
+  </clipPath>
+ </defs>
+</svg>

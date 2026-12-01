@@ -1,0 +1,299 @@
+{
+  "status": "PASS",
+  "target_csv_count": 24,
+  "target_rows": 76,
+  "arms": [
+    "fixed_physics",
+    "output_gain",
+    "scalar_load",
+    "neural_frozen",
+    "neural_coupled",
+    "plain_ann",
+    "angle_frozen",
+    "angle_coupled"
+  ],
+  "seeds": [
+    7,
+    42,
+    123
+  ],
+  "matlab_metrics": {
+    "overall": {
+      "n": 76,
+      "r2": 0.9726962470629564,
+      "rmse": 0.10365347598256912,
+      "mae": 0.07863327755423277
+    },
+    "per_config": {
+      "4": {
+        "n": 19,
+        "r2": 0.9744120756213895,
+        "rmse": 0.11115201248092323,
+        "mae": 0.08229553109783852
+      },
+      "5": {
+        "n": 19,
+        "r2": 0.9692459655094413,
+        "rmse": 0.13037699706192413,
+        "mae": 0.09881605484029181
+      },
+      "6": {
+        "n": 19,
+        "r2": 0.9313780230890234,
+        "rmse": 0.10000032501226443,
+        "mae": 0.0808281609117592
+      },
+      "7": {
+        "n": 19,
+        "r2": 0.9813945580819651,
+        "rmse": 0.06019282423240594,
+        "mae": 0.052593363367041575
+      }
+    }
+  },
+  "metrics": {
+    "status": "PASS",
+    "scalar_comparisons": 656,
+    "max_absolute_difference": 2.220446049250313e-16,
+    "target_csv_count": 24,
+    "source_run_count": 24,
+    "per_config_sample_sd": {
+      "fixed_physics": {
+        "4": {
+          "r2": 1.3597399555105182e-16,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "5": {
+          "r2": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "6": {
+          "r2": 1.3597399555105182e-16,
+          "rmse": 3.3993498887762956e-17,
+          "mae": 0.0
+        },
+        "7": {
+          "r2": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        }
+      },
+      "output_gain": {
+        "4": {
+          "r2": 0.0,
+          "rmse": 3.3993498887762956e-17,
+          "mae": 3.3993498887762956e-17
+        },
+        "5": {
+          "r2": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "6": {
+          "r2": 6.798699777552591e-17,
+          "rmse": 0.0,
+          "mae": 3.3993498887762956e-17
+        },
+        "7": {
+          "r2": 0.0,
+          "rmse": 0.0,
+          "mae": 3.3993498887762956e-17
+        }
+      },
+      "scalar_load": {
+        "4": {
+          "r2": 1.3597399555105182e-16,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "5": {
+          "r2": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        },
+        "6": {
+          "r2": 1.3597399555105182e-16,
+          "rmse": 3.3993498887762956e-17,
+          "mae": 0.0
+        },
+        "7": {
+          "r2": 0.0,
+          "rmse": 0.0,
+          "mae": 0.0
+        }
+      },
+      "neural_frozen": {
+        "4": {
+          "r2": 0.0028075999866338215,
+          "rmse": 0.006208840997781902,
+          "mae": 0.006149459504280829
+        },
+        "5": {
+          "r2": 0.00800556933608383,
+          "rmse": 0.003223283779893605,
+          "mae": 0.002423012823988127
+        },
+        "6": {
+          "r2": 0.03576436731390343,
+          "rmse": 0.010005588059825408,
+          "mae": 0.01002362876498816
+        },
+        "7": {
+          "r2": 0.011295318828086248,
+          "rmse": 0.003775514225675443,
+          "mae": 0.003391147860917578
+        }
+      },
+      "neural_coupled": {
+        "4": {
+          "r2": 0.0017526530756886516,
+          "rmse": 0.003812565302427296,
+          "mae": 0.0034073619321676875
+        },
+        "5": {
+          "r2": 0.003446597797167923,
+          "rmse": 0.0013899754757759285,
+          "mae": 0.0010378600336302646
+        },
+        "6": {
+          "r2": 0.016353034868100483,
+          "rmse": 0.004608192595660876,
+          "mae": 0.004389185652886726
+        },
+        "7": {
+          "r2": 0.0047224849799071935,
+          "rmse": 0.0015739164557070128,
+          "mae": 0.0015583167923898468
+        }
+      },
+      "plain_ann": {
+        "4": {
+          "r2": 0.10364875718301601,
+          "rmse": 0.04914112827269381,
+          "mae": 0.005296686520132873
+        },
+        "5": {
+          "r2": 0.5606926617771932,
+          "rmse": 0.30346540207109424,
+          "mae": 0.2153440036172482
+        },
+        "6": {
+          "r2": 0.1753469585206047,
+          "rmse": 0.03234813884973276,
+          "mae": 0.028895857557912175
+        },
+        "7": {
+          "r2": 0.2394774532037403,
+          "rmse": 0.09405593089565294,
+          "mae": 0.06597670745983522
+        }
+      },
+      "angle_frozen": {
+        "4": {
+          "r2": 0.11444897252043572,
+          "rmse": 0.07364435637316942,
+          "mae": 0.05807489321480317
+        },
+        "5": {
+          "r2": 0.0006949440534870559,
+          "rmse": 0.0004501965910958612,
+          "mae": 0.0009715678343354066
+        },
+        "6": {
+          "r2": 0.0001210202500573495,
+          "rmse": 9.915991707813082e-05,
+          "mae": 5.835436275340217e-05
+        },
+        "7": {
+          "r2": 0.0013859575624420519,
+          "rmse": 0.0007565028567722678,
+          "mae": 0.0011027299756964583
+        }
+      },
+      "angle_coupled": {
+        "4": {
+          "r2": 0.027079364873383333,
+          "rmse": 0.030753222974711357,
+          "mae": 0.02430609564765258
+        },
+        "5": {
+          "r2": 0.0005817848829146365,
+          "rmse": 0.00028726378403301636,
+          "mae": 0.0016574166069877965
+        },
+        "6": {
+          "r2": 1.0610372135604143e-05,
+          "rmse": 7.737620470567195e-06,
+          "mae": 6.734791060697787e-06
+        },
+        "7": {
+          "r2": 0.0006011887614515872,
+          "rmse": 0.0002437963312987969,
+          "mae": 0.00039955368713381537
+        }
+      }
+    },
+    "scope": "CSV target metrics and seed aggregates; source aggregates from frozen source_metrics.json, without re-solving or retraining"
+  },
+  "generator_sha256": "2bb60c370d24433950a20a0bcc98fb167cb89053a28ffc84ff3188f164003b85",
+  "freeze": {
+    "status": "PASS",
+    "manifest": "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/latent_science_20261013_followup/formal_seed7_42_123_300/freeze_manifest.json",
+    "manifest_sha256": "cada8cbb1444b202c80348a48a57180426ac1cacf138a08e31c62f36235fb678",
+    "manifest_file_count": 103,
+    "evaluation_freeze_sha256": "cada8cbb1444b202c80348a48a57180426ac1cacf138a08e31c62f36235fb678",
+    "mismatches": []
+  },
+  "protected": {
+    "status": "PASS",
+    "files": {
+      "myproject/train_latent_physics_pinn.py": {
+        "expected": "42dbe70e41a37c9174f8ec65b418c143cf349d1a47a252df53db808a80bfa12a",
+        "actual": "42dbe70e41a37c9174f8ec65b418c143cf349d1a47a252df53db808a80bfa12a",
+        "matches": true
+      },
+      "myproject/matlab/calculate_drag_coefficient_v2.m": {
+        "expected": "35461c7642e0b67322e7de7b82297f4323d2a92ade54131672d2d45b576fcf8d",
+        "actual": "35461c7642e0b67322e7de7b82297f4323d2a92ade54131672d2d45b576fcf8d",
+        "matches": true
+      },
+      "myproject/data/pinn_training_data.mat": {
+        "expected": "79c55a367e4b9b54169ea11a425239ef437dd48d94113090ad1d3e38494aaff9",
+        "actual": "79c55a367e4b9b54169ea11a425239ef437dd48d94113090ad1d3e38494aaff9",
+        "matches": true
+      },
+      "myproject/data/pinn_training_data_synth.mat": {
+        "expected": "605bfa7d081b87ffbdfee8f76cafcf0885432fc77b2e1914cb15f9c603b89f84",
+        "actual": "605bfa7d081b87ffbdfee8f76cafcf0885432fc77b2e1914cb15f9c603b89f84",
+        "matches": true
+      },
+      "myproject/runs/pinn_drag/LATEST.txt": {
+        "expected": "a7439b4527b3d0396b409ea2cab210af20d930fa5bb19781efe3da6e13b5e618",
+        "actual": "a7439b4527b3d0396b409ea2cab210af20d930fa5bb19781efe3da6e13b5e618",
+        "matches": true
+      }
+    }
+  },
+  "assets": {
+    "tables": {
+      "build_publication_latent_20261015/reproduced_assets/tables/publication_20261015/latent_followup_per_config.tex": "733f8884ff6421a77e8fe7b2752679667cd5da2cd9e2809d23467310acc8a75c",
+      "build_publication_latent_20261015/reproduced_assets/tables/publication_20261015/latent_followup_source.tex": "6c8dff2c44966571c7c2390a303a092035996b4db0011370aa9b872b54c38948",
+      "build_publication_latent_20261015/reproduced_assets/tables/publication_20261015/latent_followup_summary.tex": "31808926ce8316308bcd1b50a91e68e76d8d480d9775b432492006f04fa803e2",
+      "build_publication_latent_20261015/reproduced_assets/tables/publication_20261015/latent_pilot_summary.tex": "f20fbb0b47e3301dbb4285feb5a626d601545a6ef29bc848095b575d3cd04610"
+    },
+    "figure": {
+      "pdf": "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/build_publication_latent_20261015/reproduced_assets/figures/latent_followup_20261015/latent_followup_target_curves.pdf",
+      "png": "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/build_publication_latent_20261015/reproduced_assets/figures/latent_followup_20261015/latent_followup_target_curves.png",
+      "pdf_sha256": "98d63f26dd019d9a782308a66027595e57d040412ca1403a4dd31a8f769a8f62",
+      "png_sha256": "5edafd8fa8b6688d28429313672fc3edb72ec145f5ea323943ae6c41aab92e10",
+      "pixels": [
+        4333,
+        2910
+      ]
+    },
+    "results_md": "3521d2fce6c00ead7cc66dac74f15b8b49670ab5f19523294a09d2fd1e5c7fac"
+  },
+  "scope": "report generation from frozen outputs; no training, fitting, target selection or MATLAB call"
+}

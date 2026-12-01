@@ -1,0 +1,4 @@
+SOURCE_SELECTION_START 234
+SOURCE_SELECTION_FROZEN {'pooled': 110, 'worst_curve': 70, 'balanced': 110}
+LOCKED_TARGET_RESULTS {'pooled': 0.4471121374571534, 'worst_curve': 0.9410243155676433, 'balanced': 0.4812032417773726, 'teacher': 0.9716268589886661, 'historical_original_matlab_gain': 0.9774222177965416, 'teacher_residual_full_correction': 0.9774222177965474, 'teacher_residual_source_blend': 0.9776093230674737, 'matlab': 0.9726962470629564}
+FINISHED {"seconds": 1.6906707499874756, "all_four_count": 0, "teacher_residual_blend_alpha": 0.91}

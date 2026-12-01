@@ -1,0 +1,40 @@
+{
+  "colors": [
+    "#2a78d6",
+    "#eb6834"
+  ],
+  "surface": "#ffffff",
+  "secondary_encoding": "black experiment crosses, open MATLAB circles, filled Modular squares",
+  "validation": {
+    "report": [
+      [
+        "Lightness band",
+        true,
+        "all 2 inside L 0.43\u20130.77"
+      ],
+      [
+        "Chroma floor",
+        true,
+        "all 2 >= 0.1"
+      ],
+      [
+        "CVD separation",
+        "pass",
+        "worst all-pairs #eb6834\u2194#2a78d6 \u0394E 24.7 (protan) \u00b7 tritan 32.7"
+      ],
+      [
+        "Normal-vision floor",
+        "pass",
+        "worst all-pairs #eb6834\u2194#2a78d6 \u0394E 33.6 (normal)"
+      ],
+      [
+        "Contrast vs surface",
+        "pass",
+        "all 2 >= 3:1"
+      ]
+    ],
+    "ok": true
+  },
+  "validator_path": "/private/tmp/claude-501/bundled-skills/2.1.258/9abc34eb3f58e3d3b9e7f1bf41017c01/dataviz/scripts/validate_palette.js",
+  "validator_sha256": "6ac628a48e67d58918f4cb2bde55076a2344f77a986cee767eb7bf3306496914"
+}

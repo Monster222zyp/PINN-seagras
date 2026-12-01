@@ -1,0 +1,21 @@
+{
+  "seed": 7,
+  "arm": "output_gain",
+  "train": {
+    "n": 114,
+    "r2": 0.6460488589818986,
+    "rmse": 0.4904311423728129,
+    "mae": 0.3036161518093876
+  },
+  "val": {
+    "n": 38,
+    "r2": 0.5842723633928728,
+    "rmse": 0.4539736669378469,
+    "mae": 0.26113543088087937
+  },
+  "best_epoch": 20,
+  "best_val_force_objective": 0.3685321654773504,
+  "num_parameters": 1,
+  "elapsed_seconds": 4.596751916920766,
+  "roundtrip_exact": true
+}

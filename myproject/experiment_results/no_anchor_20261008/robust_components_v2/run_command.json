@@ -1,0 +1,10 @@
+{
+  "command": [
+    "/Users/zyp/miniforge3/bin/python",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_component_experiment.py",
+    "--output",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_components_v2"
+  ],
+  "returncode": 0,
+  "PYTHONDONTWRITEBYTECODE": "1"
+}

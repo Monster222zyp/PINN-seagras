@@ -1,0 +1,142 @@
+{
+  "status": "READY_FOR_PILOT",
+  "status_scope": "仅显式n_modes=9、n_quad=64的源数据初步比较；不认证默认5/32、运行中任务参数或实验有效性",
+  "blocking_findings": [],
+  "conclusion": "定向只读审查及内存反驳实验未复现阻塞性实质实现错误。",
+  "reviewed_files": [
+    "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/latent_science_20261013/latent_closure.py",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/latent_science_20261013/run_latent_closure.py",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/latent_science_20261013/physics_checks.json",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/latent_science_20261013/protocol_checks.json"
+  ],
+  "reviewed_sha256": {
+    "latent_closure.py": "87be8ab93de5dee4bd5b796b9c9bc6bc7b566e1f1e5782a86eaaee69eab8fe79",
+    "run_latent_closure.py": "a3c04b735978031f6b61f945a5fb5b5833f13f063f29f4befc028298f3b35b6e",
+    "physics_checks.json": "72ac31d126beb8b609c7ef5369c1ec608c8010740482766434f0f398da66764b",
+    "protocol_checks.json": "d5aa589396886385cf6cd180db9c136686c9aa9a1bd5d2b3aee8f8da1482d30d"
+  },
+  "execution": {
+    "python": "/Users/zyp/miniforge3/envs/pinn-seagrass/bin/python",
+    "python_flag": "-B",
+    "device": "cpu",
+    "dtype": "float64",
+    "torch_threads": 2,
+    "thread_environment_value": 2,
+    "input_policy": "全部数值输入为内存构造；未打开真实MAT或运行中产物",
+    "real_target_y_reads": 0,
+    "real_source_y_reads": 0,
+    "target_evaluation_results_read": false,
+    "training_started": false,
+    "checkpoint_files_read_or_written": false,
+    "implementation_modified": false,
+    "tests_rerun_after_coordinator_followup": false
+  },
+  "executed_checks": {
+    "basis": {
+      "root_angle_basis_max_abs": 0.0,
+      "tip_curvature_basis_max_abs": 2.4424906541753444e-15,
+      "tip_curvature_derivative_basis_max_abs": 2.7000623958883807e-13,
+      "stiffness_identity_max_abs": 7.438494264988549e-15
+    },
+    "jacobian": {
+      "method": "3个非平衡状态，解析Jacobian对自动微分",
+      "theta0_rad": [1.1, 2.1, -1.1],
+      "load": [0.2, 12.0, 700.0],
+      "max_absolute_difference": 8.526512829121202e-14
+    },
+    "virtual_work": {
+      "method": "4001点均匀网格，独立累计Simpson和Simpson积分，在非平衡状态计算内部及外部虚功",
+      "relative_max_norm_difference": 6.374886208486161e-12,
+      "shared_component": "仍使用实现的psi基表示相同离散状态；未使用求解器累计矩阵或刚度矩阵计算参考残差",
+      "Nm_conversion_relative_difference": 6.374885615575184e-12,
+      "Nm_test_EI": 0.0037,
+      "Nm_test_L": 0.14,
+      "dimensional_interpretation": "模态广义虚功残差乘EI/L得到Nm；不是逐点弯矩误差"
+    },
+    "implicit_gradient": {
+      "sample_count": 3,
+      "initial_angles_degrees": [60.0, 120.0, -60.0],
+      "multipliers": [0.7, 1.3, 1.9],
+      "finite_difference_step": 0.0001,
+      "each_perturbation_resolved_equilibrium": true,
+      "force_max_relative_difference": 4.339261599396859e-10,
+      "first_column_tip_max_relative_difference": 2.569122928729795e-9,
+      "load_parameter_range": [0.02688, 729.6000000000003],
+      "scope": "一阶导数"
+    },
+    "small_load_signed_tip": {
+      "velocity": 0.00001,
+      "reference": "-load*sin(theta0)*abs(sin(theta0))/6",
+      "max_relative_difference": 1.3190274744690133e-7
+    },
+    "frozen_vs_coupled": {
+      "frozen_tip_max_abs_difference": 0.0,
+      "frozen_leaf_scaling_max_abs_difference": 1.3877787807814457e-17,
+      "coupled_force_relative_difference_from_frozen": [0.000551190697042758, -0.09142814642063189, -0.1493651429708823],
+      "coupled_derivative_to_direct_leaf_scaling_derivative_ratio": [0.9985677230702786, 0.5818119153519347, 0.6693190921679829],
+      "interpretation": "有限载荷下存在实质形状反馈，未复现恒等抵消伪对照"
+    },
+    "checkpoint_factory_in_memory": {
+      "arm": "neural_coupled",
+      "prediction_bitwise_equal": true,
+      "extra_state_rho_mismatch_rejected": true,
+      "saved_extra_state": {
+        "config": {
+          "n_modes": 9,
+          "n_quad": 64,
+          "tolerance": 1e-9,
+          "max_newton": 40,
+          "rho": 1000.0,
+          "continuation_ratio": 1.6,
+          "initial_load": 0.25
+        },
+        "PHYSICS_VERSION": "geometrically_exact_normal_drag_jacobi_v1"
+      },
+      "disk_roundtrip_executed": false
+    },
+    "source_split": {
+      "input": "内存构造原行ID 0..75及152..227，baseline=None",
+      "train_count": 114,
+      "val_count": 38,
+      "disjoint": true,
+      "historical_baseline_read": false
+    }
+  },
+  "static_review": {
+    "train_only_normalization": "normalization仅使用data.train的X/Y0；本次未重跑污染试验",
+    "source_access": "load_source先选择排除配置4..7后的152行，再请求这些行的X和Y0",
+    "deferred_target": "run_evaluate先verify_freeze，随后才打开HDF5并读取目标Y0；本次未调用evaluate",
+    "checkpoint_selection": "仅源验证force objective，包含epoch0",
+    "samephysics": "物理arms共享BeamConfig；冻结与耦合网络共享构造与初始化过程",
+    "closure_range": "m=exp(log(2)*tanh(g))，范围约束为0.5..2",
+    "controls": "fixed=F1；output_gain=m*F1；neural_frozen=stem1+m*leaf1；coupled将m带入平衡与叶片力",
+    "control_interpretation": "output_gain同时缩放圆柱力且没有闭合先验项，不能把其差异完全归于形状反馈；冻结形状残差代表m=1基态",
+    "metadata_and_freeze": "检查了完整物理extra_state、构造配置、尺度、行ID、state_dict及脚本/数据哈希的保存与拒绝路径；真实文件freeze未执行",
+    "implementation_hashes_match_supplied_reports": true
+  },
+  "existing_evidence_not_rerun": {
+    "physics_checks_source_rows": 152,
+    "physics_checks_multipliers": [0.5, 1.0, 2.0],
+    "selected_9_64_strong_relative_L2_max": 0.015764609244430433,
+    "selected_9_64_independent_weak_relative_max": 2.755112987110293e-9,
+    "default_5_32_status": "BLOCKED",
+    "7_64_status": "BLOCKED",
+    "protocol_checks": "真实源行映射、污染不变性、六arm单步、磁盘恢复及冻结过期拒绝属于既有报告证据，不是本次执行"
+  },
+  "scientific_interpretation": [
+    "按预先运行预算共同约100epoch进行源初步比较，与源验证checkpoint选择路径相容；本次未审核运行结果。",
+    "不得据目标结果改变预算、选型或checkpoint。",
+    "冻结与耦合的胜负检验该表示和预算下形状反馈的预测价值；优化响应与可达总力范围亦有差别，不能单独证明真实形变机制被识别。",
+    "闭合参数是有效参数；无shape观测、单seed及有限预算是已披露解释边界，不作为实现阻塞。",
+    "目标为历史已查看的回顾性留出集，不能作为全新未见外部验证。"
+  ],
+  "not_performed": [
+    "未重跑真实全源强式与网格收敛扫描",
+    "未重跑六arm训练或协议污染试验",
+    "未执行真实文件freeze或磁盘checkpoint恢复",
+    "未读取运行中20/100epoch任务的命令、metadata、checkpoint、性能或结果",
+    "未读取任何真实目标Y或新评价目标结果",
+    "未证明平衡分支唯一、动态稳定或二阶导数正确"
+  ],
+  "report_path": "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/latent_science_20261013/INDEPENDENT_REVIEW.md"
+}

@@ -1,0 +1,215 @@
+\begin{thebibliography}{40}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\href}[2]{#2}
+\providecommand{\path}[1]{#1}
+\providecommand{\DOIprefix}{doi:}
+\providecommand{\ArXivprefix}{arXiv:}
+\providecommand{\URLprefix}{URL: }
+\providecommand{\Pubmedprefix}{pmid:}
+\providecommand{\doi}[1]{\href{http://dx.doi.org/#1}{\path{#1}}}
+\providecommand{\Pubmed}[1]{\href{pmid:#1}{\path{#1}}}
+\providecommand{\bibinfo}[2]{#2}
+\ifx\xfnm\relax \def\xfnm[#1]{\unskip,\space#1}\fi
+%Type = Article
+\bibitem[{Albayrak et~al.(2014)Albayrak, Nikora, Miler and O’Hare}]{albayrak2014flow}
+\bibinfo{author}{Albayrak, I.}, \bibinfo{author}{Nikora, V.}, \bibinfo{author}{Miler, O.}, \bibinfo{author}{O’Hare, M.T.}, \bibinfo{year}{2014}.
+\newblock \bibinfo{title}{Flow--plant interactions at leaf, stem and shoot scales: drag, turbulence, and biomechanics}.
+\newblock \bibinfo{journal}{Aquatic sciences} \bibinfo{volume}{76}, \bibinfo{pages}{269--294}.
+%Type = Article
+\bibitem[{Arkema et~al.(2017)Arkema, Griffin, Maldonado, Silver, Suckale and Guerry}]{Arkema2017}
+\bibinfo{author}{Arkema, K.K.}, \bibinfo{author}{Griffin, R.}, \bibinfo{author}{Maldonado, S.}, \bibinfo{author}{Silver, J.}, \bibinfo{author}{Suckale, J.}, \bibinfo{author}{Guerry, A.D.}, \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{Linking social, ecological, and physical science to advance natural and nature-based protection for coastal communities}.
+\newblock \bibinfo{journal}{Annals of the New York Academy of Sciences} \bibinfo{volume}{1399}, \bibinfo{pages}{5--26}.
+%Type = Article
+\bibitem[{Barsu et~al.(2016)Barsu, Doppler, Jerome, Rivière and Lance}]{barsu2016drag}
+\bibinfo{author}{Barsu, S.}, \bibinfo{author}{Doppler, D.}, \bibinfo{author}{Jerome, J.J.S.}, \bibinfo{author}{Rivière, N.}, \bibinfo{author}{Lance, M.}, \bibinfo{year}{2016}.
+\newblock \bibinfo{title}{Drag measurements in laterally confined 2d canopies: Reconfiguration and sheltering effect}.
+\newblock \bibinfo{journal}{Physics of Fluids} \bibinfo{volume}{28}, \bibinfo{pages}{107101}.
+%Type = Inproceedings
+\bibitem[{Beattie et~al.(1971)Beattie, Brown and Webb}]{beattie1971lift}
+\bibinfo{author}{Beattie, J.F.}, \bibinfo{author}{Brown, L.P.}, \bibinfo{author}{Webb, B.F.}, \bibinfo{year}{1971}.
+\newblock \bibinfo{title}{Lift and drag forces on a submerged circular cylinder}, in: \bibinfo{booktitle}{Offshore Technology Conference}, pp. \bibinfo{pages}{319--328}.
+\newblock \bibinfo{note}{OTC-1358-MS}.
+%Type = Article
+\bibitem[{Caroppi et~al.(2021)Caroppi, Västilä, Gualtieri, Järvelä, Giugni and Rowiński}]{Caroppi2021}
+\bibinfo{author}{Caroppi, G.}, \bibinfo{author}{Västilä, K.}, \bibinfo{author}{Gualtieri, P.}, \bibinfo{author}{Järvelä, J.}, \bibinfo{author}{Giugni, M.}, \bibinfo{author}{Rowiński, P.M.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Comparison of flexible and rigid vegetation induced shear layers in partly vegetated channels}.
+\newblock \bibinfo{journal}{Water Resources Research} \bibinfo{volume}{57}, \bibinfo{pages}{e2020WR028243}.
+%Type = Article
+\bibitem[{Chapman et~al.(2015)Chapman, Wilson and Gulliver}]{Chapman2015}
+\bibinfo{author}{Chapman, J.A.}, \bibinfo{author}{Wilson, B.N.}, \bibinfo{author}{Gulliver, J.S.}, \bibinfo{year}{2015}.
+\newblock \bibinfo{title}{Drag force parameters of rigid and flexible vegetal elements}.
+\newblock \bibinfo{journal}{Water Resources Research} \bibinfo{volume}{51}, \bibinfo{pages}{3292--3302}.
+%Type = Article
+\bibitem[{Chen et~al.(2022)Chen, Muller, Grabowski and Dodd}]{chen2022green}
+\bibinfo{author}{Chen, W.L.}, \bibinfo{author}{Muller, P.}, \bibinfo{author}{Grabowski, R.C.}, \bibinfo{author}{Dodd, N.}, \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{Green nourishment: An innovative nature-based solution for coastal erosion}.
+\newblock \bibinfo{journal}{Frontiers in Marine Science} \bibinfo{volume}{8}, \bibinfo{pages}{814589}.
+%Type = Article
+\bibitem[{{de los Santos} et~al.(2020){de los Santos}, Olivé, Moreira, Silva, Freitas, {Araújo Luna}, Quental-Ferreira, Martins, Costa, Silva, Cunha, Soares, Pousão-Ferreira and Santos}]{DELOSSANTOS2020735502}
+\bibinfo{author}{{de los Santos}, C.B.}, \bibinfo{author}{Olivé, I.}, \bibinfo{author}{Moreira, M.}, \bibinfo{author}{Silva, A.}, \bibinfo{author}{Freitas, C.}, \bibinfo{author}{{Araújo Luna}, R.}, \bibinfo{author}{Quental-Ferreira, H.}, \bibinfo{author}{Martins, M.}, \bibinfo{author}{Costa, M.M.}, \bibinfo{author}{Silva, J.}, \bibinfo{author}{Cunha, M.E.}, \bibinfo{author}{Soares, F.}, \bibinfo{author}{Pousão-Ferreira, P.}, \bibinfo{author}{Santos, R.}, \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{Seagrass meadows improve inflowing water quality in aquaculture ponds}.
+\newblock \bibinfo{journal}{Aquaculture} \bibinfo{volume}{528}, \bibinfo{pages}{735502}.
+%Type = Article
+\bibitem[{{El Rahi} et~al.(2023){El Rahi}, Martínez-Estévez, Tagliafierro, Domínguez, Crespo, Stratigaki, Suzuki and Troch}]{ELRAHI2023115227}
+\bibinfo{author}{{El Rahi}, J.}, \bibinfo{author}{Martínez-Estévez, I.}, \bibinfo{author}{Tagliafierro, B.}, \bibinfo{author}{Domínguez, J.M.}, \bibinfo{author}{Crespo, A.J.}, \bibinfo{author}{Stratigaki, V.}, \bibinfo{author}{Suzuki, T.}, \bibinfo{author}{Troch, P.}, \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{Numerical investigation of wave-induced flexible vegetation dynamics in 3d using a coupling between dualsphysics and the fea module of project chrono}.
+\newblock \bibinfo{journal}{Ocean Engineering} \bibinfo{volume}{285}, \bibinfo{pages}{115227}.
+%Type = Article
+\bibitem[{He et~al.(2019)He, Chen and Jiang}]{he2019surface}
+\bibinfo{author}{He, F.}, \bibinfo{author}{Chen, J.}, \bibinfo{author}{Jiang, C.}, \bibinfo{year}{2019}.
+\newblock \bibinfo{title}{Surface wave attenuation by vegetation with the stem, root and canopy}.
+\newblock \bibinfo{journal}{Coastal Engineering} \bibinfo{volume}{152}, \bibinfo{pages}{103509}.
+%Type = Article
+\bibitem[{Hong et~al.(2014)Hong, Xia, Shi, Xiao and Chen}]{Hong_Xia_Shi_Xiao_Chen_2014}
+\bibinfo{author}{Hong, R.}, \bibinfo{author}{Xia, Z.}, \bibinfo{author}{Shi, Y.}, \bibinfo{author}{Xiao, Z.}, \bibinfo{author}{Chen, S.}, \bibinfo{year}{2014}.
+\newblock \bibinfo{title}{Constrained large-eddy simulation of compressible flow past a circular cylinder}.
+\newblock \bibinfo{journal}{Communications in Computational Physics} \bibinfo{volume}{15}, \bibinfo{pages}{388–421}.
+%Type = Article
+\bibitem[{Houser et~al.(2015)Houser, Trimble and Morales}]{Houser2015}
+\bibinfo{author}{Houser, C.}, \bibinfo{author}{Trimble, S.}, \bibinfo{author}{Morales, B.}, \bibinfo{year}{2015}.
+\newblock \bibinfo{title}{Influence of blade flexibility on the drag coefficient of aquatic vegetation}.
+\newblock \bibinfo{journal}{Estuaries and Coasts} \bibinfo{volume}{38}, \bibinfo{pages}{569--577}.
+%Type = Article
+\bibitem[{Hu et~al.(2018)Hu, Lei, Liu and Nepf}]{HU201828}
+\bibinfo{author}{Hu, Z.}, \bibinfo{author}{Lei, J.}, \bibinfo{author}{Liu, C.}, \bibinfo{author}{Nepf, H.}, \bibinfo{year}{2018}.
+\newblock \bibinfo{title}{Wake structure and sediment deposition behind models of submerged vegetation with and without flexible leaves}.
+\newblock \bibinfo{journal}{Advances in Water Resources} \bibinfo{volume}{118}, \bibinfo{pages}{28--38}.
+%Type = Article
+\bibitem[{{Huai} et~al.(2021){Huai}, {Li}, {Katul}, {Liu} and {Yang}}]{2021JHyDy}
+\bibinfo{author}{{Huai}, W.x.}, \bibinfo{author}{{Li}, S.}, \bibinfo{author}{{Katul}, G.G.}, \bibinfo{author}{{Liu}, M.y.}, \bibinfo{author}{{Yang}, Z.h.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{{Flow dynamics and sediment transport in vegetated rivers: A review}}.
+\newblock \bibinfo{journal}{Journal of Hydrodynamics} \bibinfo{volume}{33}, \bibinfo{pages}{400--420}.
+%Type = Article
+\bibitem[{Kim et~al.(2024)Kim, Yu and Kaplan}]{kim2024steady}
+\bibinfo{author}{Kim, H.D.}, \bibinfo{author}{Yu, X.}, \bibinfo{author}{Kaplan, D.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Steady flow over a finite patch of submerged flexible vegetation}.
+\newblock \bibinfo{journal}{Water Resources Research} \bibinfo{volume}{60}, \bibinfo{pages}{e2023WR035222}.
+%Type = Article
+\bibitem[{Kim and Stoesser(2011)}]{kim2011closure}
+\bibinfo{author}{Kim, S.J.}, \bibinfo{author}{Stoesser, T.}, \bibinfo{year}{2011}.
+\newblock \bibinfo{title}{Closure modeling and direct simulation of vegetation drag in flow through emergent vegetation}.
+\newblock \bibinfo{journal}{Water Resources Research} \bibinfo{volume}{47}, \bibinfo{pages}{W10511}.
+%Type = Article
+\bibitem[{Lee and Lee(2014)}]{lee2014flexibility}
+\bibinfo{author}{Lee, J.}, \bibinfo{author}{Lee, S.}, \bibinfo{year}{2014}.
+\newblock \bibinfo{title}{The flexibility effect of a plate according to various angles of attack in a free-stream}.
+\newblock \bibinfo{journal}{Journal of Fluids and Structures} \bibinfo{volume}{51}, \bibinfo{pages}{40--54}.
+%Type = Article
+\bibitem[{Lei and Nepf(2019)}]{LEI2019138}
+\bibinfo{author}{Lei, J.}, \bibinfo{author}{Nepf, H.}, \bibinfo{year}{2019}.
+\newblock \bibinfo{title}{Wave damping by flexible vegetation: Connecting individual blade dynamics to the meadow scale}.
+\newblock \bibinfo{journal}{Coastal Engineering} \bibinfo{volume}{147}, \bibinfo{pages}{138--148}.
+%Type = Article
+\bibitem[{Liu and Lin(2025)}]{LIU2025104838}
+\bibinfo{author}{Liu, H.}, \bibinfo{author}{Lin, P.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{A coupled numerical model for interactions between waves and flexible vegetation blades}.
+\newblock \bibinfo{journal}{Coastal Engineering} \bibinfo{volume}{202}, \bibinfo{pages}{104838}.
+%Type = Article
+\bibitem[{Luhar and Nepf(2011)}]{LUHAR20112003}
+\bibinfo{author}{Luhar, M.}, \bibinfo{author}{Nepf, H.}, \bibinfo{year}{2011}.
+\newblock \bibinfo{title}{Flow-induced reconfiguration of buoyant and flexible aquatic vegetation}.
+\newblock \bibinfo{journal}{Limnology and Oceanography} \bibinfo{volume}{56}, \bibinfo{pages}{2003--2017}.
+%Type = Article
+\bibitem[{Luhar and Nepf(2016)}]{LUHAR201620}
+\bibinfo{author}{Luhar, M.}, \bibinfo{author}{Nepf, H.}, \bibinfo{year}{2016}.
+\newblock \bibinfo{title}{Wave-induced dynamics of flexible blades}.
+\newblock \bibinfo{journal}{Journal of Fluids and Structures} \bibinfo{volume}{61}, \bibinfo{pages}{20--41}.
+%Type = Article
+\bibitem[{Matsumoto and Nakayama(2024)}]{Matsumoto2024}
+\bibinfo{author}{Matsumoto, H.}, \bibinfo{author}{Nakayama, K.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Quantification of mixing depth using the gradient richardson number in submerged aquatic vegetation meadows}.
+\newblock \bibinfo{journal}{Water Resources Research} \bibinfo{volume}{60}, \bibinfo{pages}{e2023WR036472}.
+%Type = Article
+\bibitem[{Maza et~al.(2013)Maza, Lara and Losada}]{MAZA201316}
+\bibinfo{author}{Maza, M.}, \bibinfo{author}{Lara, J.L.}, \bibinfo{author}{Losada, I.J.}, \bibinfo{year}{2013}.
+\newblock \bibinfo{title}{A coupled model of submerged vegetation under oscillatory flow using navier–stokes equations}.
+\newblock \bibinfo{journal}{Coastal Engineering} \bibinfo{volume}{80}, \bibinfo{pages}{16--34}.
+%Type = Article
+\bibitem[{Meng et~al.(2024)Meng, Zhang, Wang and Wang}]{Meng2024}
+\bibinfo{author}{Meng, Z.}, \bibinfo{author}{Zhang, H.}, \bibinfo{author}{Wang, P.}, \bibinfo{author}{Wang, W.J.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Velocity profile in steady flow with submerged flexible vegetation based on multi-factor-dependent drag coefficient}.
+\newblock \bibinfo{journal}{Journal of Hydrology} \bibinfo{volume}{635}, \bibinfo{pages}{131159}.
+%Type = Article
+\bibitem[{Nepf(2012)}]{nepf2012flow}
+\bibinfo{author}{Nepf, H.M.}, \bibinfo{year}{2012}.
+\newblock \bibinfo{title}{Flow and transport in regions with aquatic vegetation}.
+\newblock \bibinfo{journal}{Annual Review of Fluid Mechanics} \bibinfo{volume}{44}, \bibinfo{pages}{123--151}.
+%Type = Article
+\bibitem[{Qi et~al.(2026)Qi, Li, Wang, Wan, Zhao and Gao}]{QI2026104906}
+\bibinfo{author}{Qi, W.G.}, \bibinfo{author}{Li, B.}, \bibinfo{author}{Wang, S.Y.}, \bibinfo{author}{Wan, Y.}, \bibinfo{author}{Zhao, P.Q.}, \bibinfo{author}{Gao, F.P.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Physics-based unified formulation for predicting clear-water equilibrium scour depth and scour threshold velocity around piles}.
+\newblock \bibinfo{journal}{Coastal Engineering} \bibinfo{volume}{204}, \bibinfo{pages}{104906}.
+%Type = Article
+\bibitem[{Stratigaki et~al.(2011)Stratigaki, Manca, Prinos, Losada, Lara, Sclavo, Amos, Cáceres and Sánchez-Arcilla}]{Stratigaki01122011}
+\bibinfo{author}{Stratigaki, V.}, \bibinfo{author}{Manca, E.}, \bibinfo{author}{Prinos, P.}, \bibinfo{author}{Losada, I.J.}, \bibinfo{author}{Lara, J.L.}, \bibinfo{author}{Sclavo, M.}, \bibinfo{author}{Amos, C.L.}, \bibinfo{author}{Cáceres, I.}, \bibinfo{author}{Sánchez-Arcilla, A.}, \bibinfo{year}{2011}.
+\newblock \bibinfo{title}{Large-scale experiments on wave propagation over posidonia oceanica}.
+\newblock \bibinfo{journal}{Journal of Hydraulic Research} \bibinfo{volume}{49}, \bibinfo{pages}{31--43}.
+%Type = Article
+\bibitem[{Tanino and Nepf(2008)}]{Tanino200834}
+\bibinfo{author}{Tanino, Y.}, \bibinfo{author}{Nepf, H.}, \bibinfo{year}{2008}.
+\newblock \bibinfo{title}{Laboratory investigation of mean drag in a random array of rigid, emergent cylinders}.
+\newblock \bibinfo{journal}{Journal of Hydraulic Engineering} \bibinfo{volume}{134}, \bibinfo{pages}{34--41}.
+%Type = Article
+\bibitem[{Waycott et~al.(2005)Waycott, Longstaff and Mellors}]{WAYCOTT2005343}
+\bibinfo{author}{Waycott, M.}, \bibinfo{author}{Longstaff, B.J.}, \bibinfo{author}{Mellors, J.}, \bibinfo{year}{2005}.
+\newblock \bibinfo{title}{Seagrass population dynamics and water quality in the great barrier reef region: A review and future research directions}.
+\newblock \bibinfo{journal}{Marine Pollution Bulletin} \bibinfo{volume}{51}, \bibinfo{pages}{343--350}.
+%Type = Article
+\bibitem[{West and Apelt(1982)}]{West_Apelt_1982}
+\bibinfo{author}{West, G.S.}, \bibinfo{author}{Apelt, C.J.}, \bibinfo{year}{1982}.
+\newblock \bibinfo{title}{The effects of tunnel blockage and aspect ratio on the mean flow past a circular cylinder with reynolds numbers between $10^4$ and $10^5$}.
+\newblock \bibinfo{journal}{Journal of Fluid Mechanics} \bibinfo{volume}{114}, \bibinfo{pages}{361–377}.
+%Type = Article
+\bibitem[{Whitfield(2017)}]{Whitfield2017}
+\bibinfo{author}{Whitfield, A.}, \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{The role of seagrass meadows, mangrove forests, salt marshes and reed beds as nursery areas and food sources for fishes in estuaries}.
+\newblock \bibinfo{journal}{Reviews in Fish Biology and Fisheries} \bibinfo{volume}{27}, \bibinfo{pages}{75--110}.
+%Type = Article
+\bibitem[{Yang(2024)}]{YANG2024100429}
+\bibinfo{author}{Yang, J.Q.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Solute flow and particle transport in aquatic ecosystems: A review on the effect of emergent and rigid vegetation}.
+\newblock \bibinfo{journal}{Environmental Science and Ecotechnology} \bibinfo{volume}{21}, \bibinfo{pages}{100429}.
+%Type = Article
+\bibitem[{Yang et~al.(2026)Yang, Tian, Wang, Zhang, Shui, Song and Qi}]{yang2026explainable}
+\bibinfo{author}{Yang, L.J.}, \bibinfo{author}{Tian, X.}, \bibinfo{author}{Wang, S.Y.}, \bibinfo{author}{Zhang, J.}, \bibinfo{author}{Shui, Q.}, \bibinfo{author}{Song, Q.K.}, \bibinfo{author}{Qi, W.G.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{An explainable machine learning framework for bedload transport prediction in vegetated and bare channels}.
+\newblock \bibinfo{journal}{Engineering Applications of Computational Fluid Mechanics} \bibinfo{volume}{20}, \bibinfo{pages}{2679822}.
+%Type = Article
+\bibitem[{Zhang et~al.(2021)Zhang, Lin and Nepf}]{ZHANG2021}
+\bibinfo{author}{Zhang, X.}, \bibinfo{author}{Lin, P.}, \bibinfo{author}{Nepf, H.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{A simple-wave damping model for flexible marsh plants}.
+\newblock \bibinfo{journal}{Limnology and Oceanography} \bibinfo{volume}{66}, \bibinfo{pages}{4182--4196}.
+%Type = Article
+\bibitem[{Zhang et~al.(2022)Zhang, Lin and Nepf}]{ZHANG2022104124}
+\bibinfo{author}{Zhang, X.}, \bibinfo{author}{Lin, P.}, \bibinfo{author}{Nepf, H.}, \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{A wave damping model for flexible marsh plants with leaves considering linear to weakly nonlinear wave conditions}.
+\newblock \bibinfo{journal}{Coastal Engineering} \bibinfo{volume}{175}, \bibinfo{pages}{104124}.
+%Type = Article
+\bibitem[{Zhang and Nepf(2020)}]{Zhang2020}
+\bibinfo{author}{Zhang, X.}, \bibinfo{author}{Nepf, H.}, \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{Flow-induced reconfiguration of aquatic plants, including the impact of leaf sheltering}.
+\newblock \bibinfo{journal}{Limnology and Oceanography} \bibinfo{volume}{65}, \bibinfo{pages}{2697--2712}.
+%Type = Article
+\bibitem[{Zhang and Nepf(2021)}]{ZHANG2021103192}
+\bibinfo{author}{Zhang, X.}, \bibinfo{author}{Nepf, H.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Wave-induced reconfiguration of and drag on marsh plants}.
+\newblock \bibinfo{journal}{Journal of Fluids and Structures} \bibinfo{volume}{100}, \bibinfo{pages}{103192}.
+%Type = Article
+\bibitem[{Zhang and Nepf(2022)}]{zhang2022reconfiguration}
+\bibinfo{author}{Zhang, X.}, \bibinfo{author}{Nepf, H.}, \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{Reconfiguration of and drag on marsh plants in combined waves and current}.
+\newblock \bibinfo{journal}{Journal of Fluids and Structures} \bibinfo{volume}{110}, \bibinfo{pages}{103539}.
+%Type = Article
+\bibitem[{Zhang et~al.(2024)Zhang, Zhao and Nepf}]{Zhang_Zhao_Nepf_2024}
+\bibinfo{author}{Zhang, X.}, \bibinfo{author}{Zhao, C.}, \bibinfo{author}{Nepf, H.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{A simple prediction of time-mean and wave orbital velocities in submerged canopy}.
+\newblock \bibinfo{journal}{Journal of Fluid Mechanics} \bibinfo{volume}{982}, \bibinfo{pages}{A3}.
+%Type = Article
+\bibitem[{Zhang et~al.(2020)Zhang, Wang, Cheng, Wang, Zeng and Wang}]{Zhang2020103192}
+\bibinfo{author}{Zhang, Y.}, \bibinfo{author}{Wang, P.}, \bibinfo{author}{Cheng, J.}, \bibinfo{author}{Wang, W.J.}, \bibinfo{author}{Zeng, L.}, \bibinfo{author}{Wang, B.}, \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{Drag coefficient of emergent flexible vegetation in steady nonuniform flow}.
+\newblock \bibinfo{journal}{Water Resources Research} \bibinfo{volume}{56}, \bibinfo{pages}{e2020WR027613}.
+
+\end{thebibliography}

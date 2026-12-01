@@ -1,0 +1,623 @@
+{
+  "canvas_mm": [
+    183.462,
+    90.0
+  ],
+  "minimum_base_font_pt": 8.5,
+  "minimum_math_character_font_pt": 8.049999999999999,
+  "math_sizing": "Standard STIX/mathtext subscript scaling; no shrink-factor override.",
+  "combining_accents_excluded_from_character_size_check": 4,
+  "english_word_count": 68,
+  "minimum_connector_to_text_distance_mm": 1.0715277777777672,
+  "closest_connector_label_pairs": [
+    {
+      "connector": "physical_input_bypass",
+      "label": "gain_bypass_label",
+      "distance_mm": 1.0715277777777672
+    },
+    {
+      "connector": "physical_input_bypass",
+      "label": "assembly_bypass_label",
+      "distance_mm": 1.565416666666657
+    },
+    {
+      "connector": "physical_input_bypass",
+      "label": "physical_symbols",
+      "distance_mm": 1.5715277777777672
+    },
+    {
+      "connector": "frozen_prediction_to_calibration",
+      "label": "frozen_prediction_label",
+      "distance_mm": 1.6609090909090867
+    },
+    {
+      "connector": "fit_and_select_rbf",
+      "label": "teacher_selection_2",
+      "distance_mm": 1.7654166666666633
+    },
+    {
+      "connector": "fit_gain_select_blend",
+      "label": "blend_selection",
+      "distance_mm": 1.7654166666666633
+    },
+    {
+      "connector": "fit_and_select_rbf",
+      "label": "rbf_heading",
+      "distance_mm": 1.8479166666666664
+    },
+    {
+      "connector": "fit_gain_select_blend",
+      "label": "correction_heading",
+      "distance_mm": 1.8479166666666664
+    },
+    {
+      "connector": "frozen_prediction_to_calibration",
+      "label": "prediction",
+      "distance_mm": 2.0404545454545655
+    },
+    {
+      "connector": "geometry_to_assembly",
+      "label": "assembly",
+      "distance_mm": 2.0827272727272685
+    },
+    {
+      "connector": "stiffness_geometry_to_gain",
+      "label": "prediction",
+      "distance_mm": 3.043645833333329
+    },
+    {
+      "connector": "assembly_to_correction",
+      "label": "prediction",
+      "distance_mm": 3.64045454545456
+    }
+  ],
+  "connector_text_clearance_threshold_mm": 0.4,
+  "warnings": [],
+  "text_items": [
+    {
+      "name": "solver_labels",
+      "text": "Source + synthetic solver labels",
+      "font_size_pt": 9.2,
+      "bbox_mm": [
+        40.9178125,
+        4.177222222222227,
+        86.08218749999999,
+        7.422777777777782
+      ],
+      "region": null
+    },
+    {
+      "name": "teacher_selection_1",
+      "text": "Fit responses; source OOF MATLAB",
+      "font_size_pt": 8.7,
+      "bbox_mm": [
+        40.044687499999995,
+        9.265416666666667,
+        86.95531249999999,
+        12.334583333333327
+      ],
+      "region": null
+    },
+    {
+      "name": "teacher_selection_2",
+      "text": "error selects teacher",
+      "font_size_pt": 8.7,
+      "bbox_mm": [
+        50.96686789772727,
+        13.865416666666675,
+        76.03313210227272,
+        16.934583333333336
+      ],
+      "region": null
+    },
+    {
+      "name": "gain_labels",
+      "text": "Source MATLAB totals + measurements",
+      "font_size_pt": 9.2,
+      "bbox_mm": [
+        118.90996448863636,
+        4.177222222222227,
+        177.09003551136362,
+        7.422777777777782
+      ],
+      "region": null
+    },
+    {
+      "name": "gain_fit",
+      "text": "Fit 8 unconstrained gain coefficients",
+      "font_size_pt": 8.7,
+      "bbox_mm": [
+        125.23741477272726,
+        9.265416666666667,
+        170.76258522727272,
+        12.334583333333327
+      ],
+      "region": null
+    },
+    {
+      "name": "blend_selection",
+      "text": "Select α on source OOF experiment loss",
+      "font_size_pt": 8.7,
+      "bbox_mm": [
+        122.7217684659091,
+        13.865416666666675,
+        173.2782315340909,
+        16.934583333333336
+      ],
+      "region": null
+    },
+    {
+      "name": "inputs_heading",
+      "text": "Physical inputs",
+      "font_size_pt": 10.5,
+      "bbox_mm": [
+        7.36735085227273,
+        30.647916666666667,
+        31.632649147727275,
+        34.35208333333334
+      ],
+      "region": "inputs"
+    },
+    {
+      "name": "rbf_heading",
+      "text": "Angle-specific RBFs",
+      "font_size_pt": 10.5,
+      "bbox_mm": [
+        47.401306818181816,
+        30.647916666666667,
+        79.59869318181818,
+        34.35208333333334
+      ],
+      "region": "rbf"
+    },
+    {
+      "name": "physics_heading",
+      "text": "Fixed physics",
+      "font_size_pt": 10.5,
+      "bbox_mm": [
+        100.77625710227272,
+        30.647916666666667,
+        122.22374289772728,
+        34.35208333333334
+      ],
+      "region": "physics"
+    },
+    {
+      "name": "correction_heading",
+      "text": "Source correction",
+      "font_size_pt": 10.5,
+      "bbox_mm": [
+        143.61147727272729,
+        30.647916666666667,
+        172.38852272727274,
+        34.35208333333334
+      ],
+      "region": "correction"
+    },
+    {
+      "name": "physical_quantities",
+      "text": "Flow, stiffness, geometry",
+      "font_size_pt": 8.5,
+      "bbox_mm": [
+        4.153565340909093,
+        40.10069444444446,
+        34.84643465909091,
+        43.09930555555556
+      ],
+      "region": "inputs"
+    },
+    {
+      "name": "initial_angles",
+      "text": "Initial leaf angles",
+      "font_size_pt": 8.7,
+      "bbox_mm": [
+        8.64997869318182,
+        45.86541666666667,
+        30.35002130681818,
+        48.93458333333334
+      ],
+      "region": "inputs"
+    },
+    {
+      "name": "physical_symbols",
+      "text": "$U,E,h,\\theta_c,\\ldots$",
+      "font_size_pt": 11.5,
+      "bbox_mm": [
+        8.358636363636366,
+        52.97152777777779,
+        30.64136363636364,
+        57.028472222222234
+      ],
+      "region": "inputs"
+    },
+    {
+      "name": "selected_coordinates",
+      "text": "$\\mathbf{z}=(\\log_{10}Ca/3,\\,\\xi_E)$",
+      "font_size_pt": 11.5,
+      "bbox_mm": [
+        47.451818181818176,
+        39.57152777777778,
+        79.54818181818182,
+        43.62847222222223
+      ],
+      "region": "rbf"
+    },
+    {
+      "name": "decoded_response_names",
+      "text": "Normalized force · tip angle",
+      "font_size_pt": 8.7,
+      "bbox_mm": [
+        45.994204545454544,
+        45.86541666666667,
+        81.00579545454545,
+        48.93458333333334
+      ],
+      "region": "rbf"
+    },
+    {
+      "name": "decoded_responses",
+      "text": "$\\widehat r_c,\\;\\widehat\\theta_{\\mathrm{tip},c}$",
+      "font_size_pt": 11.5,
+      "bbox_mm": [
+        56.57272727272727,
+        52.34454545454547,
+        70.42727272727272,
+        57.65545454545455
+      ],
+      "region": "rbf"
+    },
+    {
+      "name": "scale_and_shielding",
+      "text": "Force scale · shielding",
+      "font_size_pt": 8.7,
+      "bbox_mm": [
+        97.48219460227273,
+        40.06541666666667,
+        125.51780539772727,
+        43.134583333333346
+      ],
+      "region": "physics"
+    },
+    {
+      "name": "stem_drag",
+      "text": "Rigid-stem drag",
+      "font_size_pt": 8.7,
+      "bbox_mm": [
+        101.41306107954546,
+        45.86541666666667,
+        121.58693892045454,
+        48.93458333333334
+      ],
+      "region": "physics"
+    },
+    {
+      "name": "assembly",
+      "text": "$A=F_{\\mathrm{stem}}+\\sum_c S_cQ\\widehat r_c$",
+      "font_size_pt": 11.5,
+      "bbox_mm": [
+        95.45181818181818,
+        51.88272727272728,
+        127.54818181818182,
+        58.117272727272734
+      ],
+      "region": "physics"
+    },
+    {
+      "name": "source_gain",
+      "text": "Stiffness-dependent gain",
+      "font_size_pt": 8.7,
+      "bbox_mm": [
+        142.73654829545455,
+        40.06541666666667,
+        173.26345170454545,
+        43.134583333333346
+      ],
+      "region": "correction"
+    },
+    {
+      "name": "total_force",
+      "text": "Total force",
+      "font_size_pt": 8.7,
+      "bbox_mm": [
+        151.0546875,
+        45.86541666666667,
+        164.9453125,
+        48.93458333333334
+      ],
+      "region": "correction"
+    },
+    {
+      "name": "prediction",
+      "text": "$p=[1-\\alpha+\\alpha G_g]A$",
+      "font_size_pt": 11.5,
+      "bbox_mm": [
+        142.24045454545455,
+        52.84364583333335,
+        173.75954545454545,
+        57.156354166666674
+      ],
+      "region": "correction"
+    },
+    {
+      "name": "assembly_bypass_label",
+      "text": "Scale and geometry",
+      "font_size_pt": 8.7,
+      "bbox_mm": [
+        54.70769886363637,
+        59.865416666666675,
+        79.29230113636363,
+        62.93458333333334
+      ],
+      "region": null
+    },
+    {
+      "name": "gain_bypass_label",
+      "text": "$\\xi_E,\\,g$",
+      "font_size_pt": 11.5,
+      "bbox_mm": [
+        131.34363636363636,
+        59.371527777777786,
+        139.65636363636364,
+        63.42847222222223
+      ],
+      "region": null
+    },
+    {
+      "name": "optional_calibration",
+      "text": "Optional target calibration",
+      "font_size_pt": 10.0,
+      "bbox_mm": [
+        4.0,
+        73.63611111111112,
+        45.78552556818182,
+        77.1638888888889
+      ],
+      "region": null
+    },
+    {
+      "name": "frozen_source_model",
+      "text": "Source model frozen",
+      "font_size_pt": 8.7,
+      "bbox_mm": [
+        4.0,
+        80.66541666666669,
+        30.06927556818182,
+        83.73458333333335
+      ],
+      "region": null
+    },
+    {
+      "name": "target_anchors",
+      "text": "8 target measurements",
+      "font_size_pt": 9.2,
+      "bbox_mm": [
+        65.27413352272727,
+        73.77722222222224,
+        94.72586647727273,
+        77.02277777777779
+      ],
+      "region": null
+    },
+    {
+      "name": "anchor_allocation",
+      "text": "2 per geometry",
+      "font_size_pt": 8.7,
+      "bbox_mm": [
+        70.65178977272727,
+        80.66541666666669,
+        89.34821022727273,
+        83.73458333333335
+      ],
+      "region": null
+    },
+    {
+      "name": "target_gains",
+      "text": "4 nonnegative gains",
+      "font_size_pt": 9.2,
+      "bbox_mm": [
+        131.47077414772727,
+        73.77722222222224,
+        157.52922585227273,
+        77.02277777777779
+      ],
+      "region": null
+    },
+    {
+      "name": "calibrated_prediction",
+      "text": "$\\widehat F_{\\mathrm{few}}=\\gamma_g p$",
+      "font_size_pt": 11.5,
+      "bbox_mm": [
+        136.07181818181817,
+        79.66000000000001,
+        152.92818181818183,
+        84.74000000000001
+      ],
+      "region": null
+    },
+    {
+      "name": "frozen_prediction_label",
+      "text": "$p$",
+      "font_size_pt": 11.5,
+      "bbox_mm": [
+        175.7609090909091,
+        68.57152777777779,
+        177.8390909090909,
+        72.62847222222223
+      ],
+      "region": null
+    }
+  ],
+  "connectors": [
+    {
+      "name": "fit_and_select_rbf",
+      "points_mm": [
+        [
+          63.5,
+          18.7
+        ],
+        [
+          63.5,
+          28.8
+        ]
+      ],
+      "role": "fitting_or_selection",
+      "arrow": true
+    },
+    {
+      "name": "fit_gain_select_blend",
+      "points_mm": [
+        [
+          158,
+          18.7
+        ],
+        [
+          158,
+          28.8
+        ]
+      ],
+      "role": "fitting_or_selection",
+      "arrow": true
+    },
+    {
+      "name": "physical_to_rbf",
+      "points_mm": [
+        [
+          35.4,
+          55
+        ],
+        [
+          41.6,
+          55
+        ]
+      ],
+      "role": "inference",
+      "arrow": true
+    },
+    {
+      "name": "responses_to_physics",
+      "points_mm": [
+        [
+          85.4,
+          55
+        ],
+        [
+          90.6,
+          55
+        ]
+      ],
+      "role": "inference",
+      "arrow": true
+    },
+    {
+      "name": "assembly_to_correction",
+      "points_mm": [
+        [
+          132.4,
+          55
+        ],
+        [
+          138.6,
+          55
+        ]
+      ],
+      "role": "inference",
+      "arrow": true
+    },
+    {
+      "name": "physical_input_bypass",
+      "points_mm": [
+        [
+          19.5,
+          58.6
+        ],
+        [
+          19.5,
+          64.5
+        ],
+        [
+          148,
+          64.5
+        ]
+      ],
+      "role": "inference",
+      "arrow": false
+    },
+    {
+      "name": "geometry_to_assembly",
+      "points_mm": [
+        [
+          111.5,
+          64.5
+        ],
+        [
+          111.5,
+          60.2
+        ]
+      ],
+      "role": "inference",
+      "arrow": true
+    },
+    {
+      "name": "stiffness_geometry_to_gain",
+      "points_mm": [
+        [
+          148,
+          64.5
+        ],
+        [
+          148,
+          60.2
+        ]
+      ],
+      "role": "inference",
+      "arrow": true
+    },
+    {
+      "name": "fit_target_gains",
+      "points_mm": [
+        [
+          101,
+          77.7
+        ],
+        [
+          122.5,
+          77.7
+        ]
+      ],
+      "role": "fitting_or_selection",
+      "arrow": true
+    },
+    {
+      "name": "frozen_prediction_to_calibration",
+      "points_mm": [
+        [
+          175.8,
+          55
+        ],
+        [
+          179.5,
+          55
+        ],
+        [
+          179.5,
+          82.2
+        ],
+        [
+          156.8,
+          82.2
+        ]
+      ],
+      "role": "inference",
+      "arrow": true
+    }
+  ],
+  "junctions": [
+    {
+      "at_mm": [
+        111.5,
+        64.5
+      ],
+      "purpose": "Physical-input branch to assembly"
+    }
+  ]
+}

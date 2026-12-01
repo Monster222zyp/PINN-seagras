@@ -1,0 +1,6481 @@
+{
+  "schema_version": 1,
+  "generator": {
+    "path": "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/scripts/build_publication_tables.py",
+    "sha256": "7012b56583be629b12f2232e5d3f68336e48e5fa862cf50de39a15a6f043aa03"
+  },
+  "source_sha256": {
+    "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/regime_comparison_v2/results.json": "455a1c5ae854c661df2aa7c734bb0c962752fed33d7e7e5454aa0e46377d17f5",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/regime_comparison_v2/predictions.csv": "aea462308ca2ab78913bc9c488a391b15a2fd943930455223953c4e778d8b4b9",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/regime_comparison_v2/split_manifest.json": "41b4f93e234fb7b4322724993e4dc0bf01ddae27450c8b415408110b424142fc",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/regime_comparison_v2/six_group_test_metrics.csv": "402dc2c31b9004c1177d4b428951802a916c5168b9e2483c90c0c92f4372d5bb",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/regime_comparison_v2/six_group_test_summary.json": "a27683580f6a6fa99823e6eb2d1819dbb275e8da2e9ec5617a0e308b544f12d0",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/representation_ablation_v2/results.json": "7a61c86b6de599fe5ce35996242fdb2e2c8f32c8fdcf8b13c33865f4f8bf6a85",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/representation_ablation_v2/selection.json": "69b761ead2f9ed74a70845af8a016c0a98d182b47866de0850d71cc4f947893c",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/representation_ablation_v2/predictions.csv": "105950378cc8c665c5deb82a57692a9df1d271990b658157e2e612bab75f45be",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_components_v2/results.json": "80fd28e6faac8952f76b15073c96e8fe167844cb40748015f495fe0a64fa4df8",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_components_v2/predictions.csv": "68fa01a1e03ec2ac13edd84f12c028cc11640be172016c4a2319c4107f0e4365",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/full_228_experimental_with_predictions.csv": "97ea145193369e16b5a616c0a49a73b2e8902a8d9acf6ea9cfa9cf4318d7d65f"
+  },
+  "rules": {
+    "metrics": "R2 = 1 - SSE/SST; RMSE = sqrt(SSE/n); MAE = sum(abs(error))/n. Force errors in N.",
+    "display_rounding": "Python fixed-point formatting to four decimals for metrics, means and SDs; two decimals for alpha; integer counts. No rounding before aggregation or ranking.",
+    "companion_precision": "Unrounded Python float values from saved data or independent standard-library arithmetic; JSON preserves float round-trip precision.",
+    "aggregation": "Arithmetic mean of the five saved per-split metrics; sample SD with ddof=1. Never pool repeated test appearances to calculate a metric.",
+    "n": "Transfer/ablation/correction n counts scored experimental rows; n_per_split counts rows in one conventional partition; synthetic_n counts solver-labeled training samples.",
+    "best": "Extrema of unrounded metrics: higher R2, lower RMSE/MAE. Compare within each transfer block or conventional subset/group pair; ablation compares only 80-synthetic rows separately by stage; robust compares only its three source rules. Bold entire mean/SD cell based on its mean. No significance claim.",
+    "training": "Only results.json normal[*].train supplies training scores; pointwise predictions.csv contains no training rows.",
+    "metadata": "Only original physical-input metadata columns are read from full_228_experimental_with_predictions.csv; its historical predictions and membership flags do not enter any score or split.",
+    "inference_boundary": "No fitting, inference, MATLAB, model selection, or model-code imports. No-anchor inference is MATLAB-free; source/synthetic solver labels were used in training.",
+    "limitations": "Exploratory due to prior target inspection. Splits overlap and share component states with training; sample SD describes partition variation, not independent-experiment uncertainty. Negative calibration, failed candidates and PVC20 exception are retained."
+  },
+  "seeds": [
+    1,
+    7,
+    42,
+    123,
+    200
+  ],
+  "overlap": {
+    "test_appearances": 240,
+    "unique_test_rows": 155,
+    "pairwise_min": 7,
+    "pairwise_max": 14,
+    "pairwise": [
+      {
+        "seeds": [
+          1,
+          7
+        ],
+        "shared_test_rows": 11
+      },
+      {
+        "seeds": [
+          1,
+          42
+        ],
+        "shared_test_rows": 10
+      },
+      {
+        "seeds": [
+          1,
+          123
+        ],
+        "shared_test_rows": 12
+      },
+      {
+        "seeds": [
+          1,
+          200
+        ],
+        "shared_test_rows": 10
+      },
+      {
+        "seeds": [
+          7,
+          42
+        ],
+        "shared_test_rows": 12
+      },
+      {
+        "seeds": [
+          7,
+          123
+        ],
+        "shared_test_rows": 9
+      },
+      {
+        "seeds": [
+          7,
+          200
+        ],
+        "shared_test_rows": 14
+      },
+      {
+        "seeds": [
+          42,
+          123
+        ],
+        "shared_test_rows": 12
+      },
+      {
+        "seeds": [
+          42,
+          200
+        ],
+        "shared_test_rows": 13
+      },
+      {
+        "seeds": [
+          123,
+          200
+        ],
+        "shared_test_rows": 7
+      }
+    ]
+  },
+  "tables": {
+    "dataset": {
+      "experimental_n": 228,
+      "modulus_pa": {
+        "PVC": 12500000.0,
+        "Rguijiao": 3550000.0,
+        "guijiao": 480000.0
+      },
+      "width_mm": [
+        10,
+        20
+      ],
+      "orientation_labels": [
+        0,
+        180
+      ],
+      "velocity_m_per_s": [
+        0.05,
+        0.075,
+        0.1,
+        0.125,
+        0.15,
+        0.175,
+        0.2,
+        0.225,
+        0.25,
+        0.275,
+        0.3,
+        0.3249999999999999,
+        0.35,
+        0.375,
+        0.4,
+        0.425,
+        0.45,
+        0.475,
+        0.5
+      ],
+      "geometry_metadata": {
+        "0": {
+          "width_mm": 20,
+          "orientation_label": 0
+        },
+        "1": {
+          "width_mm": 20,
+          "orientation_label": 180
+        },
+        "2": {
+          "width_mm": 10,
+          "orientation_label": 0
+        },
+        "3": {
+          "width_mm": 10,
+          "orientation_label": 180
+        }
+      },
+      "metadata_source_columns": [
+        "sample_index",
+        "config_index",
+        "config_name",
+        "E",
+        "h",
+        "U"
+      ]
+    },
+    "transfer_matched": [
+      {
+        "block": "common68",
+        "method": "matlab",
+        "n": 68,
+        "metrics": {
+          "r2": 0.9663858266951855,
+          "rmse": 0.10265412970708683,
+          "mae": 0.07812834873997188
+        },
+        "best_metrics": []
+      },
+      {
+        "block": "common68",
+        "method": "no_anchor",
+        "n": 68,
+        "metrics": {
+          "r2": 0.9747593283226513,
+          "rmse": 0.08895403688081491,
+          "mae": 0.06660108954977069
+        },
+        "best_metrics": [
+          "r2",
+          "rmse",
+          "mae"
+        ]
+      },
+      {
+        "block": "common68",
+        "method": "few_anchor",
+        "n": 68,
+        "metrics": {
+          "r2": 0.9676681195282182,
+          "rmse": 0.10067709839727457,
+          "mae": 0.07552409798274068
+        },
+        "best_metrics": []
+      },
+      {
+        "block": "target76",
+        "method": "matlab",
+        "n": 76,
+        "metrics": {
+          "r2": 0.9726962470629564,
+          "rmse": 0.10365347598256912,
+          "mae": 0.07863327755423277
+        },
+        "best_metrics": []
+      },
+      {
+        "block": "target76",
+        "method": "no_anchor",
+        "n": 76,
+        "metrics": {
+          "r2": 0.9776093230674753,
+          "rmse": 0.0938655673928852,
+          "mae": 0.0715061242205294
+        },
+        "best_metrics": [
+          "r2",
+          "rmse",
+          "mae"
+        ]
+      }
+    ],
+    "normal_test": [
+      {
+        "subset": "pooled",
+        "method": "matlab",
+        "n_per_split": 48,
+        "split_count": 5,
+        "per_seed": [
+          {
+            "seed": 1,
+            "n": 48,
+            "r2": 0.9727830905518587,
+            "rmse": 0.13826493476668492,
+            "mae": 0.0939529908327222
+          },
+          {
+            "seed": 7,
+            "n": 48,
+            "r2": 0.9596021243050736,
+            "rmse": 0.1506695277151171,
+            "mae": 0.1108704673589707
+          },
+          {
+            "seed": 42,
+            "n": 48,
+            "r2": 0.9633330355446026,
+            "rmse": 0.15048813706406358,
+            "mae": 0.10197485639303794
+          },
+          {
+            "seed": 123,
+            "n": 48,
+            "r2": 0.966402282611861,
+            "rmse": 0.10887951122268438,
+            "mae": 0.0856451764318259
+          },
+          {
+            "seed": 200,
+            "n": 48,
+            "r2": 0.9693339580129654,
+            "rmse": 0.12178926889020808,
+            "mae": 0.09181907833581919
+          }
+        ],
+        "metrics": {
+          "r2": {
+            "mean": 0.9662908982052724,
+            "sd": 0.0051212749572656915
+          },
+          "rmse": {
+            "mean": 0.1340182759317516,
+            "sd": 0.01835797324904737
+          },
+          "mae": {
+            "mean": 0.0968525138704752,
+            "sd": 0.009773542506632716
+          }
+        },
+        "best_metrics": []
+      },
+      {
+        "subset": "pooled",
+        "method": "modular",
+        "n_per_split": 48,
+        "split_count": 5,
+        "per_seed": [
+          {
+            "seed": 1,
+            "n": 48,
+            "r2": 0.97669026815309,
+            "rmse": 0.12795618631359876,
+            "mae": 0.08701244694380435
+          },
+          {
+            "seed": 7,
+            "n": 48,
+            "r2": 0.9692524002384885,
+            "rmse": 0.13144733100247713,
+            "mae": 0.09469996289672096
+          },
+          {
+            "seed": 42,
+            "n": 48,
+            "r2": 0.9733055391213619,
+            "rmse": 0.1284030572542819,
+            "mae": 0.08656058307203644
+          },
+          {
+            "seed": 123,
+            "n": 48,
+            "r2": 0.9723777976956101,
+            "rmse": 0.09872347347258226,
+            "mae": 0.07698488258458963
+          },
+          {
+            "seed": 200,
+            "n": 48,
+            "r2": 0.9734679533628641,
+            "rmse": 0.11328320731056346,
+            "mae": 0.08310557654391755
+          }
+        ],
+        "metrics": {
+          "r2": {
+            "mean": 0.9730187917142828,
+            "sd": 0.002662718891642984
+          },
+          "rmse": {
+            "mean": 0.1199626510707007,
+            "sd": 0.013808987737592225
+          },
+          "mae": {
+            "mean": 0.08567269040821379,
+            "sd": 0.006444824045530127
+          }
+        },
+        "best_metrics": [
+          "r2",
+          "rmse",
+          "mae"
+        ]
+      },
+      {
+        "subset": "PVC",
+        "method": "matlab",
+        "n_per_split": 16,
+        "split_count": 5,
+        "per_seed": [
+          {
+            "seed": 1,
+            "n": 16,
+            "r2": 0.9706530038118831,
+            "rmse": 0.19694834887285104,
+            "mae": 0.14353825667952463
+          },
+          {
+            "seed": 7,
+            "n": 16,
+            "r2": 0.9552450000905636,
+            "rmse": 0.21008431628709034,
+            "mae": 0.15511955445251305
+          },
+          {
+            "seed": 42,
+            "n": 16,
+            "r2": 0.95439720213428,
+            "rmse": 0.22946489455131427,
+            "mae": 0.16721787258091303
+          },
+          {
+            "seed": 123,
+            "n": 16,
+            "r2": 0.9684438636143109,
+            "rmse": 0.12815063806237914,
+            "mae": 0.10326778157132213
+          },
+          {
+            "seed": 200,
+            "n": 16,
+            "r2": 0.9752056198383529,
+            "rmse": 0.12904048679812652,
+            "mae": 0.09438635219700414
+          }
+        ],
+        "metrics": {
+          "r2": {
+            "mean": 0.9647889378978782,
+            "sd": 0.009425072078448275
+          },
+          "rmse": {
+            "mean": 0.17873773691435227,
+            "sd": 0.047213213689531824
+          },
+          "mae": {
+            "mean": 0.13270596349625538,
+            "sd": 0.03219386070744538
+          }
+        },
+        "best_metrics": []
+      },
+      {
+        "subset": "PVC",
+        "method": "modular",
+        "n_per_split": 16,
+        "split_count": 5,
+        "per_seed": [
+          {
+            "seed": 1,
+            "n": 16,
+            "r2": 0.9739512612543165,
+            "rmse": 0.1855512423197091,
+            "mae": 0.1370226523048526
+          },
+          {
+            "seed": 7,
+            "n": 16,
+            "r2": 0.9622135495051216,
+            "rmse": 0.19303715146926917,
+            "mae": 0.1416628421561209
+          },
+          {
+            "seed": 42,
+            "n": 16,
+            "r2": 0.9662497634415124,
+            "rmse": 0.1974053502893517,
+            "mae": 0.14738561545112228
+          },
+          {
+            "seed": 123,
+            "n": 16,
+            "r2": 0.9654277660347026,
+            "rmse": 0.13413514478391633,
+            "mae": 0.11141442069072653
+          },
+          {
+            "seed": 200,
+            "n": 16,
+            "r2": 0.9680645858313005,
+            "rmse": 0.1464487406034155,
+            "mae": 0.10571887886823728
+          }
+        ],
+        "metrics": {
+          "r2": {
+            "mean": 0.9671813852133907,
+            "sd": 0.004336869721211132
+          },
+          "rmse": {
+            "mean": 0.17131552589313234,
+            "sd": 0.028965070891268225
+          },
+          "mae": {
+            "mean": 0.1286408818942119,
+            "sd": 0.018797338566383326
+          }
+        },
+        "best_metrics": [
+          "r2",
+          "rmse",
+          "mae"
+        ]
+      },
+      {
+        "subset": "Rguijiao",
+        "method": "matlab",
+        "n_per_split": 16,
+        "split_count": 5,
+        "per_seed": [
+          {
+            "seed": 1,
+            "n": 16,
+            "r2": 0.9406519116622405,
+            "rmse": 0.09329710379348805,
+            "mae": 0.06642117857640262
+          },
+          {
+            "seed": 7,
+            "n": 16,
+            "r2": 0.9609748113219987,
+            "rmse": 0.11498773260205991,
+            "mae": 0.09596015668800456
+          },
+          {
+            "seed": 42,
+            "n": 16,
+            "r2": 0.9706729428818401,
+            "rmse": 0.0748123046038677,
+            "mae": 0.05908783490248588
+          },
+          {
+            "seed": 123,
+            "n": 16,
+            "r2": 0.9781062495490027,
+            "rmse": 0.09042581470898998,
+            "mae": 0.06803080297905365
+          },
+          {
+            "seed": 200,
+            "n": 16,
+            "r2": 0.9634702157706899,
+            "rmse": 0.1140469694984044,
+            "mae": 0.09053065365316854
+          }
+        ],
+        "metrics": {
+          "r2": {
+            "mean": 0.9627752262371544,
+            "sd": 0.014058625075796173
+          },
+          "rmse": {
+            "mean": 0.09751398504136201,
+            "sd": 0.017044515024468302
+          },
+          "mae": {
+            "mean": 0.07600612535982305,
+            "sd": 0.016208260334681753
+          }
+        },
+        "best_metrics": []
+      },
+      {
+        "subset": "Rguijiao",
+        "method": "modular",
+        "n_per_split": 16,
+        "split_count": 5,
+        "per_seed": [
+          {
+            "seed": 1,
+            "n": 16,
+            "r2": 0.9556168143993762,
+            "rmse": 0.08068151233235399,
+            "mae": 0.055278182625457625
+          },
+          {
+            "seed": 7,
+            "n": 16,
+            "r2": 0.9737181261866068,
+            "rmse": 0.09436417939048726,
+            "mae": 0.07824566296606146
+          },
+          {
+            "seed": 42,
+            "n": 16,
+            "r2": 0.9749751292154696,
+            "rmse": 0.06910742526841891,
+            "mae": 0.05090989677002751
+          },
+          {
+            "seed": 123,
+            "n": 16,
+            "r2": 0.9841444236007741,
+            "rmse": 0.0769526120257906,
+            "mae": 0.06195774858301599
+          },
+          {
+            "seed": 200,
+            "n": 16,
+            "r2": 0.9756700234446418,
+            "rmse": 0.09307457059560376,
+            "mae": 0.07197191945698611
+          }
+        ],
+        "metrics": {
+          "r2": {
+            "mean": 0.9728249033693738,
+            "sd": 0.010461427850699595
+          },
+          "rmse": {
+            "mean": 0.0828360599225309,
+            "sd": 0.010787227206379089
+          },
+          "mae": {
+            "mean": 0.06367268208030974,
+            "sd": 0.011374823293186972
+          }
+        },
+        "best_metrics": [
+          "r2",
+          "rmse",
+          "mae"
+        ]
+      },
+      {
+        "subset": "guijiao",
+        "method": "matlab",
+        "n_per_split": 16,
+        "split_count": 5,
+        "per_seed": [
+          {
+            "seed": 1,
+            "n": 16,
+            "r2": 0.9235821708535129,
+            "rmse": 0.09929035631979465,
+            "mae": 0.07189953724223937
+          },
+          {
+            "seed": 7,
+            "n": 16,
+            "r2": 0.9109555919357478,
+            "rmse": 0.10366446424359842,
+            "mae": 0.08153169093639442
+          },
+          {
+            "seed": 42,
+            "n": 16,
+            "r2": 0.9420113920371327,
+            "rmse": 0.09843281688263066,
+            "mae": 0.07961886169571483
+          },
+          {
+            "seed": 123,
+            "n": 16,
+            "r2": 0.9325897576682233,
+            "rmse": 0.1047130836652826,
+            "mae": 0.08563694474510189
+          },
+          {
+            "seed": 200,
+            "n": 16,
+            "r2": 0.9248513558004603,
+            "rmse": 0.12181838763325827,
+            "mae": 0.09054022915728485
+          }
+        ],
+        "metrics": {
+          "r2": {
+            "mean": 0.9267980536590154,
+            "sd": 0.01151200056638505
+          },
+          "rmse": {
+            "mean": 0.10558382174891293,
+            "sd": 0.009470319757032239
+          },
+          "mae": {
+            "mean": 0.08184545275534708,
+            "sd": 0.0069633314190804575
+          }
+        },
+        "best_metrics": []
+      },
+      {
+        "subset": "guijiao",
+        "method": "modular",
+        "n_per_split": 16,
+        "split_count": 5,
+        "per_seed": [
+          {
+            "seed": 1,
+            "n": 16,
+            "r2": 0.9365966904568687,
+            "rmse": 0.09044106859794389,
+            "mae": 0.06873650590110285
+          },
+          {
+            "seed": 7,
+            "n": 16,
+            "r2": 0.9530408584956229,
+            "rmse": 0.07528122132122139,
+            "mae": 0.06419138356798056
+          },
+          {
+            "seed": 42,
+            "n": 16,
+            "r2": 0.9657819014918465,
+            "rmse": 0.07561300672931484,
+            "mae": 0.06138623699495954
+          },
+          {
+            "seed": 123,
+            "n": 16,
+            "r2": 0.9672624528529861,
+            "rmse": 0.07297281055078601,
+            "mae": 0.05758247848002638
+          },
+          {
+            "seed": 200,
+            "n": 16,
+            "r2": 0.957517193328868,
+            "rmse": 0.09159228056895288,
+            "mae": 0.07162593130652924
+          }
+        ],
+        "metrics": {
+          "r2": {
+            "mean": 0.9560398193252384,
+            "sd": 0.012349770528589496
+          },
+          "rmse": {
+            "mean": 0.0811800775536438,
+            "sd": 0.00904610331613424
+          },
+          "mae": {
+            "mean": 0.06470450725011971,
+            "sd": 0.00561606248388638
+          }
+        },
+        "best_metrics": [
+          "r2",
+          "rmse",
+          "mae"
+        ]
+      }
+    ],
+    "six_groups": [
+      {
+        "material": "PVC",
+        "width_mm": 20,
+        "method": "matlab",
+        "n_per_split": 8,
+        "split_count": 5,
+        "per_seed": [
+          {
+            "seed": 1,
+            "n": 8,
+            "r2": 0.9636559016457314,
+            "rmse": 0.2428526753310306,
+            "mae": 0.18480118943144686
+          },
+          {
+            "seed": 7,
+            "n": 8,
+            "r2": 0.9533214824494877,
+            "rmse": 0.2600312308791711,
+            "mae": 0.20104623769825297
+          },
+          {
+            "seed": 42,
+            "n": 8,
+            "r2": 0.9590749688880539,
+            "rmse": 0.22790418187306866,
+            "mae": 0.1607775982654658
+          },
+          {
+            "seed": 123,
+            "n": 8,
+            "r2": 0.9685394104562733,
+            "rmse": 0.1572175314674564,
+            "mae": 0.12491380908448785
+          },
+          {
+            "seed": 200,
+            "n": 8,
+            "r2": 0.9754889466174864,
+            "rmse": 0.15440562929326332,
+            "mae": 0.11260971164506457
+          }
+        ],
+        "metrics": {
+          "r2": {
+            "mean": 0.9640161420114065,
+            "sd": 0.008529447682220734
+          },
+          "rmse": {
+            "mean": 0.208482249768798,
+            "sd": 0.04941707012278349
+          },
+          "mae": {
+            "mean": 0.1568297092249436,
+            "sd": 0.0378388814276734
+          }
+        },
+        "best_metrics": [
+          "r2",
+          "rmse",
+          "mae"
+        ]
+      },
+      {
+        "material": "PVC",
+        "width_mm": 20,
+        "method": "modular",
+        "n_per_split": 8,
+        "split_count": 5,
+        "per_seed": [
+          {
+            "seed": 1,
+            "n": 8,
+            "r2": 0.9643572153763246,
+            "rmse": 0.2404981587423136,
+            "mae": 0.19465533224025394
+          },
+          {
+            "seed": 7,
+            "n": 8,
+            "r2": 0.955008958702713,
+            "rmse": 0.2552877682440644,
+            "mae": 0.19887831459093885
+          },
+          {
+            "seed": 42,
+            "n": 8,
+            "r2": 0.9613758568578072,
+            "rmse": 0.22140489280434159,
+            "mae": 0.1625697487815149
+          },
+          {
+            "seed": 123,
+            "n": 8,
+            "r2": 0.9676602766537298,
+            "rmse": 0.1593990375578129,
+            "mae": 0.12950294969291554
+          },
+          {
+            "seed": 200,
+            "n": 8,
+            "r2": 0.9681264606985124,
+            "rmse": 0.1760748338917435,
+            "mae": 0.1336117929755667
+          }
+        ],
+        "metrics": {
+          "r2": {
+            "mean": 0.9633057536578175,
+            "sd": 0.005382099191425169
+          },
+          "rmse": {
+            "mean": 0.2105329382480552,
+            "sd": 0.04129511290317897
+          },
+          "mae": {
+            "mean": 0.163843627656238,
+            "sd": 0.03267896566031694
+          }
+        },
+        "best_metrics": []
+      },
+      {
+        "material": "PVC",
+        "width_mm": 10,
+        "method": "matlab",
+        "n_per_split": 8,
+        "split_count": 5,
+        "per_seed": [
+          {
+            "seed": 1,
+            "n": 8,
+            "r2": 0.974153750524059,
+            "rmse": 0.13638138557752494,
+            "mae": 0.10227532392760239
+          },
+          {
+            "seed": 7,
+            "n": 8,
+            "r2": 0.9496200927509967,
+            "rmse": 0.1437170792463152,
+            "mae": 0.10919287120677312
+          },
+          {
+            "seed": 42,
+            "n": 8,
+            "r2": 0.933272806472656,
+            "rmse": 0.2310150634648286,
+            "mae": 0.17365814689636028
+          },
+          {
+            "seed": 123,
+            "n": 8,
+            "r2": 0.9621239746548381,
+            "rmse": 0.09015442235891237,
+            "mae": 0.08162175405815644
+          },
+          {
+            "seed": 200,
+            "n": 8,
+            "r2": 0.9538777939406848,
+            "rmse": 0.0972717641905721,
+            "mae": 0.07616299274894371
+          }
+        ],
+        "metrics": {
+          "r2": {
+            "mean": 0.954609683668647,
+            "sd": 0.015158571229259716
+          },
+          "rmse": {
+            "mean": 0.13970794296763064,
+            "sd": 0.05617052181789328
+          },
+          "mae": {
+            "mean": 0.10858221776756719,
+            "sd": 0.03890018995371905
+          }
+        },
+        "best_metrics": []
+      },
+      {
+        "material": "PVC",
+        "width_mm": 10,
+        "method": "modular",
+        "n_per_split": 8,
+        "split_count": 5,
+        "per_seed": [
+          {
+            "seed": 1,
+            "n": 8,
+            "r2": 0.9846878586149442,
+            "rmse": 0.10497219962605212,
+            "mae": 0.07938997236945128
+          },
+          {
+            "seed": 7,
+            "n": 8,
+            "r2": 0.9771820344613062,
+            "rmse": 0.09672041707780216,
+            "mae": 0.08444736972130296
+          },
+          {
+            "seed": 42,
+            "n": 8,
+            "r2": 0.9638436336171696,
+            "rmse": 0.1700518100110119,
+            "mae": 0.13220148212072963
+          },
+          {
+            "seed": 123,
+            "n": 8,
+            "r2": 0.950713377679067,
+            "rmse": 0.10284172770839346,
+            "mae": 0.09332589168853751
+          },
+          {
+            "seed": 200,
+            "n": 8,
+            "r2": 0.9420310046538211,
+            "rmse": 0.10905099778841044,
+            "mae": 0.07782596476090788
+          }
+        ],
+        "metrics": {
+          "r2": {
+            "mean": 0.9636915818052616,
+            "sd": 0.017751573573644003
+          },
+          "rmse": {
+            "mean": 0.11672743044233402,
+            "sd": 0.030140072372186837
+          },
+          "mae": {
+            "mean": 0.09343813613218585,
+            "sd": 0.02249741247192943
+          }
+        },
+        "best_metrics": [
+          "r2",
+          "rmse",
+          "mae"
+        ]
+      },
+      {
+        "material": "Rguijiao",
+        "width_mm": 20,
+        "method": "matlab",
+        "n_per_split": 8,
+        "split_count": 5,
+        "per_seed": [
+          {
+            "seed": 1,
+            "n": 8,
+            "r2": 0.9337299638321224,
+            "rmse": 0.11447350879618541,
+            "mae": 0.07827060183081799
+          },
+          {
+            "seed": 7,
+            "n": 8,
+            "r2": 0.9485441760901906,
+            "rmse": 0.1451951484244959,
+            "mae": 0.1279346844229936
+          },
+          {
+            "seed": 42,
+            "n": 8,
+            "r2": 0.9686479828436917,
+            "rmse": 0.09016260484676136,
+            "mae": 0.06914505421204198
+          },
+          {
+            "seed": 123,
+            "n": 8,
+            "r2": 0.9810890078039753,
+            "rmse": 0.099112955595366,
+            "mae": 0.060984315688932776
+          },
+          {
+            "seed": 200,
+            "n": 8,
+            "r2": 0.9647064032698373,
+            "rmse": 0.13148111226124792,
+            "mae": 0.10851623777403788
+          }
+        ],
+        "metrics": {
+          "r2": {
+            "mean": 0.9593435067679634,
+            "sd": 0.018445052683950677
+          },
+          "rmse": {
+            "mean": 0.11608506598481132,
+            "sd": 0.02262221684367411
+          },
+          "mae": {
+            "mean": 0.08897017878576484,
+            "sd": 0.0282444957743087
+          }
+        },
+        "best_metrics": []
+      },
+      {
+        "material": "Rguijiao",
+        "width_mm": 20,
+        "method": "modular",
+        "n_per_split": 8,
+        "split_count": 5,
+        "per_seed": [
+          {
+            "seed": 1,
+            "n": 8,
+            "r2": 0.9476055898265646,
+            "rmse": 0.10178619245153159,
+            "mae": 0.07092949200096353
+          },
+          {
+            "seed": 7,
+            "n": 8,
+            "r2": 0.9702855908900413,
+            "rmse": 0.11033629229866919,
+            "mae": 0.10007000578287245
+          },
+          {
+            "seed": 42,
+            "n": 8,
+            "r2": 0.9755891761681879,
+            "rmse": 0.07955819555609972,
+            "mae": 0.06060651339140959
+          },
+          {
+            "seed": 123,
+            "n": 8,
+            "r2": 0.9893700481809204,
+            "rmse": 0.07430857235000411,
+            "mae": 0.058273959175802297
+          },
+          {
+            "seed": 200,
+            "n": 8,
+            "r2": 0.9825103823818485,
+            "rmse": 0.09255621090310917,
+            "mae": 0.07220737569714426
+          }
+        ],
+        "metrics": {
+          "r2": {
+            "mean": 0.9730721574895126,
+            "sd": 0.015947944499848443
+          },
+          "rmse": {
+            "mean": 0.09170909271188275,
+            "sd": 0.014997170761457672
+          },
+          "mae": {
+            "mean": 0.07241746920963843,
+            "sd": 0.016631735837014654
+          }
+        },
+        "best_metrics": [
+          "r2",
+          "rmse",
+          "mae"
+        ]
+      },
+      {
+        "material": "Rguijiao",
+        "width_mm": 10,
+        "method": "matlab",
+        "n_per_split": 8,
+        "split_count": 5,
+        "per_seed": [
+          {
+            "seed": 1,
+            "n": 8,
+            "r2": 0.9535640619979581,
+            "rmse": 0.06560880227831796,
+            "mae": 0.054571755321987235
+          },
+          {
+            "seed": 7,
+            "n": 8,
+            "r2": 0.9540905519900738,
+            "rmse": 0.07323063683946952,
+            "mae": 0.0639856289530155
+          },
+          {
+            "seed": 42,
+            "n": 8,
+            "r2": 0.974952200023854,
+            "rmse": 0.05535762393320842,
+            "mae": 0.04903061559292979
+          },
+          {
+            "seed": 123,
+            "n": 8,
+            "r2": 0.9528586157643819,
+            "rmse": 0.08081013528462992,
+            "mae": 0.07507729026917448
+          },
+          {
+            "seed": 200,
+            "n": 8,
+            "r2": 0.9486734148472908,
+            "rmse": 0.09341380851932483,
+            "mae": 0.07254506953229922
+          }
+        ],
+        "metrics": {
+          "r2": {
+            "mean": 0.9568277689247117,
+            "sd": 0.010354791274437523
+          },
+          "rmse": {
+            "mean": 0.07368420137099013,
+            "sd": 0.014502737364394136
+          },
+          "mae": {
+            "mean": 0.06304207193388126,
+            "sd": 0.01122620723889184
+          }
+        },
+        "best_metrics": []
+      },
+      {
+        "material": "Rguijiao",
+        "width_mm": 10,
+        "method": "modular",
+        "n_per_split": 8,
+        "split_count": 5,
+        "per_seed": [
+          {
+            "seed": 1,
+            "n": 8,
+            "r2": 0.9713199190743775,
+            "rmse": 0.05156145741434539,
+            "mae": 0.039626873249951726
+          },
+          {
+            "seed": 7,
+            "n": 8,
+            "r2": 0.9517588087998663,
+            "rmse": 0.07506729851182042,
+            "mae": 0.056421320149250484
+          },
+          {
+            "seed": 42,
+            "n": 8,
+            "r2": 0.9736632238957137,
+            "rmse": 0.05676412576898907,
+            "mae": 0.041213280148645434
+          },
+          {
+            "seed": 123,
+            "n": 8,
+            "r2": 0.9543647145069359,
+            "rmse": 0.07950877354410582,
+            "mae": 0.06564153799022969
+          },
+          {
+            "seed": 200,
+            "n": 8,
+            "r2": 0.9484795487183122,
+            "rmse": 0.09359005933522656,
+            "mae": 0.07173646321682797
+          }
+        ],
+        "metrics": {
+          "r2": {
+            "mean": 0.959917242999041,
+            "sd": 0.011695987390853979
+          },
+          "rmse": {
+            "mean": 0.07129834291489745,
+            "sd": 0.01717065036391538
+          },
+          "mae": {
+            "mean": 0.05492789495098106,
+            "sd": 0.014333111642406166
+          }
+        },
+        "best_metrics": [
+          "r2",
+          "rmse",
+          "mae"
+        ]
+      },
+      {
+        "material": "guijiao",
+        "width_mm": 20,
+        "method": "matlab",
+        "n_per_split": 8,
+        "split_count": 5,
+        "per_seed": [
+          {
+            "seed": 1,
+            "n": 8,
+            "r2": 0.8497740524044886,
+            "rmse": 0.1368369181217238,
+            "mae": 0.11731501613384956
+          },
+          {
+            "seed": 7,
+            "n": 8,
+            "r2": 0.9100905080424639,
+            "rmse": 0.1154885980306079,
+            "mae": 0.09580261592064994
+          },
+          {
+            "seed": 42,
+            "n": 8,
+            "r2": 0.9422825375607539,
+            "rmse": 0.11497224407420616,
+            "mae": 0.10514501453631209
+          },
+          {
+            "seed": 123,
+            "n": 8,
+            "r2": 0.9438929870338115,
+            "rmse": 0.11077250829582237,
+            "mae": 0.09283386662217011
+          },
+          {
+            "seed": 200,
+            "n": 8,
+            "r2": 0.921559050718137,
+            "rmse": 0.1440043985324636,
+            "mae": 0.1139787276449919
+          }
+        ],
+        "metrics": {
+          "r2": {
+            "mean": 0.9135198271519309,
+            "sd": 0.038372306076537
+          },
+          "rmse": {
+            "mean": 0.12441493341096477,
+            "sd": 0.014941657004463763
+          },
+          "mae": {
+            "mean": 0.10501504817159472,
+            "sd": 0.010780813336067755
+          }
+        },
+        "best_metrics": []
+      },
+      {
+        "material": "guijiao",
+        "width_mm": 20,
+        "method": "modular",
+        "n_per_split": 8,
+        "split_count": 5,
+        "per_seed": [
+          {
+            "seed": 1,
+            "n": 8,
+            "r2": 0.8869195567147973,
+            "rmse": 0.11872018355447994,
+            "mae": 0.09589301170050941
+          },
+          {
+            "seed": 7,
+            "n": 8,
+            "r2": 0.9531540935841137,
+            "rmse": 0.0833627745389777,
+            "mae": 0.06868819928000594
+          },
+          {
+            "seed": 42,
+            "n": 8,
+            "r2": 0.9746683671504337,
+            "rmse": 0.07616772534232699,
+            "mae": 0.06940838370022182
+          },
+          {
+            "seed": 123,
+            "n": 8,
+            "r2": 0.9782069110141536,
+            "rmse": 0.06903714321376532,
+            "mae": 0.06130430595411006
+          },
+          {
+            "seed": 200,
+            "n": 8,
+            "r2": 0.9655743817512037,
+            "rmse": 0.09539930513383484,
+            "mae": 0.06614614744583344
+          }
+        ],
+        "metrics": {
+          "r2": {
+            "mean": 0.9517046620429405,
+            "sd": 0.037487600622582586
+          },
+          "rmse": {
+            "mean": 0.08853742635667697,
+            "sd": 0.019481605296320488
+          },
+          "mae": {
+            "mean": 0.07228800961613613,
+            "sd": 0.013572133402022528
+          }
+        },
+        "best_metrics": [
+          "r2",
+          "rmse",
+          "mae"
+        ]
+      },
+      {
+        "material": "guijiao",
+        "width_mm": 10,
+        "method": "matlab",
+        "n_per_split": 8,
+        "split_count": 5,
+        "per_seed": [
+          {
+            "seed": 1,
+            "n": 8,
+            "r2": 0.9604334721238506,
+            "rmse": 0.03150884883921061,
+            "mae": 0.026484058350629173
+          },
+          {
+            "seed": 7,
+            "n": 8,
+            "r2": 0.8610449970479377,
+            "rmse": 0.0903051826793416,
+            "mae": 0.06726076595213892
+          },
+          {
+            "seed": 42,
+            "n": 8,
+            "r2": 0.9266362814131601,
+            "rmse": 0.07848198501210428,
+            "mae": 0.054092708855117584
+          },
+          {
+            "seed": 123,
+            "n": 8,
+            "r2": 0.8947715610320708,
+            "rmse": 0.09828077730277122,
+            "mae": 0.07844002286803368
+          },
+          {
+            "seed": 200,
+            "n": 8,
+            "r2": 0.9092945976612423,
+            "rmse": 0.09456306009450484,
+            "mae": 0.0671017306695778
+          }
+        ],
+        "metrics": {
+          "r2": {
+            "mean": 0.9104361818556523,
+            "sd": 0.03690645254073116
+          },
+          "rmse": {
+            "mean": 0.0786279707855865,
+            "sd": 0.02737129024059817
+          },
+          "mae": {
+            "mean": 0.058675857339099434,
+            "sd": 0.019953918214669762
+          }
+        },
+        "best_metrics": []
+      },
+      {
+        "material": "guijiao",
+        "width_mm": 10,
+        "method": "modular",
+        "n_per_split": 8,
+        "split_count": 5,
+        "per_seed": [
+          {
+            "seed": 1,
+            "n": 8,
+            "r2": 0.9097448538001462,
+            "rmse": 0.047588778037123136,
+            "mae": 0.04158000010169628
+          },
+          {
+            "seed": 7,
+            "n": 8,
+            "r2": 0.9252802332238411,
+            "rmse": 0.06622063415879531,
+            "mae": 0.059694567855955165
+          },
+          {
+            "seed": 42,
+            "n": 8,
+            "r2": 0.9329048320989691,
+            "rmse": 0.07505418835395303,
+            "mae": 0.05336409028969728
+          },
+          {
+            "seed": 123,
+            "n": 8,
+            "r2": 0.9358991438501915,
+            "rmse": 0.07670681205892908,
+            "mae": 0.0538606510059427
+          },
+          {
+            "seed": 200,
+            "n": 8,
+            "r2": 0.9221252598234209,
+            "rmse": 0.08761999942721435,
+            "mae": 0.07710571516722502
+          }
+        ],
+        "metrics": {
+          "r2": {
+            "mean": 0.9251908645593139,
+            "sd": 0.01027323839037068
+          },
+          "rmse": {
+            "mean": 0.07063808240720298,
+            "sd": 0.014962463516790562
+          },
+          "mae": {
+            "mean": 0.05712100488410329,
+            "sd": 0.012964171934582762
+          }
+        },
+        "best_metrics": [
+          "r2",
+          "rmse",
+          "mae"
+        ]
+      }
+    ],
+    "representation_ablation": [
+      {
+        "key": "normalized_components",
+        "representation": "Normalized components",
+        "n": 76,
+        "synthetic_n": 80,
+        "alpha": 0.91,
+        "valid_specifications": 48,
+        "attempted_specifications": 48,
+        "failed_specifications": 0,
+        "failed_candidate_ids": [],
+        "saved_selected_specification": {
+          "kernel": "cubic",
+          "smoothing": 0.0,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "teacher": {
+          "metrics": {
+            "r2": 0.9716268589886661,
+            "rmse": 0.10566384400074241,
+            "mae": 0.07956808191131508
+          },
+          "best_metrics": [
+            "r2",
+            "rmse"
+          ]
+        },
+        "corrected": {
+          "metrics": {
+            "r2": 0.9776093230674766,
+            "rmse": 0.09386556739288238,
+            "mae": 0.0715061242205253
+          },
+          "best_metrics": [
+            "r2",
+            "rmse"
+          ]
+        }
+      },
+      {
+        "key": "raw_components",
+        "representation": "Dimensional components",
+        "n": 76,
+        "synthetic_n": 80,
+        "alpha": 0.91,
+        "valid_specifications": 48,
+        "attempted_specifications": 48,
+        "failed_specifications": 0,
+        "failed_candidate_ids": [],
+        "saved_selected_specification": {
+          "kernel": "cubic",
+          "smoothing": 0.0,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "teacher": {
+          "metrics": {
+            "r2": 0.9670769814954665,
+            "rmse": 0.11382103249940673,
+            "mae": 0.08789764937975302
+          },
+          "best_metrics": []
+        },
+        "corrected": {
+          "metrics": {
+            "r2": 0.9726028988851936,
+            "rmse": 0.10383051404551115,
+            "mae": 0.0802523580254549
+          },
+          "best_metrics": []
+        }
+      },
+      {
+        "key": "total_force",
+        "representation": "Total force",
+        "n": 76,
+        "synthetic_n": 80,
+        "alpha": 0.91,
+        "valid_specifications": 48,
+        "attempted_specifications": 48,
+        "failed_specifications": 0,
+        "failed_candidate_ids": [],
+        "saved_selected_specification": {
+          "kernel": "cubic",
+          "smoothing": 0.0,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "teacher": {
+          "metrics": {
+            "r2": 0.9527354267777842,
+            "rmse": 0.1363768227511688,
+            "mae": 0.10431115039154022
+          },
+          "best_metrics": []
+        },
+        "corrected": {
+          "metrics": {
+            "r2": 0.9618412409409123,
+            "rmse": 0.12253772673592185,
+            "mae": 0.09313290319747886
+          },
+          "best_metrics": []
+        }
+      },
+      {
+        "key": "normalized_no_synthetic",
+        "representation": "Normalized, no synthetic",
+        "n": 76,
+        "synthetic_n": 0,
+        "alpha": 0.9,
+        "valid_specifications": 16,
+        "attempted_specifications": 48,
+        "failed_specifications": 32,
+        "failed_candidate_ids": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47
+        ],
+        "saved_selected_specification": {
+          "kernel": "linear",
+          "smoothing": 0.0,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "teacher": {
+          "metrics": {
+            "r2": 0.9420012015240139,
+            "rmse": 0.1510713799177742,
+            "mae": 0.12201550116433102
+          },
+          "best_metrics": []
+        },
+        "corrected": {
+          "metrics": {
+            "r2": 0.9372669491822548,
+            "rmse": 0.15711617661295452,
+            "mae": 0.12243002728431178
+          },
+          "best_metrics": []
+        }
+      }
+    ],
+    "robust_correction": {
+      "rows": [
+        {
+          "key": "pooled",
+          "rule": "Pooled",
+          "n": 76,
+          "alpha": 0.9500000000000001,
+          "saved_selected_specification": {
+            "group": "geometry",
+            "basis": "material",
+            "kind": "stem_leaf",
+            "velocity_degree": 0,
+            "ridge": 0.0,
+            "bound": null
+          },
+          "metrics": {
+            "r2": 0.4471121374571534,
+            "rmse": 0.46643510162642265,
+            "mae": 0.33978482928128784
+          },
+          "best_metrics": []
+        },
+        {
+          "key": "worst_curve",
+          "rule": "Worst curve",
+          "n": 76,
+          "alpha": 0.38,
+          "saved_selected_specification": {
+            "group": "width",
+            "basis": "material",
+            "kind": "stem_leaf",
+            "velocity_degree": 0,
+            "ridge": 0.0,
+            "bound": null
+          },
+          "metrics": {
+            "r2": 0.9410243155676433,
+            "rmse": 0.1523383308211429,
+            "mae": 0.1115543682773966
+          },
+          "best_metrics": [
+            "r2",
+            "rmse"
+          ]
+        },
+        {
+          "key": "balanced",
+          "rule": "Balanced",
+          "n": 76,
+          "alpha": 0.92,
+          "saved_selected_specification": {
+            "group": "geometry",
+            "basis": "material",
+            "kind": "stem_leaf",
+            "velocity_degree": 0,
+            "ridge": 0.0,
+            "bound": null
+          },
+          "metrics": {
+            "r2": 0.4812032417773726,
+            "rmse": 0.4518261104939669,
+            "mae": 0.32936537766663915
+          },
+          "best_metrics": []
+        }
+      ],
+      "main_reference": {
+        "n": 76,
+        "r2": 0.9776093230674753,
+        "rmse": 0.0938655673928852,
+        "mae": 0.0715061242205294
+      },
+      "configuration_rule_count": 702,
+      "curve_improvement_histogram": {
+        "0": 34,
+        "1": 287,
+        "2": 335,
+        "3": 46,
+        "4": 0
+      },
+      "candidate_curve_counts": [
+        {
+          "id": 0,
+          "source_rule": "pooled",
+          "alpha": 0.98,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 0,
+          "source_rule": "worst_curve",
+          "alpha": 0.06,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 0,
+          "source_rule": "balanced",
+          "alpha": 0.54,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 1,
+          "source_rule": "pooled",
+          "alpha": 0.99,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 1,
+          "source_rule": "worst_curve",
+          "alpha": 0.06,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 1,
+          "source_rule": "balanced",
+          "alpha": 0.55,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 2,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 2,
+          "source_rule": "worst_curve",
+          "alpha": 0.07,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 2,
+          "source_rule": "balanced",
+          "alpha": 0.6,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 3,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 3,
+          "source_rule": "worst_curve",
+          "alpha": 0.12,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 3,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 4,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 4,
+          "source_rule": "worst_curve",
+          "alpha": 0.68,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 4,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 5,
+          "source_rule": "pooled",
+          "alpha": 0.9500000000000001,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 5,
+          "source_rule": "worst_curve",
+          "alpha": 0.16,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 5,
+          "source_rule": "balanced",
+          "alpha": 0.85,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 6,
+          "source_rule": "pooled",
+          "alpha": 0.96,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 6,
+          "source_rule": "worst_curve",
+          "alpha": 0.17,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 6,
+          "source_rule": "balanced",
+          "alpha": 0.86,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 7,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 7,
+          "source_rule": "worst_curve",
+          "alpha": 0.18,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 7,
+          "source_rule": "balanced",
+          "alpha": 0.9400000000000001,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 8,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 8,
+          "source_rule": "worst_curve",
+          "alpha": 0.33,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 8,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 9,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 9,
+          "source_rule": "worst_curve",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 9,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 10,
+          "source_rule": "pooled",
+          "alpha": 0.87,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 10,
+          "source_rule": "worst_curve",
+          "alpha": 0.04,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 10,
+          "source_rule": "balanced",
+          "alpha": 0.27,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 11,
+          "source_rule": "pooled",
+          "alpha": 0.88,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 11,
+          "source_rule": "worst_curve",
+          "alpha": 0.04,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 11,
+          "source_rule": "balanced",
+          "alpha": 0.28,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 12,
+          "source_rule": "pooled",
+          "alpha": 0.9500000000000001,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 12,
+          "source_rule": "worst_curve",
+          "alpha": 0.05,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 12,
+          "source_rule": "balanced",
+          "alpha": 0.34,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 13,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 13,
+          "source_rule": "worst_curve",
+          "alpha": 0.07,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 13,
+          "source_rule": "balanced",
+          "alpha": 0.61,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 14,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 14,
+          "source_rule": "worst_curve",
+          "alpha": 0.32,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 14,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 15,
+          "source_rule": "pooled",
+          "alpha": 0.93,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 15,
+          "source_rule": "worst_curve",
+          "alpha": 0.05,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 15,
+          "source_rule": "balanced",
+          "alpha": 0.9500000000000001,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 16,
+          "source_rule": "pooled",
+          "alpha": 0.9400000000000001,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 16,
+          "source_rule": "worst_curve",
+          "alpha": 0.05,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 16,
+          "source_rule": "balanced",
+          "alpha": 0.96,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 17,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 17,
+          "source_rule": "worst_curve",
+          "alpha": 0.06,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 17,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 18,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 18,
+          "source_rule": "worst_curve",
+          "alpha": 0.1,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 18,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 19,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 19,
+          "source_rule": "worst_curve",
+          "alpha": 0.56,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 19,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 20,
+          "source_rule": "pooled",
+          "alpha": 0.9,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 20,
+          "source_rule": "worst_curve",
+          "alpha": 0.06,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 20,
+          "source_rule": "balanced",
+          "alpha": 0.46,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 21,
+          "source_rule": "pooled",
+          "alpha": 0.91,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 21,
+          "source_rule": "worst_curve",
+          "alpha": 0.06,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 21,
+          "source_rule": "balanced",
+          "alpha": 0.47000000000000003,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 22,
+          "source_rule": "pooled",
+          "alpha": 0.99,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 22,
+          "source_rule": "worst_curve",
+          "alpha": 0.07,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 22,
+          "source_rule": "balanced",
+          "alpha": 0.51,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 23,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 23,
+          "source_rule": "worst_curve",
+          "alpha": 0.13,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 23,
+          "source_rule": "balanced",
+          "alpha": 0.92,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 24,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 24,
+          "source_rule": "worst_curve",
+          "alpha": 0.71,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 24,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 25,
+          "source_rule": "pooled",
+          "alpha": 0.89,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 25,
+          "source_rule": "worst_curve",
+          "alpha": 0.06,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 25,
+          "source_rule": "balanced",
+          "alpha": 0.4,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 26,
+          "source_rule": "pooled",
+          "alpha": 0.9,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 26,
+          "source_rule": "worst_curve",
+          "alpha": 0.06,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 26,
+          "source_rule": "balanced",
+          "alpha": 0.4,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 27,
+          "source_rule": "pooled",
+          "alpha": 0.98,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 27,
+          "source_rule": "worst_curve",
+          "alpha": 0.07,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 27,
+          "source_rule": "balanced",
+          "alpha": 0.44,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 28,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 28,
+          "source_rule": "worst_curve",
+          "alpha": 0.13,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 28,
+          "source_rule": "balanced",
+          "alpha": 0.8,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 29,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 29,
+          "source_rule": "worst_curve",
+          "alpha": 0.72,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 29,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 30,
+          "source_rule": "pooled",
+          "alpha": 0.98,
+          "curves_better_than_matlab": 0
+        },
+        {
+          "id": 30,
+          "source_rule": "worst_curve",
+          "alpha": 0.15,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 30,
+          "source_rule": "balanced",
+          "alpha": 0.6900000000000001,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 31,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 0
+        },
+        {
+          "id": 31,
+          "source_rule": "worst_curve",
+          "alpha": 0.17,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 31,
+          "source_rule": "balanced",
+          "alpha": 0.76,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 32,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 32,
+          "source_rule": "worst_curve",
+          "alpha": 0.64,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 32,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 33,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 33,
+          "source_rule": "worst_curve",
+          "alpha": 0.15,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 33,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 34,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 34,
+          "source_rule": "worst_curve",
+          "alpha": 0.43,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 34,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 35,
+          "source_rule": "pooled",
+          "alpha": 0.91,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 35,
+          "source_rule": "worst_curve",
+          "alpha": 0.05,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 35,
+          "source_rule": "balanced",
+          "alpha": 0.9,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 36,
+          "source_rule": "pooled",
+          "alpha": 0.92,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 36,
+          "source_rule": "worst_curve",
+          "alpha": 0.05,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 36,
+          "source_rule": "balanced",
+          "alpha": 0.91,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 37,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 37,
+          "source_rule": "worst_curve",
+          "alpha": 0.05,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 37,
+          "source_rule": "balanced",
+          "alpha": 0.99,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 38,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 38,
+          "source_rule": "worst_curve",
+          "alpha": 0.09,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 38,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 39,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 39,
+          "source_rule": "worst_curve",
+          "alpha": 0.5,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 39,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 40,
+          "source_rule": "pooled",
+          "alpha": 0.97,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 40,
+          "source_rule": "worst_curve",
+          "alpha": 0.04,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 40,
+          "source_rule": "balanced",
+          "alpha": 0.41000000000000003,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 41,
+          "source_rule": "pooled",
+          "alpha": 0.98,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 41,
+          "source_rule": "worst_curve",
+          "alpha": 0.04,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 41,
+          "source_rule": "balanced",
+          "alpha": 0.41000000000000003,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 42,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 42,
+          "source_rule": "worst_curve",
+          "alpha": 0.04,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 42,
+          "source_rule": "balanced",
+          "alpha": 0.45,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 43,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 43,
+          "source_rule": "worst_curve",
+          "alpha": 0.08,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 43,
+          "source_rule": "balanced",
+          "alpha": 0.81,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 44,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 44,
+          "source_rule": "worst_curve",
+          "alpha": 0.46,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 44,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 45,
+          "source_rule": "pooled",
+          "alpha": 0.97,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 45,
+          "source_rule": "worst_curve",
+          "alpha": 0.08,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 45,
+          "source_rule": "balanced",
+          "alpha": 0.66,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 46,
+          "source_rule": "pooled",
+          "alpha": 0.98,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 46,
+          "source_rule": "worst_curve",
+          "alpha": 0.08,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 46,
+          "source_rule": "balanced",
+          "alpha": 0.67,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 47,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 47,
+          "source_rule": "worst_curve",
+          "alpha": 0.09,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 47,
+          "source_rule": "balanced",
+          "alpha": 0.73,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 48,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 48,
+          "source_rule": "worst_curve",
+          "alpha": 0.17,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 48,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 49,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 49,
+          "source_rule": "worst_curve",
+          "alpha": 0.93,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 49,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 50,
+          "source_rule": "pooled",
+          "alpha": 0.92,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 50,
+          "source_rule": "worst_curve",
+          "alpha": 0.04,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 50,
+          "source_rule": "balanced",
+          "alpha": 0.54,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 51,
+          "source_rule": "pooled",
+          "alpha": 0.9500000000000001,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 51,
+          "source_rule": "worst_curve",
+          "alpha": 0.04,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 51,
+          "source_rule": "balanced",
+          "alpha": 0.56,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 52,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 52,
+          "source_rule": "worst_curve",
+          "alpha": 0.06,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 52,
+          "source_rule": "balanced",
+          "alpha": 0.71,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 53,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 53,
+          "source_rule": "worst_curve",
+          "alpha": 0.1,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 53,
+          "source_rule": "balanced",
+          "alpha": 0.86,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 54,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 54,
+          "source_rule": "worst_curve",
+          "alpha": 0.32,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 54,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 55,
+          "source_rule": "pooled",
+          "alpha": 0.93,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 55,
+          "source_rule": "worst_curve",
+          "alpha": 0.06,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 55,
+          "source_rule": "balanced",
+          "alpha": 0.89,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 56,
+          "source_rule": "pooled",
+          "alpha": 0.93,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 56,
+          "source_rule": "worst_curve",
+          "alpha": 0.06,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 56,
+          "source_rule": "balanced",
+          "alpha": 0.9,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 57,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 57,
+          "source_rule": "worst_curve",
+          "alpha": 0.06,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 57,
+          "source_rule": "balanced",
+          "alpha": 0.98,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 58,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 58,
+          "source_rule": "worst_curve",
+          "alpha": 0.11,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 58,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 59,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 59,
+          "source_rule": "worst_curve",
+          "alpha": 0.6,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 59,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 60,
+          "source_rule": "pooled",
+          "alpha": 0.9400000000000001,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 60,
+          "source_rule": "worst_curve",
+          "alpha": 0.07,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 60,
+          "source_rule": "balanced",
+          "alpha": 0.51,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 61,
+          "source_rule": "pooled",
+          "alpha": 0.9500000000000001,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 61,
+          "source_rule": "worst_curve",
+          "alpha": 0.07,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 61,
+          "source_rule": "balanced",
+          "alpha": 0.52,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 62,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 62,
+          "source_rule": "worst_curve",
+          "alpha": 0.07,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 62,
+          "source_rule": "balanced",
+          "alpha": 0.56,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 63,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 63,
+          "source_rule": "worst_curve",
+          "alpha": 0.13,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 63,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 64,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 64,
+          "source_rule": "worst_curve",
+          "alpha": 0.75,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 64,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 65,
+          "source_rule": "pooled",
+          "alpha": 0.9400000000000001,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 65,
+          "source_rule": "worst_curve",
+          "alpha": 0.1,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 65,
+          "source_rule": "balanced",
+          "alpha": 0.54,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 66,
+          "source_rule": "pooled",
+          "alpha": 0.9500000000000001,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 66,
+          "source_rule": "worst_curve",
+          "alpha": 0.1,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 66,
+          "source_rule": "balanced",
+          "alpha": 0.54,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 67,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 67,
+          "source_rule": "worst_curve",
+          "alpha": 0.11,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 67,
+          "source_rule": "balanced",
+          "alpha": 0.59,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 68,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 68,
+          "source_rule": "worst_curve",
+          "alpha": 0.21,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 68,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 69,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 69,
+          "source_rule": "worst_curve",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 69,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 70,
+          "source_rule": "pooled",
+          "alpha": 0.98,
+          "curves_better_than_matlab": 0
+        },
+        {
+          "id": 70,
+          "source_rule": "worst_curve",
+          "alpha": 0.38,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 70,
+          "source_rule": "balanced",
+          "alpha": 0.8,
+          "curves_better_than_matlab": 0
+        },
+        {
+          "id": 71,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 0
+        },
+        {
+          "id": 71,
+          "source_rule": "worst_curve",
+          "alpha": 0.42,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 71,
+          "source_rule": "balanced",
+          "alpha": 0.9400000000000001,
+          "curves_better_than_matlab": 0
+        },
+        {
+          "id": 72,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 72,
+          "source_rule": "worst_curve",
+          "alpha": 0.14,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 72,
+          "source_rule": "balanced",
+          "alpha": 0.85,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 73,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 73,
+          "source_rule": "worst_curve",
+          "alpha": 0.12,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 73,
+          "source_rule": "balanced",
+          "alpha": 0.86,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 74,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 74,
+          "source_rule": "worst_curve",
+          "alpha": 0.43,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 74,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 75,
+          "source_rule": "pooled",
+          "alpha": 0.92,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 75,
+          "source_rule": "worst_curve",
+          "alpha": 0.05,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 75,
+          "source_rule": "balanced",
+          "alpha": 0.9,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 76,
+          "source_rule": "pooled",
+          "alpha": 0.93,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 76,
+          "source_rule": "worst_curve",
+          "alpha": 0.05,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 76,
+          "source_rule": "balanced",
+          "alpha": 0.91,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 77,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 77,
+          "source_rule": "worst_curve",
+          "alpha": 0.06,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 77,
+          "source_rule": "balanced",
+          "alpha": 0.99,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 78,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 78,
+          "source_rule": "worst_curve",
+          "alpha": 0.11,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 78,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 79,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 79,
+          "source_rule": "worst_curve",
+          "alpha": 0.5700000000000001,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 79,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 80,
+          "source_rule": "pooled",
+          "alpha": 0.9,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 80,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 80,
+          "source_rule": "balanced",
+          "alpha": 0.41000000000000003,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 81,
+          "source_rule": "pooled",
+          "alpha": 0.91,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 81,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 81,
+          "source_rule": "balanced",
+          "alpha": 0.41000000000000003,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 82,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 82,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 82,
+          "source_rule": "balanced",
+          "alpha": 0.45,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 83,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 83,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 83,
+          "source_rule": "balanced",
+          "alpha": 0.81,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 84,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 84,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 84,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 85,
+          "source_rule": "pooled",
+          "alpha": 0.89,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 85,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 85,
+          "source_rule": "balanced",
+          "alpha": 0.71,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 86,
+          "source_rule": "pooled",
+          "alpha": 0.9,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 86,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 86,
+          "source_rule": "balanced",
+          "alpha": 0.72,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 87,
+          "source_rule": "pooled",
+          "alpha": 0.98,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 87,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 87,
+          "source_rule": "balanced",
+          "alpha": 0.78,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 88,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 88,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 88,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 89,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 89,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 89,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 90,
+          "source_rule": "pooled",
+          "alpha": 0.92,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 90,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 90,
+          "source_rule": "balanced",
+          "alpha": 0.81,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 91,
+          "source_rule": "pooled",
+          "alpha": 0.9400000000000001,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 91,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 91,
+          "source_rule": "balanced",
+          "alpha": 0.8300000000000001,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 92,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 92,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 92,
+          "source_rule": "balanced",
+          "alpha": 0.86,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 93,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 93,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 93,
+          "source_rule": "balanced",
+          "alpha": 0.86,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 94,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 94,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 94,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 95,
+          "source_rule": "pooled",
+          "alpha": 0.9500000000000001,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 95,
+          "source_rule": "worst_curve",
+          "alpha": 0.06,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 95,
+          "source_rule": "balanced",
+          "alpha": 0.49,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 96,
+          "source_rule": "pooled",
+          "alpha": 0.9400000000000001,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 96,
+          "source_rule": "worst_curve",
+          "alpha": 0.06,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 96,
+          "source_rule": "balanced",
+          "alpha": 0.9,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 97,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 97,
+          "source_rule": "worst_curve",
+          "alpha": 0.06,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 97,
+          "source_rule": "balanced",
+          "alpha": 0.98,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 98,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 98,
+          "source_rule": "worst_curve",
+          "alpha": 0.11,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 98,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 99,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 99,
+          "source_rule": "worst_curve",
+          "alpha": 0.6,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 99,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 100,
+          "source_rule": "pooled",
+          "alpha": 0.91,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 100,
+          "source_rule": "worst_curve",
+          "alpha": 0.06,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 100,
+          "source_rule": "balanced",
+          "alpha": 0.86,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 101,
+          "source_rule": "pooled",
+          "alpha": 0.92,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 101,
+          "source_rule": "worst_curve",
+          "alpha": 0.06,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 101,
+          "source_rule": "balanced",
+          "alpha": 0.87,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 102,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 102,
+          "source_rule": "worst_curve",
+          "alpha": 0.06,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 102,
+          "source_rule": "balanced",
+          "alpha": 0.9500000000000001,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 103,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 103,
+          "source_rule": "worst_curve",
+          "alpha": 0.11,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 103,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 104,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 104,
+          "source_rule": "worst_curve",
+          "alpha": 0.63,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 104,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 105,
+          "source_rule": "pooled",
+          "alpha": 0.91,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 105,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 105,
+          "source_rule": "balanced",
+          "alpha": 0.86,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 106,
+          "source_rule": "pooled",
+          "alpha": 0.92,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 106,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 106,
+          "source_rule": "balanced",
+          "alpha": 0.87,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 107,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 107,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 107,
+          "source_rule": "balanced",
+          "alpha": 0.9500000000000001,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 108,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 108,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 108,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 109,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 109,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 109,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 110,
+          "source_rule": "pooled",
+          "alpha": 0.9500000000000001,
+          "curves_better_than_matlab": 0
+        },
+        {
+          "id": 110,
+          "source_rule": "worst_curve",
+          "alpha": 0.03,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 110,
+          "source_rule": "balanced",
+          "alpha": 0.92,
+          "curves_better_than_matlab": 0
+        },
+        {
+          "id": 111,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 0
+        },
+        {
+          "id": 111,
+          "source_rule": "worst_curve",
+          "alpha": 0.07,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 111,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 0
+        },
+        {
+          "id": 112,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 112,
+          "source_rule": "worst_curve",
+          "alpha": 0.22,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 112,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 113,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 113,
+          "source_rule": "worst_curve",
+          "alpha": 0.46,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 113,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 114,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 114,
+          "source_rule": "worst_curve",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 114,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 115,
+          "source_rule": "pooled",
+          "alpha": 0.92,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 115,
+          "source_rule": "worst_curve",
+          "alpha": 0.05,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 115,
+          "source_rule": "balanced",
+          "alpha": 0.88,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 116,
+          "source_rule": "pooled",
+          "alpha": 0.93,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 116,
+          "source_rule": "worst_curve",
+          "alpha": 0.05,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 116,
+          "source_rule": "balanced",
+          "alpha": 0.91,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 117,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 117,
+          "source_rule": "worst_curve",
+          "alpha": 0.06,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 117,
+          "source_rule": "balanced",
+          "alpha": 0.99,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 118,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 118,
+          "source_rule": "worst_curve",
+          "alpha": 0.11,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 118,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 119,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 119,
+          "source_rule": "worst_curve",
+          "alpha": 0.5700000000000001,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 119,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 120,
+          "source_rule": "pooled",
+          "alpha": 0.92,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 120,
+          "source_rule": "worst_curve",
+          "alpha": 0.02,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 120,
+          "source_rule": "balanced",
+          "alpha": 0.68,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 121,
+          "source_rule": "pooled",
+          "alpha": 0.98,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 121,
+          "source_rule": "worst_curve",
+          "alpha": 0.02,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 121,
+          "source_rule": "balanced",
+          "alpha": 0.71,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 122,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 122,
+          "source_rule": "worst_curve",
+          "alpha": 0.03,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 122,
+          "source_rule": "balanced",
+          "alpha": 0.81,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 123,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 123,
+          "source_rule": "worst_curve",
+          "alpha": 0.06,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 123,
+          "source_rule": "balanced",
+          "alpha": 0.87,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 124,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 124,
+          "source_rule": "worst_curve",
+          "alpha": 0.21,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 124,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 125,
+          "source_rule": "pooled",
+          "alpha": 0.98,
+          "curves_better_than_matlab": 0
+        },
+        {
+          "id": 125,
+          "source_rule": "worst_curve",
+          "alpha": 0.4,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 125,
+          "source_rule": "balanced",
+          "alpha": 0.87,
+          "curves_better_than_matlab": 0
+        },
+        {
+          "id": 126,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 0
+        },
+        {
+          "id": 126,
+          "source_rule": "worst_curve",
+          "alpha": 0.51,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 126,
+          "source_rule": "balanced",
+          "alpha": 0.96,
+          "curves_better_than_matlab": 0
+        },
+        {
+          "id": 127,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 127,
+          "source_rule": "worst_curve",
+          "alpha": 0.91,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 127,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 128,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 128,
+          "source_rule": "worst_curve",
+          "alpha": 0.09,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 128,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 129,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 129,
+          "source_rule": "worst_curve",
+          "alpha": 0.28,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 129,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 130,
+          "source_rule": "pooled",
+          "alpha": 0.91,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 130,
+          "source_rule": "worst_curve",
+          "alpha": 0.06,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 130,
+          "source_rule": "balanced",
+          "alpha": 0.53,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 131,
+          "source_rule": "pooled",
+          "alpha": 0.93,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 131,
+          "source_rule": "worst_curve",
+          "alpha": 0.06,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 131,
+          "source_rule": "balanced",
+          "alpha": 0.51,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 132,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 132,
+          "source_rule": "worst_curve",
+          "alpha": 0.06,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 132,
+          "source_rule": "balanced",
+          "alpha": 0.45,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 133,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 133,
+          "source_rule": "worst_curve",
+          "alpha": 0.08,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 133,
+          "source_rule": "balanced",
+          "alpha": 0.52,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 134,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 134,
+          "source_rule": "worst_curve",
+          "alpha": 0.32,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 134,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 135,
+          "source_rule": "pooled",
+          "alpha": 0.93,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 135,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 135,
+          "source_rule": "balanced",
+          "alpha": 0.32,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 136,
+          "source_rule": "pooled",
+          "alpha": 0.9500000000000001,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 136,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 136,
+          "source_rule": "balanced",
+          "alpha": 0.36,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 137,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 137,
+          "source_rule": "worst_curve",
+          "alpha": 0.03,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 137,
+          "source_rule": "balanced",
+          "alpha": 0.56,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 138,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 138,
+          "source_rule": "worst_curve",
+          "alpha": 0.14,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 138,
+          "source_rule": "balanced",
+          "alpha": 0.97,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 139,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 139,
+          "source_rule": "worst_curve",
+          "alpha": 0.62,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 139,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 140,
+          "source_rule": "pooled",
+          "alpha": 0.88,
+          "curves_better_than_matlab": 0
+        },
+        {
+          "id": 140,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 140,
+          "source_rule": "balanced",
+          "alpha": 0.51,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 141,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 141,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 141,
+          "source_rule": "balanced",
+          "alpha": 0.7000000000000001,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 142,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 142,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 142,
+          "source_rule": "balanced",
+          "alpha": 0.88,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 143,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 143,
+          "source_rule": "worst_curve",
+          "alpha": 0.12,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 143,
+          "source_rule": "balanced",
+          "alpha": 0.9500000000000001,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 144,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 144,
+          "source_rule": "worst_curve",
+          "alpha": 0.24,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 144,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 145,
+          "source_rule": "pooled",
+          "alpha": 0.85,
+          "curves_better_than_matlab": 0
+        },
+        {
+          "id": 145,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 145,
+          "source_rule": "balanced",
+          "alpha": 0.55,
+          "curves_better_than_matlab": 0
+        },
+        {
+          "id": 146,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 0
+        },
+        {
+          "id": 146,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 146,
+          "source_rule": "balanced",
+          "alpha": 0.67,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 147,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 147,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 147,
+          "source_rule": "balanced",
+          "alpha": 0.73,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 148,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 148,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 148,
+          "source_rule": "balanced",
+          "alpha": 0.73,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 149,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 149,
+          "source_rule": "worst_curve",
+          "alpha": 0.34,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 149,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 150,
+          "source_rule": "pooled",
+          "alpha": 0.93,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 150,
+          "source_rule": "worst_curve",
+          "alpha": 0.06,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 150,
+          "source_rule": "balanced",
+          "alpha": 0.51,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 151,
+          "source_rule": "pooled",
+          "alpha": 0.9400000000000001,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 151,
+          "source_rule": "worst_curve",
+          "alpha": 0.06,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 151,
+          "source_rule": "balanced",
+          "alpha": 0.51,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 152,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 152,
+          "source_rule": "worst_curve",
+          "alpha": 0.07,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 152,
+          "source_rule": "balanced",
+          "alpha": 0.56,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 153,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 153,
+          "source_rule": "worst_curve",
+          "alpha": 0.12,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 153,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 154,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 154,
+          "source_rule": "worst_curve",
+          "alpha": 0.67,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 154,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 155,
+          "source_rule": "pooled",
+          "alpha": 0.9500000000000001,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 155,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 155,
+          "source_rule": "balanced",
+          "alpha": 0.58,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 156,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 156,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 156,
+          "source_rule": "balanced",
+          "alpha": 0.63,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 157,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 157,
+          "source_rule": "worst_curve",
+          "alpha": 0.04,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 157,
+          "source_rule": "balanced",
+          "alpha": 0.77,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 158,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 158,
+          "source_rule": "worst_curve",
+          "alpha": 0.08,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 158,
+          "source_rule": "balanced",
+          "alpha": 0.61,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 159,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 159,
+          "source_rule": "worst_curve",
+          "alpha": 0.28,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 159,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 160,
+          "source_rule": "pooled",
+          "alpha": 0.96,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 160,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 160,
+          "source_rule": "balanced",
+          "alpha": 0.59,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 161,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 161,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 161,
+          "source_rule": "balanced",
+          "alpha": 0.65,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 162,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 162,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 162,
+          "source_rule": "balanced",
+          "alpha": 0.6900000000000001,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 163,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 163,
+          "source_rule": "worst_curve",
+          "alpha": 0.1,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 163,
+          "source_rule": "balanced",
+          "alpha": 0.81,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 164,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 164,
+          "source_rule": "worst_curve",
+          "alpha": 0.39,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 164,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 165,
+          "source_rule": "pooled",
+          "alpha": 0.89,
+          "curves_better_than_matlab": 0
+        },
+        {
+          "id": 165,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 165,
+          "source_rule": "balanced",
+          "alpha": 0.5700000000000001,
+          "curves_better_than_matlab": 0
+        },
+        {
+          "id": 166,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 0
+        },
+        {
+          "id": 166,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 166,
+          "source_rule": "balanced",
+          "alpha": 0.64,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 167,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 167,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 167,
+          "source_rule": "balanced",
+          "alpha": 0.6900000000000001,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 168,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 168,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 168,
+          "source_rule": "balanced",
+          "alpha": 0.91,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 169,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 169,
+          "source_rule": "worst_curve",
+          "alpha": 0.41000000000000003,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 169,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 170,
+          "source_rule": "pooled",
+          "alpha": 0.87,
+          "curves_better_than_matlab": 0
+        },
+        {
+          "id": 170,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 170,
+          "source_rule": "balanced",
+          "alpha": 0.58,
+          "curves_better_than_matlab": 0
+        },
+        {
+          "id": 171,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 0
+        },
+        {
+          "id": 171,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 171,
+          "source_rule": "balanced",
+          "alpha": 0.64,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 172,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 172,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 172,
+          "source_rule": "balanced",
+          "alpha": 0.7000000000000001,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 173,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 173,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 173,
+          "source_rule": "balanced",
+          "alpha": 0.93,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 174,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 174,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 174,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 175,
+          "source_rule": "pooled",
+          "alpha": 0.96,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 175,
+          "source_rule": "worst_curve",
+          "alpha": 0.05,
+          "curves_better_than_matlab": 0
+        },
+        {
+          "id": 175,
+          "source_rule": "balanced",
+          "alpha": 0.52,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 176,
+          "source_rule": "pooled",
+          "alpha": 0.97,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 176,
+          "source_rule": "worst_curve",
+          "alpha": 0.05,
+          "curves_better_than_matlab": 0
+        },
+        {
+          "id": 176,
+          "source_rule": "balanced",
+          "alpha": 0.53,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 177,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 177,
+          "source_rule": "worst_curve",
+          "alpha": 0.06,
+          "curves_better_than_matlab": 0
+        },
+        {
+          "id": 177,
+          "source_rule": "balanced",
+          "alpha": 0.58,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 178,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 178,
+          "source_rule": "worst_curve",
+          "alpha": 0.1,
+          "curves_better_than_matlab": 0
+        },
+        {
+          "id": 178,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 179,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 179,
+          "source_rule": "worst_curve",
+          "alpha": 0.58,
+          "curves_better_than_matlab": 0
+        },
+        {
+          "id": 179,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 180,
+          "source_rule": "pooled",
+          "alpha": 0.9400000000000001,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 180,
+          "source_rule": "worst_curve",
+          "alpha": 0.19,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 180,
+          "source_rule": "balanced",
+          "alpha": 0.8300000000000001,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 181,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 181,
+          "source_rule": "worst_curve",
+          "alpha": 0.22,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 181,
+          "source_rule": "balanced",
+          "alpha": 0.86,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 182,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 182,
+          "source_rule": "worst_curve",
+          "alpha": 0.28,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 182,
+          "source_rule": "balanced",
+          "alpha": 0.8200000000000001,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 183,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 183,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 183,
+          "source_rule": "balanced",
+          "alpha": 0.67,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 184,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 184,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 184,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 185,
+          "source_rule": "pooled",
+          "alpha": 0.96,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 185,
+          "source_rule": "worst_curve",
+          "alpha": 0.15,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 185,
+          "source_rule": "balanced",
+          "alpha": 0.75,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 186,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 186,
+          "source_rule": "worst_curve",
+          "alpha": 0.19,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 186,
+          "source_rule": "balanced",
+          "alpha": 0.81,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 187,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 187,
+          "source_rule": "worst_curve",
+          "alpha": 0.36,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 187,
+          "source_rule": "balanced",
+          "alpha": 0.85,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 188,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 188,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 188,
+          "source_rule": "balanced",
+          "alpha": 0.91,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 189,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 189,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 189,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 190,
+          "source_rule": "pooled",
+          "alpha": 0.89,
+          "curves_better_than_matlab": 0
+        },
+        {
+          "id": 190,
+          "source_rule": "worst_curve",
+          "alpha": 0.02,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 190,
+          "source_rule": "balanced",
+          "alpha": 0.8,
+          "curves_better_than_matlab": 0
+        },
+        {
+          "id": 191,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 191,
+          "source_rule": "worst_curve",
+          "alpha": 0.18,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 191,
+          "source_rule": "balanced",
+          "alpha": 0.96,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 192,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 192,
+          "source_rule": "worst_curve",
+          "alpha": 0.29,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 192,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 193,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 193,
+          "source_rule": "worst_curve",
+          "alpha": 0.17,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 193,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 194,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 194,
+          "source_rule": "worst_curve",
+          "alpha": 0.97,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 194,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 195,
+          "source_rule": "pooled",
+          "alpha": 0.88,
+          "curves_better_than_matlab": 0
+        },
+        {
+          "id": 195,
+          "source_rule": "worst_curve",
+          "alpha": 0.03,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 195,
+          "source_rule": "balanced",
+          "alpha": 0.8,
+          "curves_better_than_matlab": 0
+        },
+        {
+          "id": 196,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 196,
+          "source_rule": "worst_curve",
+          "alpha": 0.24,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 196,
+          "source_rule": "balanced",
+          "alpha": 0.98,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 197,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 197,
+          "source_rule": "worst_curve",
+          "alpha": 0.05,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 197,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 198,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 198,
+          "source_rule": "worst_curve",
+          "alpha": 0.09,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 198,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 199,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 199,
+          "source_rule": "worst_curve",
+          "alpha": 0.41000000000000003,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 199,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 200,
+          "source_rule": "pooled",
+          "alpha": 0.91,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 200,
+          "source_rule": "worst_curve",
+          "alpha": 0.21,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 200,
+          "source_rule": "balanced",
+          "alpha": 0.87,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 201,
+          "source_rule": "pooled",
+          "alpha": 0.92,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 201,
+          "source_rule": "worst_curve",
+          "alpha": 0.21,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 201,
+          "source_rule": "balanced",
+          "alpha": 0.88,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 202,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 202,
+          "source_rule": "worst_curve",
+          "alpha": 0.23,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 202,
+          "source_rule": "balanced",
+          "alpha": 0.9500000000000001,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 203,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 203,
+          "source_rule": "worst_curve",
+          "alpha": 0.42,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 203,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 204,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 204,
+          "source_rule": "worst_curve",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 204,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 205,
+          "source_rule": "pooled",
+          "alpha": 0.98,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 205,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 205,
+          "source_rule": "balanced",
+          "alpha": 0.64,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 206,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 206,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 206,
+          "source_rule": "balanced",
+          "alpha": 0.67,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 207,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 207,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 207,
+          "source_rule": "balanced",
+          "alpha": 0.93,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 208,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 208,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 208,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 209,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 209,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 209,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 210,
+          "source_rule": "pooled",
+          "alpha": 0.96,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 210,
+          "source_rule": "worst_curve",
+          "alpha": 0.03,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 210,
+          "source_rule": "balanced",
+          "alpha": 0.91,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 211,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 211,
+          "source_rule": "worst_curve",
+          "alpha": 0.03,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 211,
+          "source_rule": "balanced",
+          "alpha": 0.96,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 212,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 212,
+          "source_rule": "worst_curve",
+          "alpha": 0.06,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 212,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 213,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 213,
+          "source_rule": "worst_curve",
+          "alpha": 0.19,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 213,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 214,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 214,
+          "source_rule": "worst_curve",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 214,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 215,
+          "source_rule": "pooled",
+          "alpha": 0.88,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 215,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 215,
+          "source_rule": "balanced",
+          "alpha": 0.55,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 216,
+          "source_rule": "pooled",
+          "alpha": 0.97,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 216,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 216,
+          "source_rule": "balanced",
+          "alpha": 0.62,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 217,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 217,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 217,
+          "source_rule": "balanced",
+          "alpha": 0.84,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 218,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 218,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 218,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 219,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 219,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 219,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 220,
+          "source_rule": "pooled",
+          "alpha": 0.85,
+          "curves_better_than_matlab": 0
+        },
+        {
+          "id": 220,
+          "source_rule": "worst_curve",
+          "alpha": 0.03,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 220,
+          "source_rule": "balanced",
+          "alpha": 0.8,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 221,
+          "source_rule": "pooled",
+          "alpha": 0.91,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 221,
+          "source_rule": "worst_curve",
+          "alpha": 0.03,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 221,
+          "source_rule": "balanced",
+          "alpha": 0.86,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 222,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 222,
+          "source_rule": "worst_curve",
+          "alpha": 0.04,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 222,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 223,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 223,
+          "source_rule": "worst_curve",
+          "alpha": 0.12,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 223,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 224,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 224,
+          "source_rule": "worst_curve",
+          "alpha": 0.59,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 224,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 225,
+          "source_rule": "pooled",
+          "alpha": 0.91,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 225,
+          "source_rule": "worst_curve",
+          "alpha": 0.06,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 225,
+          "source_rule": "balanced",
+          "alpha": 0.47000000000000003,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 226,
+          "source_rule": "pooled",
+          "alpha": 0.9,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 226,
+          "source_rule": "worst_curve",
+          "alpha": 0.06,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 226,
+          "source_rule": "balanced",
+          "alpha": 0.4,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 227,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 227,
+          "source_rule": "worst_curve",
+          "alpha": 0.56,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 227,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 228,
+          "source_rule": "pooled",
+          "alpha": 0.9500000000000001,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 228,
+          "source_rule": "worst_curve",
+          "alpha": 0.07,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 228,
+          "source_rule": "balanced",
+          "alpha": 0.52,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 229,
+          "source_rule": "pooled",
+          "alpha": 0.96,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 229,
+          "source_rule": "worst_curve",
+          "alpha": 0.11,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 229,
+          "source_rule": "balanced",
+          "alpha": 0.55,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 230,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 230,
+          "source_rule": "worst_curve",
+          "alpha": 0.11,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 230,
+          "source_rule": "balanced",
+          "alpha": 0.78,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 231,
+          "source_rule": "pooled",
+          "alpha": 0.92,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 231,
+          "source_rule": "worst_curve",
+          "alpha": 0.06,
+          "curves_better_than_matlab": 3
+        },
+        {
+          "id": 231,
+          "source_rule": "balanced",
+          "alpha": 0.87,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 232,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 232,
+          "source_rule": "worst_curve",
+          "alpha": 0.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 232,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 2
+        },
+        {
+          "id": 233,
+          "source_rule": "pooled",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 233,
+          "source_rule": "worst_curve",
+          "alpha": 0.26,
+          "curves_better_than_matlab": 1
+        },
+        {
+          "id": 233,
+          "source_rule": "balanced",
+          "alpha": 1.0,
+          "curves_better_than_matlab": 1
+        }
+      ]
+    },
+    "normal_train": [
+      {
+        "subset": "pooled",
+        "method": "matlab",
+        "n_per_split": 180,
+        "split_count": 5,
+        "per_seed": [
+          {
+            "seed": 1,
+            "n": 180,
+            "r2": 0.9703665493684072,
+            "rmse": 0.12364538146276052,
+            "mae": 0.0917049185230981
+          },
+          {
+            "seed": 7,
+            "n": 180,
+            "r2": 0.9741830751220445,
+            "rmse": 0.11971807097583616,
+            "mae": 0.08719359144943185
+          },
+          {
+            "seed": 42,
+            "n": 180,
+            "r2": 0.973410872557003,
+            "rmse": 0.1197788953341855,
+            "mae": 0.08956575437368058
+          },
+          {
+            "seed": 123,
+            "n": 180,
+            "r2": 0.9716745919769544,
+            "rmse": 0.1312434080233755,
+            "mae": 0.09392033569667046
+          },
+          {
+            "seed": 200,
+            "n": 180,
+            "r2": 0.9714875209692867,
+            "rmse": 0.12818241429904242,
+            "mae": 0.09227396185560557
+          }
+        ],
+        "metrics": {
+          "r2": {
+            "mean": 0.9722245219987391,
+            "sd": 0.0015444265784781551
+          },
+          "rmse": {
+            "mean": 0.12451363401904003,
+            "sd": 0.005121495013886343
+          },
+          "mae": {
+            "mean": 0.09093171237969731,
+            "sd": 0.002606278001768721
+          }
+        },
+        "best_metrics": []
+      },
+      {
+        "subset": "pooled",
+        "method": "modular",
+        "n_per_split": 180,
+        "split_count": 5,
+        "per_seed": [
+          {
+            "seed": 1,
+            "n": 180,
+            "r2": 0.9798602606912415,
+            "rmse": 0.10193274235515867,
+            "mae": 0.07780547764080643
+          },
+          {
+            "seed": 7,
+            "n": 180,
+            "r2": 0.9815699319998453,
+            "rmse": 0.10115117306017728,
+            "mae": 0.07490344770417562
+          },
+          {
+            "seed": 42,
+            "n": 180,
+            "r2": 0.980250916061205,
+            "rmse": 0.10322900433392812,
+            "mae": 0.07792723048745692
+          },
+          {
+            "seed": 123,
+            "n": 180,
+            "r2": 0.9803090092610819,
+            "rmse": 0.10942667320208475,
+            "mae": 0.08007024030728016
+          },
+          {
+            "seed": 200,
+            "n": 180,
+            "r2": 0.9803178557928762,
+            "rmse": 0.10649940035778678,
+            "mae": 0.07971184724688653
+          }
+        ],
+        "metrics": {
+          "r2": {
+            "mean": 0.98046159476125,
+            "sd": 0.0006477543590654985
+          },
+          "rmse": {
+            "mean": 0.10444779866182712,
+            "sd": 0.0034524255749898113
+          },
+          "mae": {
+            "mean": 0.07808364867732114,
+            "sd": 0.002050189070026823
+          }
+        },
+        "best_metrics": [
+          "r2",
+          "rmse",
+          "mae"
+        ]
+      },
+      {
+        "subset": "PVC",
+        "method": "matlab",
+        "n_per_split": 60,
+        "split_count": 5,
+        "per_seed": [
+          {
+            "seed": 1,
+            "n": 60,
+            "r2": 0.9731131870530186,
+            "rmse": 0.1507957880390956,
+            "mae": 0.1099697995366565
+          },
+          {
+            "seed": 7,
+            "n": 60,
+            "r2": 0.9774514463028909,
+            "rmse": 0.1459916605039913,
+            "mae": 0.10688145346385959
+          },
+          {
+            "seed": 42,
+            "n": 60,
+            "r2": 0.9784582175774486,
+            "rmse": 0.13799241586023572,
+            "mae": 0.10365523529628627
+          },
+          {
+            "seed": 123,
+            "n": 60,
+            "r2": 0.9717676655866757,
+            "rmse": 0.16942152750005277,
+            "mae": 0.12070859289884384
+          },
+          {
+            "seed": 200,
+            "n": 60,
+            "r2": 0.9722089102874976,
+            "rmse": 0.169241319800565,
+            "mae": 0.12307697406532864
+          }
+        ],
+        "metrics": {
+          "r2": {
+            "mean": 0.9745998853615063,
+            "sd": 0.0031211628365458957
+          },
+          "rmse": {
+            "mean": 0.15468854234078808,
+            "sd": 0.014127934320770833
+          },
+          "mae": {
+            "mean": 0.11285841105219496,
+            "sd": 0.008585029521985433
+          }
+        },
+        "best_metrics": []
+      },
+      {
+        "subset": "PVC",
+        "method": "modular",
+        "n_per_split": 60,
+        "split_count": 5,
+        "per_seed": [
+          {
+            "seed": 1,
+            "n": 60,
+            "r2": 0.9803963897370195,
+            "rmse": 0.12876195980212082,
+            "mae": 0.09701894722431162
+          },
+          {
+            "seed": 7,
+            "n": 60,
+            "r2": 0.9829893560005736,
+            "rmse": 0.12680286925808576,
+            "mae": 0.093579367087782
+          },
+          {
+            "seed": 42,
+            "n": 60,
+            "r2": 0.9808272310218796,
+            "rmse": 0.13018376278617258,
+            "mae": 0.0970676116203449
+          },
+          {
+            "seed": 123,
+            "n": 60,
+            "r2": 0.9797963606128348,
+            "rmse": 0.14332105695540043,
+            "mae": 0.10286018149201573
+          },
+          {
+            "seed": 200,
+            "n": 60,
+            "r2": 0.9809216313655781,
+            "rmse": 0.14022460760109876,
+            "mae": 0.10774677038596625
+          }
+        ],
+        "metrics": {
+          "r2": {
+            "mean": 0.9809861937475771,
+            "sd": 0.0012047477039364904
+          },
+          "rmse": {
+            "mean": 0.13385885128057567,
+            "sd": 0.007404857362763746
+          },
+          "mae": {
+            "mean": 0.0996545755620841,
+            "sd": 0.005619310536503524
+          }
+        },
+        "best_metrics": [
+          "r2",
+          "rmse",
+          "mae"
+        ]
+      },
+      {
+        "subset": "Rguijiao",
+        "method": "matlab",
+        "n_per_split": 60,
+        "split_count": 5,
+        "per_seed": [
+          {
+            "seed": 1,
+            "n": 60,
+            "r2": 0.9731016456758528,
+            "rmse": 0.1062448179997814,
+            "mae": 0.08188983728165414
+          },
+          {
+            "seed": 7,
+            "n": 60,
+            "r2": 0.9751191760774792,
+            "rmse": 0.10041517281973551,
+            "mae": 0.07401277645189364
+          },
+          {
+            "seed": 42,
+            "n": 60,
+            "r2": 0.9723114815785294,
+            "rmse": 0.11007551798698445,
+            "mae": 0.08384539559469863
+          },
+          {
+            "seed": 123,
+            "n": 60,
+            "r2": 0.9712736433681205,
+            "rmse": 0.10690478839259204,
+            "mae": 0.08146060410761387
+          },
+          {
+            "seed": 200,
+            "n": 60,
+            "r2": 0.9738306430299698,
+            "rmse": 0.10070086844214458,
+            "mae": 0.07546064392784992
+          }
+        ],
+        "metrics": {
+          "r2": {
+            "mean": 0.9731273179459903,
+            "sd": 0.0014632602702783148
+          },
+          "rmse": {
+            "mean": 0.1048682331282476,
+            "sd": 0.004193895366825426
+          },
+          "mae": {
+            "mean": 0.07933385147274204,
+            "sd": 0.0043222027559151315
+          }
+        },
+        "best_metrics": []
+      },
+      {
+        "subset": "Rguijiao",
+        "method": "modular",
+        "n_per_split": 60,
+        "split_count": 5,
+        "per_seed": [
+          {
+            "seed": 1,
+            "n": 60,
+            "r2": 0.9808314884693716,
+            "rmse": 0.08968898249588755,
+            "mae": 0.07134144570016177
+          },
+          {
+            "seed": 7,
+            "n": 60,
+            "r2": 0.9812749458424024,
+            "rmse": 0.0871121038148213,
+            "mae": 0.06675018522441413
+          },
+          {
+            "seed": 42,
+            "n": 60,
+            "r2": 0.9819568621319482,
+            "rmse": 0.08885807748618042,
+            "mae": 0.0702227551631279
+          },
+          {
+            "seed": 123,
+            "n": 60,
+            "r2": 0.979807416480744,
+            "rmse": 0.08962988273278226,
+            "mae": 0.06948508702113164
+          },
+          {
+            "seed": 200,
+            "n": 60,
+            "r2": 0.9800944783512654,
+            "rmse": 0.08782607451159101,
+            "mae": 0.06808604180689716
+          }
+        ],
+        "metrics": {
+          "r2": {
+            "mean": 0.9807930382551463,
+            "sd": 0.0008728739283724271
+          },
+          "rmse": {
+            "mean": 0.08862302420825251,
+            "sd": 0.0011317343390959606
+          },
+          "mae": {
+            "mean": 0.06917710298314653,
+            "sd": 0.0017995114853634336
+          }
+        },
+        "best_metrics": [
+          "r2",
+          "rmse",
+          "mae"
+        ]
+      },
+      {
+        "subset": "guijiao",
+        "method": "matlab",
+        "n_per_split": 60,
+        "split_count": 5,
+        "per_seed": [
+          {
+            "seed": 1,
+            "n": 60,
+            "r2": 0.9189306541692055,
+            "rmse": 0.10879894314319498,
+            "mae": 0.08325511875098365
+          },
+          {
+            "seed": 7,
+            "n": 60,
+            "r2": 0.9197225412163198,
+            "rmse": 0.10770551371863947,
+            "mae": 0.08068654443254232
+          },
+          {
+            "seed": 42,
+            "n": 60,
+            "r2": 0.9110884933369949,
+            "rmse": 0.10900653561776062,
+            "mae": 0.08119663223005684
+          },
+          {
+            "seed": 123,
+            "n": 60,
+            "r2": 0.9132574130674884,
+            "rmse": 0.10743467171753567,
+            "mae": 0.07959181008355364
+          },
+          {
+            "seed": 200,
+            "n": 60,
+            "r2": 0.9192966905985351,
+            "rmse": 0.10251294929790503,
+            "mae": 0.07828426757363817
+          }
+        ],
+        "metrics": {
+          "r2": {
+            "mean": 0.9164591584777086,
+            "sd": 0.0039970227705761995
+          },
+          "rmse": {
+            "mean": 0.10709172269900716,
+            "sd": 0.0026476701769012575
+          },
+          "mae": {
+            "mean": 0.08060287461415491,
+            "sd": 0.0018568883784214618
+          }
+        },
+        "best_metrics": []
+      },
+      {
+        "subset": "guijiao",
+        "method": "modular",
+        "n_per_split": 60,
+        "split_count": 5,
+        "per_seed": [
+          {
+            "seed": 1,
+            "n": 60,
+            "r2": 0.9551609889458932,
+            "rmse": 0.08091412743704818,
+            "mae": 0.06505603999794592
+          },
+          {
+            "seed": 7,
+            "n": 60,
+            "r2": 0.9513705190543662,
+            "rmse": 0.0838283552935545,
+            "mae": 0.06438079080033074
+          },
+          {
+            "seed": 42,
+            "n": 60,
+            "r2": 0.9466855922491093,
+            "rmse": 0.0844103783880629,
+            "mae": 0.06649132467889793
+          },
+          {
+            "seed": 123,
+            "n": 60,
+            "r2": 0.9447768199128775,
+            "rmse": 0.0857213461089018,
+            "mae": 0.06786545240869307
+          },
+          {
+            "seed": 200,
+            "n": 60,
+            "r2": 0.9489311612375166,
+            "rmse": 0.08154757438886093,
+            "mae": 0.06330272954779623
+          }
+        ],
+        "metrics": {
+          "r2": {
+            "mean": 0.9493850162799525,
+            "sd": 0.004063017036644674
+          },
+          "rmse": {
+            "mean": 0.08328435632328565,
+            "sd": 0.002008555217445789
+          },
+          "mae": {
+            "mean": 0.06541926748673278,
+            "sd": 0.0017904767646822219
+          }
+        },
+        "best_metrics": [
+          "r2",
+          "rmse",
+          "mae"
+        ]
+      }
+    ]
+  },
+  "verification": {
+    "absolute_tolerance": 2e-12,
+    "comparisons": {
+      "raw_metadata": {
+        "comparisons": 228,
+        "max_abs_difference": 0.0
+      },
+      "transfer_from_predictions": {
+        "comparisons": 15,
+        "max_abs_difference": 1.1102230246251565e-16
+      },
+      "normal_test_from_predictions": {
+        "comparisons": 120,
+        "max_abs_difference": 1.1102230246251565e-16
+      },
+      "normal_aggregate_from_per_seed": {
+        "comparisons": 48,
+        "max_abs_difference": 2.220446049250313e-16
+      },
+      "six_groups_from_predictions": {
+        "comparisons": 180,
+        "max_abs_difference": 1.1102230246251565e-16
+      },
+      "six_groups_aggregate_from_per_seed": {
+        "comparisons": 72,
+        "max_abs_difference": 2.220446049250313e-16
+      },
+      "ablation_from_predictions": {
+        "comparisons": 24,
+        "max_abs_difference": 1.3877787807814457e-17
+      },
+      "robust_from_predictions": {
+        "comparisons": 9,
+        "max_abs_difference": 1.1102230246251565e-16
+      }
+    },
+    "inputs_unchanged": true,
+    "training_verification_boundary": "Means/SDs independently recomputed from saved per-seed training metrics; no training pointwise predictions available."
+  },
+  "latex": {
+    "required_packages": [
+      "booktabs",
+      "multirow",
+      "siunitx"
+    ],
+    "textwidth_pt": 522,
+    "columnwidth_pt": 252,
+    "body_font_pt": 9,
+    "notes_font_pt": 8,
+    "labels": {
+      "dataset": "tab:dataset",
+      "transfer_matched": "tab:transfer_matched",
+      "normal_test": "tab:normal_test",
+      "six_groups": "tab:six_groups",
+      "representation_ablation": "tab:representation_ablation",
+      "robust_correction": "tab:robust_correction",
+      "normal_train": "tab:normal_train"
+    }
+  },
+  "table_sha256": {
+    "dataset.tex": "51fb4c633f2e939b1048d6c2e1ed8c3bda9f36afe8fe87c434573172915eb230",
+    "transfer_matched.tex": "45ecf7a1941681454b5dc8282a306de8698e45706bc5b34e2c97e1ac226cd30c",
+    "normal_test.tex": "a8fd0512e2cddf8c4dfb0abe4520ebf81625ad044187abfb167c7bfd404316a6",
+    "six_groups.tex": "8160a08b9d25b2f0e0d83568c75276b1d63b9a1dbb9fcb9ff5ffb9ca60a0f18d",
+    "representation_ablation.tex": "ecd8c3684d14f02235a6dff469ab95a336c5088954558b17468506d93f437215",
+    "robust_correction.tex": "fe75b0ca24d0cedbd29699ad3a258ff9dee7328946517f592fffca28aba9cd6b",
+    "normal_train.tex": "1c5af3485543460d00b218352d1a6519858de0fb79e2e48a96c16214a6861ebc"
+  }
+}

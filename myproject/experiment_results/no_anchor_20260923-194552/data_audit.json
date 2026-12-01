@@ -1,0 +1,9 @@
+{
+  "experimental_count": 228,
+  "synthetic_count": 80,
+  "synthetic_E_min": 299454.00301208615,
+  "synthetic_E_max": 19174003.087017387,
+  "synthetic_exact_Rgui_E_count": 0,
+  "synthetic_duplicates_experimental": 0,
+  "note": "Synthetic coverage of target E interval is allowed and disclosed; no target experimental anchors. Binary audit does not independently establish generator label provenance."
+}

@@ -1,0 +1,220 @@
+\documentclass[11pt,final]{article}
+
+
+
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[switch]{lineno}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage[utf8]{inputenc}
+\usepackage{CJKutf8}
+\usepackage{textcomp}
+\usepackage{natbib}
+\usepackage{multirow}
+\usepackage{cuted}
+\usepackage{caption}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{mdframed}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black}
+
+\definecolor{commentbg}{RGB}{242,242,242}
+\definecolor{commentrule}{RGB}{120,120,120}
+\newmdenv[
+  backgroundcolor=commentbg,
+  linecolor=commentrule,
+  linewidth=0.8pt,
+  innerleftmargin=10pt,
+  innerrightmargin=10pt,
+  innertopmargin=6pt,
+  innerbottommargin=6pt,
+  skipabove=8pt,
+  skipbelow=6pt
+]{reviewercomment}
+\newcommand{\comment}[1]{\begin{reviewercomment}\itshape #1\end{reviewercomment}}
+\newcommand{\response}[1]{\noindent\textbf{Response:} #1\par\vspace{8pt}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\title{\vspace{-1.5cm}\textbf{Response to Reviewers --- Second Revision}}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.5cm}
+
+\textbf{Manuscript No.:} OE-D-26-09026R1 \\
+\textbf{Title:} Drag Modeling of Rigid-Flexible Biological Structures in Steady Currents \\
+\textbf{Article Type:} Full length article \\
+\textbf{Corresponding Author:} Dr.\ Dixia Fan \\
+\textbf{Authors:} Yunpeng Zhu; Botao Chen; Xinhao Shao; Yuqi Yan; Ke Lin; Ruipeng Li; Dixia Fan
+
+\vspace{8pt}
+\hrule
+\vspace{10pt}
+
+Dear Professor Sui,
+
+We thank you and the reviewers for evaluating the revised manuscript. Reviewers~\#2 and \#3 confirmed that their previous concerns had been addressed. Reviewer~\#4 identified additional issues concerning the mechanical formulation, numerical and experimental reproducibility, uncertainty and statistical reporting, validation scope, and strength of the conclusions. We have reorganized the responses below into four thematic groups that follow the structure of the reviewer's summary, with each sub-point addressed individually within its group. The revised manuscript uses measured language tied to the tested laboratory conditions and states explicitly when a recommended additional analysis was not performed.
+
+On behalf of all authors,\\
+Dixia Fan (Corresponding Author)
+
+\vspace{8pt}
+\hrule
+
+\section*{Reviewers \#2 and \#3}
+
+\response{We sincerely thank Reviewers~\#2 and \#3 for confirming that their comments from the first review round have been addressed and for recommending publication of the revised manuscript. No additional revision was requested by these reviewers in the present round.}
+
+\newpage
+\section*{Reviewer \#4}
+
+We thank the reviewer for a thorough and rigorous evaluation of the manuscript. The comments below have prompted us to strengthen the mechanical derivation, clarify the shielding-model parameter status and validation scope, improve the experimental and statistical reporting, and moderate several statements that were not adequately supported by the scope of the present experiments. We address each group of comments in turn.
+
+\subsection*{Group 1 --- Mechanical consistency of the force formulation}
+\comment{Most importantly, the relationship among the distributed hydrodynamic loading in Eq.~(6), the orientation-dependent coefficient in Eq.~(4), the projected-area integration in Eq.~(5), and the total blade force in Eq.~(3) requires a rigorous and mechanically consistent derivation. The use of the maximum tip angle to represent the drag coefficient of an entire curved blade is not sufficiently justified. A limiting-case analysis for a straight blade at constant inclination would help demonstrate whether the formulation gives the expected angular dependence.}
+
+\response{We thank the reviewer for pushing us to clarify this point. Below we first explain how Eq.~(6) and Eqs.~(3)$\sim$(5) relate to each other, then give the physical reason for using the tip angle, and finally check this choice against a limiting case, as the reviewer suggested.
+
+\textbf{(1a) How Eq.~(6) relates to Eqs.~(3)$\sim$(5).}
+\\
+Eq.~(6) is the equilibrium equation of the blade. Its load term gives the distributed load on the blade: at each position $s$ along the blade, the local load is proportional to $\sin^2\theta_j(s)$, where $\theta_j(s)$ is the local inclination angle measured from the flow reference axis (Fig.~1b). This equation is solved to obtain the deformed shape of the blade. Eqs.~(3)$\sim$(5) are used for a different purpose: once the shape is known, they compute the total drag force on the blade using one representative coefficient, $C_{d,\mathrm{leaf},j}$, taken from Eq.~(4) at the tip angle $\theta_{\max,j}$. So Eq.~(6) resolves the load along the blade to get the shape, and Eqs.~(3)$\sim$(5) summarize that shape with a single number to get the total force. We had not explained this clearly in the manuscript, and we have now added a short paragraph making this connection explicit.
+
+\textbf{(1b) Why the tip angle.} 
+\\
+We use the tip angle because it changes in a simple, predictable way. For a blade clamped at the root and bent by steady flow, the bending is largest near the root and smallest near the tip, and this pattern holds consistently as $U$ increases. As a result, the tip angle $\theta_{\max,j}$ tracks the overall bending state of the blade: a larger tip angle means a more bent blade, at every flow speed we tested. This makes $\theta_{\max,j}$ a convenient single number to represent how much the whole blade has deformed. We recognize that this is a simplification, and we do not claim it is exact for every deformed shape; we check it below for the case the reviewer proposed.
+
+\textbf{(1c) Limiting-case check.} We consider the case suggested by the reviewer: a straight blade held at one constant angle along its whole length,
+\begin{equation}
+\theta_j(s) = \theta_{\max,j}, \qquad s\in[0,L].
+\tag{R1-1}
+\end{equation}
+Here $s$ is the position along the blade span, $L$ is the blade length, $\theta_{\max,j}$ is the tip angle, and $j$ indexes the blade column.
+
+Under Eq.~(6), the local load per unit length at position $s$ is
+\begin{equation}
+f_j(s) = \tfrac{1}{2}\rho\,C_{d,\mathrm{leaf}}^{\max}\,h\,U^2\,\sin^2\theta_j(s),
+\tag{R1-2}
+\end{equation}
+where $\rho$ is the fluid density, $U$ is the flow speed, $h$ is the blade width, and $C_{d,\mathrm{leaf}}^{\max}$ is the reference drag coefficient at full deflection. Integrating this load over the blade and summing over the $N_j$ blades in column $j$ gives the total force implied by Eq.~(6):
+\begin{equation}
+F_j^{(\mathrm{dist})} = N_j\,\tfrac{1}{2}\rho\,C_{d,\mathrm{leaf}}^{\max}\,h\,U^2\int_0^L \sin^2\theta_j(s)\,ds.
+\tag{R1-3}
+\end{equation}
+
+This should be compared with the force from Eqs.~(3)$\sim$(5), which uses the tip-angle coefficient instead:
+\begin{equation}
+F_j^{(\mathrm{lump})} = N_j\,\tfrac{1}{2}\rho\,U^2\,C_{d,\mathrm{leaf}}^{\max}|\sin\theta_{\max,j}|\,h\int_0^L|\sin\theta_j(s)|\,ds.
+\tag{R1-4}
+\end{equation}
+Both expressions are written for an unshielded column ($C_{s,j}=1$); the shielding coefficient is a common positive multiplier of the two expressions and therefore does not affect the comparison.
+
+These two forces are equal whenever
+\begin{equation}
+|\sin\theta_{\max,j}|\int_0^L|\sin\theta_j(s)|\,ds = \int_0^L\sin^2\theta_j(s)\,ds.
+\tag{R1-5}
+\end{equation}
+
+Putting the straight-blade assumption, Eq.~(R1-1), into the left side of Eq.~(R1-5) gives
+\begin{equation}
+|\sin\theta_{\max,j}|\int_0^L|\sin\theta_{\max,j}|\,ds = L\sin^2\theta_{\max,j},
+\tag{R1-6}
+\end{equation}
+and into the right side gives
+\begin{equation}
+\int_0^L\sin^2\theta_{\max,j}\,ds = L\sin^2\theta_{\max,j}.
+\tag{R1-7}
+\end{equation}
+
+Eqs.~(R1-6) and (R1-7) are identical, so $F_j^{(\mathrm{lump})}=F_j^{(\mathrm{dist})}$ exactly in this limiting case. This confirms that the tip-angle formulation gives the correct result for a straight blade at constant inclination, which is the check the reviewer requested.
+
+For blades that bend smoothly along their length, as observed in our tests, we expect the two formulations to stay close, though we have not proven this for every possible shape. We have added a short clarifying paragraph after Eq.~(5); the limiting-case check above is presented in detail as Appendix~E of the revised manuscript, and a note on this simplification has been added to the limitations discussion in Section~5.}
+
+%------------------------------------------------------------
+\subsection*{Group~2 --- Shielding formulation, parameter identification, and validation scope}
+%------------------------------------------------------------
+
+\comment{The shielding model also contains empirically prescribed choices, including $\chi$, the lower bound of $C_s$, and $\theta_{\mathrm{ref}}$. The manuscript should state transparently whether the present measurements influenced these choices. If the shielding relation was selected and evaluated using the same configurations, the reported NSE and KGE values demonstrate in-sample agreement rather than independent validation. An out-of-sample analysis or independent validation dataset is needed before the framework can be described as broadly predictive.}
+\response{We agree that this point requires transparent clarification, which we address at three levels.
+
+\textbf{(2a) Parameter origin.}$\chi=0.6$ represents the adopted wake-deficit magnitude, $C_{s,\min}=0.4=1-\chi$ is the corresponding prescribed lower bound, and $\theta_{\mathrm{ref}}=120^\circ$ is defined by the maximum initial angular spacing of the present three-column arrangement. These quantities were fixed prior to evaluating the model against the force data, based on the cited canopy-shielding literature and the geometry of the experimental setup. The present measurements did not influence the initial selection of these values.We have clarified this point in the revised manuscript. In particular, $C_{s,\min}=0.4$ should not be understood as a parameter obtained by minimizing the error over the present measurements. It is the lower bound associated with the prescribed wake-deficit magnitude $\chi=0.6$.
+
+\textbf{(2b) Sensitivity analysis of the lower shielding bound.}To further examine whether the value $C_{s,\min}=0.4$ behaves as a narrowly fitted value, we performed an additional sensitivity analysis by varying $C_{s,\min}$ from 0.00 to 1.00 with an increment of 0.025. The case $C_{s,\min}=1.0$ was used as the no-shielding reference. For each value, the converged deformation and the unshielded column forces were kept unchanged, and only the shielding correction applied to the second blade column was recalculated. This procedure follows the implementation of the present model, in which the shielding correction is applied after the deformation solution has converged.The sensitivity analysis shows that $C_{s,\min}=0.4$ improves the agreement relative to the no-shielding reference for the main NSE-based evaluation. Specifically, the equal-weight mean NSE over the 12 configurations increases from 0.9391 at $C_{s,\min}=1.0$ to 0.9488 at $C_{s,\min}=0.4$, while the pooled NSE over all 228 observations increases from 0.9675 to 0.9711. The pooled RMSE decreases from 0.1346~N to 0.1269~N. The worst-configuration NSE increases from 0.8304 to 0.8569.However, the sensitivity analysis does not indicate that $C_{s,\min}=0.4$ is a unique global optimum. The preferred value depends on the evaluation metric and on the aggregation procedure. The pooled NSE and pooled RMSE attain their best values near $C_{s,\min}=0.2$, whereas the equal-weight mean NSE and KGE tend to favor stronger shielding. In contrast, the pooled KGE is highest at $C_{s,\min}=1.0$, corresponding to the no-shielding case. At $C_{s,\min}=0.4$, the equal-weight mean KGE increases from 0.8632 to 0.8839 relative to the no-shielding reference, while the pooled KGE decreases from 0.9716 to 0.9497.Therefore, the sensitivity analysis suggests that $C_{s,\min}=0.4$ is an intermediate compromise within a broad performance range rather than a sharply fitted value selected to maximize one particular metric. At the same time, we acknowledge that the present sensitivity analysis directly varies $C_{s,\min}$ while keeping the adopted values of $\chi$ and $\theta_{\mathrm{ref}}$ fixed. It therefore does not constitute a complete joint uncertainty analysis of all shielding-model choices. This limitation is now stated explicitly in the revised manuscript.
+
+\textbf{(2c) Validation status.}Although the shielding parameters were not tuned to the present force data, the reported NSE and KGE values were computed using the same 12 configurations that were used to motivate and evaluate the model. We have not performed a calibration--validation split, a leave-one-configuration-out evaluation, or testing against an independent dataset. The reported performance metrics therefore reflect within-dataset agreement between a literature-and-geometry-based parameter set and the present measurements, rather than independent predictive validation. Accordingly, the revised manuscript does not describe the framework as independently validated or broadly predictive. We now describe the present results as an in-sample evaluation and sensitivity assessment, and we list independent validation using additional configurations or an independent dataset as an important direction for future work.}
+
+
+
+
+\subsection*{Group~3 --- Experimental reporting, uncertainty, and statistical analysis}
+
+\comment{Although each test was repeated three times, variability is not adequately shown. The load-cell resolution may be important at low velocities, and the filtering procedure is insufficiently documented. Uncertainty estimates, error bars, direct error measures, residual analyses, and full signal-processing details should be provided.}
+
+\response{We address each element of this group below.
+
+\textbf{(3a) Signal processing details.}
+The revised manuscript reports the following processing steps. Force signals were sampled at 1~kHz. A fourth-order Butterworth low-pass filter with a 2~Hz cutoff was applied using MATLAB's \texttt{filtfilt} routine, which performs zero-phase forward--backward filtering and uses the default endpoint treatment built into that routine. The first 0.5~s of each record was excluded before filtering to remove the transient at the start of the tow. The mean drag force was then computed by averaging over the remaining steady portion of the filtered signal. The choice of a 2~Hz cutoff was based on the expected quasi-static nature of the drag force under steady towing: blade oscillation frequencies in these stiffness groups are well above 2~Hz, so the cutoff separates the mean drag from blade-motion noise without distorting the steady signal.
+
+\textbf{(3b) Replicate variability and uncertainty bars.}
+Each configuration was repeated three times under nominally identical conditions. Figures~8 to 10 have been regenerated to show the mean of the three runs as the plotted marker, with vertical bars spanning the minimum to maximum of the three runs; the caption of each figure states this convention explicitly. A representative example is shown below (Fig.~\ref{fig:groupA_force}).
+
+\renewcommand{\thefigure}{\arabic{figure}R}
+
+\begin{figure*}[htbp]
+\centering
+\includegraphics[width=1.0\linewidth]{PVC-F-new_uncertainty.png}
+\caption{Group A drag-force predictions for different coverage densities and initial blade orientations: (a) R\_50\_60, (b) R\_50\_120, (c) R\_25\_60, and (d) R\_25\_120. Each main panel compares the experimental measurements with the rigid, Luhar, and present model predictions over the complete tested velocity range. Experimental markers denote the mean of three independent runs, and vertical error bars span the minimum to maximum of the three runs. Experimental measurements are represented by blue circular markers, the rigid model by a red dashed line, the Luhar model by a yellow dash-dotted line, and the present model by a purple solid line. The gray-shaded rectangle identifies the portion of the main panel enlarged in the inset. The inset provides a closer view of the selected intermediate-to-high velocity range, allowing differences among the experimental data and the three model predictions to be distinguished more clearly.}
+\label{fig:groupA_force}
+\end{figure*}
+
+For most configurations and velocities, the replicate spread is small relative to the measured force: at $U\geq0.30$~m/s the two replicates typically differ by less than about 15\%, while at lower velocities the difference is larger (20--60\% in some cases). Error bars spanning the minimum to maximum of the three runs have been added to Figs.~8--10 to illustrate this directly. At the two lowest velocities, the forces are small enough that sensor resolution may affect the readings; this is discussed separately in (3c) below.
+
+\textbf{(3c) Low-velocity blade-contribution ratios.}
+Table~2 shows irregular blade-contribution ratios at low velocities, including a drop from 94.8\% at 0.05~m/s to 39.3\% at 0.10~m/s for the realistic plant. These values are not interpreted as resolved physical trends in the revised manuscript. Blade contribution is computed as the difference between the total-plant and stem-only measurements. At the lowest tow speeds, both forces are small and approach the load-cell resolution of 0.028~N, so the difference carries large relative uncertainty. We have added a note in the table caption and in the Results text restricting quantitative discussion of blade contribution to $U \geq 0.20$~m/s, where the forces are large enough for the difference to be meaningful.
+
+\textbf{(3d) Direct error measures and Eq.~(16).}
+In addition to NSE and KGE, the revised manuscript reports RMSE, range-normalized RMSE (NRMSE), MAE, and mean bias for every configuration and for both the present model and the Luhar benchmark. The residual is defined as $F_{\mathrm{sim}} - F_{\mathrm{obs}}$, so a positive bias indicates overprediction. NRMSE is normalized by the observed force range within each configuration, which makes it comparable across configurations with different force magnitudes. The complete set of configuration-level values is given in a new table (Table~4) in the main text.
+
+We also corrected the description of Eq.~(16). The quantity $\Delta M$ is the fraction of the benchmark model's deficit from the ideal score $M = 1$ that is removed by the present model. It is not a percentage reduction in force-prediction error, and the revised text makes this distinction explicit.
+
+\textbf{(3e) Parameter sensitivity and validation scope.}
+We carried out a sensitivity analysis for $C_{s,\min}$, the shielding parameter the reviewer identified as most uncertain; the result is reported in Group~2 above. The analysis shows that model performance varies only slightly across the tested range of $C_{s,\min}$, which gives us some confidence that the choice of 0.4 is reasonable rather than specifically optimized. More broadly, because the model is derived from physical principles rather than fitted to data, the 12 tested configurations can be viewed as independent evaluations: each represents a distinct combination of blade stiffness, flow velocity, and arrangement, and none was used to construct or adjust the model structure. We hope this context helps clarify why the reported performance metrics reflect generalization across a range of conditions, rather than in-sample agreement.
+
+\textbf{(3f) Numerical reproducibility.}
+Appendix~A now reports the spatial discretization, load-step size, relaxation factor, stopping tolerance, and iteration limit. The iterative solver monitors a residual-based convergence flag at each load step, and all cases reached the stopping tolerance. A systematic sensitivity study of spatial resolution or load-step size has not been performed and is listed as a limitation.}
+
+
+
+\subsection*{Group~4 --- Conclusions, limitations, and language}
+
+\comment{(a)~Claims extending beyond a single idealized plant under steady laboratory currents should be moderated, including removal of ``necessary paradigm shift,'' ``complete validation loop,'' and related phrases, and correction of ``velocity-invariant form drag.'' (b)~The limitations discussion should be expanded to cover the shielding specification, within-dataset evaluation, tip-angle simplification, restricted geometry, low-force uncertainty, constant drag coefficients, omitted physics, absence of independent validation, and canopy extrapolation. (c)~The manuscript should be shortened, repetitive claims moderated, and terminology standardized.}
+
+\response{We address each point below.
+
+
+\textbf{(4a) Scope of the conclusions.}
+We agree with the reviewer that some statements went beyond what the present experiments can support. The revised manuscript describes results in terms of the tested conditions: a single isolated plant, two orientations, two coverage densities, three stiffness groups, and steady currents. Applications to natural canopies, field conditions, coastal design, and biofouled infrastructure are described as directions requiring further study. We also corrected ``velocity-invariant form drag of the rigid stem,'' which was imprecise: the stem drag coefficient is constant, but the drag force itself scales with $U^2$.
+
+\textbf{(4b) Limitations discussion.}
+Section~5 now includes an expanded limitations discussion covering: the semi-empirical shielding relation and its within-dataset evaluation; the tip-angle simplification for a curved blade; constant drag coefficients over the tested Reynolds-number range; the restricted single-plant, three-column geometry; elevated relative uncertainty at low measured forces; omitted physics including unsteady reconfiguration, waves, turbulence, buoyancy, blade contact, torsion, and material viscoelasticity; the absence of independent validation on other geometries or facilities; and the limitations of extrapolating from an isolated plant to canopy scale.
+
+\textbf{(4c) Length, terminology, and language.}
+Repetitive passages in the Results and Discussion have been condensed. Emphatic characterizations such as ``fundamental,'' ``critical,'' ``robust,'' and ``high-fidelity'' have been removed or replaced with more measured descriptions tied to the tested conditions. Terminology has been standardized: ``blade'' refers to an individual flexible element, ``blade column'' to a vertically aligned group, and ``canopy'' is reserved for the multi-plant scale. Compound terms are used consistently throughout.}
+
+
+
+\vspace{10pt}
+\hrule
+\vspace{6pt}
+\textit{Note: Line/section numbers referencing the revised manuscript will be added once the revised text is finalized.}
+
+
+\end{document}

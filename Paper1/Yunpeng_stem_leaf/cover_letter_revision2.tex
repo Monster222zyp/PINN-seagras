@@ -1,0 +1,40 @@
+\documentclass[11pt]{letter}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage[hidelinks]{hyperref}
+
+\signature{Ruipeng Li and Dixia Fan\\Corresponding authors}
+% \address{College of Environmental and Resource Sciences\\Zhejiang University\\Hangzhou, Zhejiang, China\\[2pt]School of Engineering\\Westlake University\\Hangzhou, China}
+
+\begin{document}
+
+\begin{letter}{Professor Sui\\Editor-in-Chief\\\textit{Ocean Engineering}}
+
+\opening{Dear Professor Sui,}
+
+Thank you for the opportunity to submit the second revision of our manuscript, ``Drag Modeling of Rigid-Flexible Biological Structures in Steady Currents'' (Manuscript No. OE-D-26-09026R1), submitted as a Full Length Article to \textit{Ocean Engineering}. The manuscript is authored by Yunpeng Zhu, Botao Chen, Xinhao Shao, Yuqi Yan, Ke Lin, Ruipeng Li, and Dixia Fan.
+
+We are grateful to you and the reviewers for the careful evaluation of our first revision. The comments of this round, provided by Reviewer 4, have helped us to clarify the physical consistency of the force formulation, the origin of the shielding parameters, and the numerical implementation. We have revised the manuscript accordingly and have addressed all of the comments point by point in the accompanying response document. The principal changes in this revision include:
+
+\begin{itemize}
+    \item We clarified the physical consistency of the force formulation, explicitly distinguishing the velocity projection that enters the distributed load from the geometric projection that determines the frontal area, and explaining why the two effects are not double counted in the model.
+    \item We clarified the origin of the three parameters of the geometric shielding model: $\chi = 0.6$ is taken from the canopy-shielding literature as an order-of-magnitude wake-deficit value, $C_{s,\min} = 0.4$ follows directly from the linear shielding form as $1 - \chi$ rather than being an independent fit, and $\theta_{\mathrm{ref}} = 120^\circ$ is the maximum initial angular spacing of our three-column arrangement. In addition, we added a sensitivity analysis in which $C_{s,\min}$ is varied from 0.00 to 1.00 in steps of 0.025, with the no-shielding case ($C_{s,\min} = 1.0$) as the reference. It shows that the selected value $C_{s,\min} = 0.4$ lies on a broad plateau of model performance and is not a sharply tuned optimum.
+    \item We completed the numerical implementation details in Appendix~A, including the discretization, load stepping, relaxation strategy, convergence criterion, and iteration limit, and we report that all 684 column solves in the dataset converged. We also state our intention to release the measured dataset together with the data-processing and modeling framework as open source, which we hope will further improve the reproducibility of this work.
+    \item We expanded the quantitative evaluation of the model with a new table of per-configuration error metrics (RMSE, NRMSE, MAE, and bias) and the corresponding pooled statistics, and we now display the measurement variability of the three independent runs (error bars and shaded bands) in the force--velocity figures.
+    \item We clarified the scope and limitations of the model: a new appendix (Appendix~E) presents the limiting-case check of the lumped blade-loading simplification against the fully distributed load, and the discussion now states explicitly that the present evaluation is performed within the tested dataset and that extension to other configurations, vegetation patches, or field conditions requires further independent evaluation.
+    \item We streamlined the presentation and unified the terminology: leaf, blade, blade column, and canopy are now defined explicitly and used consistently throughout the manuscript.
+\end{itemize}
+
+The scientific results and main conclusions remain unchanged. All changes made in this revision are highlighted in blue in the revised manuscript to facilitate reviewer checking.
+
+This manuscript is original, has not been published previously, and is not under consideration for publication elsewhere. All authors have approved the revised manuscript and agree with its submission to \textit{Ocean Engineering}. The authors declare no competing interests.
+
+Thank you for your consideration of this revised manuscript. We believe that the revisions have substantially improved the clarity, consistency, and reproducibility of the work, and we hope that it is now suitable for publication in \textit{Ocean Engineering}.
+
+\closing{Sincerely,}
+
+\end{letter}
+\end{document}

@@ -1,0 +1,122 @@
+{
+  "table_verification": {
+    "absolute_tolerance": 2e-12,
+    "comparisons": {
+      "raw_metadata": {
+        "comparisons": 228,
+        "max_abs_difference": 0.0
+      },
+      "transfer_from_predictions": {
+        "comparisons": 15,
+        "max_abs_difference": 1.1102230246251565e-16
+      },
+      "normal_test_from_predictions": {
+        "comparisons": 120,
+        "max_abs_difference": 1.1102230246251565e-16
+      },
+      "normal_aggregate_from_per_seed": {
+        "comparisons": 48,
+        "max_abs_difference": 2.220446049250313e-16
+      },
+      "six_groups_from_predictions": {
+        "comparisons": 180,
+        "max_abs_difference": 1.1102230246251565e-16
+      },
+      "six_groups_aggregate_from_per_seed": {
+        "comparisons": 72,
+        "max_abs_difference": 2.220446049250313e-16
+      },
+      "ablation_from_predictions": {
+        "comparisons": 24,
+        "max_abs_difference": 1.3877787807814457e-17
+      },
+      "robust_from_predictions": {
+        "comparisons": 9,
+        "max_abs_difference": 1.1102230246251565e-16
+      }
+    },
+    "inputs_unchanged": true,
+    "training_verification_boundary": "Means/SDs independently recomputed from saved per-seed training metrics; no training pointwise predictions available."
+  },
+  "byte_identical_table_fragments": {
+    "dataset": true,
+    "transfer_matched": true,
+    "normal_test": true,
+    "six_groups": true,
+    "representation_ablation": true,
+    "robust_correction": true,
+    "normal_train": true
+  },
+  "figure_verification": {
+    "max_absolute_metric_difference": 0.0,
+    "scalar_metric_checks": 357,
+    "conventional_test_appearances": 240,
+    "unique_conventional_test_rows": 155,
+    "pairwise_split_overlap": [
+      {
+        "seed_a": 1,
+        "seed_b": 7,
+        "shared_rows": 11
+      },
+      {
+        "seed_a": 1,
+        "seed_b": 42,
+        "shared_rows": 10
+      },
+      {
+        "seed_a": 1,
+        "seed_b": 123,
+        "shared_rows": 12
+      },
+      {
+        "seed_a": 1,
+        "seed_b": 200,
+        "shared_rows": 10
+      },
+      {
+        "seed_a": 7,
+        "seed_b": 42,
+        "shared_rows": 12
+      },
+      {
+        "seed_a": 7,
+        "seed_b": 123,
+        "shared_rows": 9
+      },
+      {
+        "seed_a": 7,
+        "seed_b": 200,
+        "shared_rows": 14
+      },
+      {
+        "seed_a": 42,
+        "seed_b": 123,
+        "shared_rows": 12
+      },
+      {
+        "seed_a": 42,
+        "seed_b": 200,
+        "shared_rows": 13
+      },
+      {
+        "seed_a": 123,
+        "seed_b": 200,
+        "shared_rows": 7
+      }
+    ],
+    "target_modular_minus_matlab_curve_rmse": {
+      "common68": {
+        "0": 0.005601964486837516,
+        "1": -0.06026698421056191,
+        "2": -0.0037217162900075595,
+        "3": 0.011679758752762712
+      },
+      "target76": {
+        "0": 0.00570230432181594,
+        "1": -0.05239471824001728,
+        "2": -0.008291332680275501,
+        "3": 0.02404655211685091
+      }
+    }
+  }
+}

@@ -1,0 +1,593 @@
+{
+  "minimum_base_font_pt": 8.0,
+  "minimum_math_character_font_pt": 8.0,
+  "math_subscript_scale": 0.95,
+  "accent_outline_minimum_pt": 5.25,
+  "note": "All text and mathematical characters, including subscripts, are at least 8 pt. Fitted combining hat outlines are decorations, not text; their font scaling is excluded.",
+  "warnings": [],
+  "text_items": [
+    {
+      "text": "A",
+      "font_size_pt": 9.0,
+      "bbox_mm": [
+        4.930000000000001,
+        2.812499999999986,
+        7.470000000000001,
+        5.987499999999997
+      ],
+      "region": null
+    },
+    {
+      "text": "Source learning",
+      "font_size_pt": 9.0,
+      "bbox_mm": [
+        10.5,
+        2.812499999999986,
+        39.42777777777778,
+        5.987499999999997
+      ],
+      "region": null
+    },
+    {
+      "text": "Principal modular surrogate · schematic",
+      "font_size_pt": 8.0,
+      "bbox_mm": [
+        123.45852777777777,
+        2.98888888888888,
+        179.462,
+        5.811111111111103
+      ],
+      "region": null
+    },
+    {
+      "text": "Source + synthetic solver labels",
+      "font_size_pt": 9.5,
+      "bbox_mm": [
+        15.000000000000002,
+        12.424305555555549,
+        75.53666666666668,
+        15.77569444444444
+      ],
+      "region": "teacher"
+    },
+    {
+      "text": "Column forces + tip angles",
+      "font_size_pt": 8.5,
+      "bbox_mm": [
+        15.000000000000002,
+        18.100694444444443,
+        55.43274305555556,
+        21.09930555555556
+      ],
+      "region": "teacher"
+    },
+    {
+      "text": "Teacher: source OOF vs MATLAB totals",
+      "font_size_pt": 8.0,
+      "bbox_mm": [
+        15.000000000000002,
+        23.588888888888874,
+        68.86696180555556,
+        26.411111111111097
+      ],
+      "region": "teacher"
+    },
+    {
+      "text": "Source MATLAB totals → measurements",
+      "font_size_pt": 9.5,
+      "bbox_mm": [
+        104.00000000000001,
+        12.424305555555549,
+        178.5287152777778,
+        15.77569444444444
+      ],
+      "region": "source"
+    },
+    {
+      "text": "Fit 8 gain coefficients",
+      "font_size_pt": 8.5,
+      "bbox_mm": [
+        104.00000000000001,
+        18.100694444444443,
+        135.67282986111113,
+        21.09930555555556
+      ],
+      "region": "source"
+    },
+    {
+      "text": "Select α on source OOF experimental loss",
+      "font_size_pt": 8.0,
+      "bbox_mm": [
+        104.00000000000001,
+        23.588888888888874,
+        162.7330902777778,
+        26.411111111111097
+      ],
+      "region": "source"
+    },
+    {
+      "text": "B",
+      "font_size_pt": 9.0,
+      "bbox_mm": [
+        4.930000000000001,
+        32.412499999999994,
+        7.470000000000001,
+        35.58749999999999
+      ],
+      "region": null
+    },
+    {
+      "text": "Frozen inference",
+      "font_size_pt": 9.0,
+      "bbox_mm": [
+        10.5,
+        32.412499999999994,
+        41.20048611111111,
+        35.58749999999999
+      ],
+      "region": null
+    },
+    {
+      "text": "01",
+      "font_size_pt": 9.0,
+      "bbox_mm": [
+        7.0,
+        42.812499999999986,
+        11.515555555555556,
+        45.9875
+      ],
+      "region": "inputs"
+    },
+    {
+      "text": "Physical",
+      "font_size_pt": 9.5,
+      "bbox_mm": [
+        13.2,
+        42.324305555555554,
+        28.86333333333333,
+        45.675694444444446
+      ],
+      "region": "inputs"
+    },
+    {
+      "text": "inputs",
+      "font_size_pt": 9.5,
+      "bbox_mm": [
+        13.2,
+        46.724305555555546,
+        25.05333333333333,
+        50.07569444444444
+      ],
+      "region": "inputs"
+    },
+    {
+      "text": "$U,E,h,\\theta,\\ldots$",
+      "font_size_pt": 9.5,
+      "bbox_mm": [
+        7.4750000000000005,
+        53.756885036892356,
+        26.525,
+        57.24311496310763
+      ],
+      "region": "inputs"
+    },
+    {
+      "text": "Geometry",
+      "font_size_pt": 8.5,
+      "bbox_mm": [
+        9.662222222222223,
+        79.50069444444443,
+        24.337777777777777,
+        82.49930555555555
+      ],
+      "region": "inputs"
+    },
+    {
+      "text": "17 inputs",
+      "font_size_pt": 8.0,
+      "bbox_mm": [
+        10.297222222222222,
+        83.58888888888889,
+        23.702777777777776,
+        86.41111111111111
+      ],
+      "region": "inputs"
+    },
+    {
+      "text": "02",
+      "font_size_pt": 9.0,
+      "bbox_mm": [
+        40.0,
+        42.812499999999986,
+        44.51555555555555,
+        45.9875
+      ],
+      "region": "rbf"
+    },
+    {
+      "text": "Angle-specific RBFs",
+      "font_size_pt": 9.5,
+      "bbox_mm": [
+        46.20000000000001,
+        42.724305555555546,
+        83.17111111111113,
+        46.07569444444444
+      ],
+      "region": "rbf"
+    },
+    {
+      "text": "$\\mathbf{z}=(\\log_{10}Ca/3,\\,\\xi_E)$",
+      "font_size_pt": 8.5,
+      "bbox_mm": [
+        46.96555555555556,
+        48.3772222222222,
+        76.03444444444445,
+        51.622777777777756
+      ],
+      "region": "rbf"
+    },
+    {
+      "text": "Force ratio",
+      "font_size_pt": 8.5,
+      "bbox_mm": [
+        42.0,
+        55.000694444444434,
+        58.055798611111115,
+        57.99930555555555
+      ],
+      "region": "rbf"
+    },
+    {
+      "text": "$\\widehat r_c$",
+      "font_size_pt": 9.0,
+      "bbox_mm": [
+        77.05444444444444,
+        54.70751681857638,
+        80.3,
+        58.292483181423606
+      ],
+      "region": "rbf"
+    },
+    {
+      "text": "Tip angle",
+      "font_size_pt": 8.5,
+      "bbox_mm": [
+        42.0,
+        62.00069444444444,
+        55.595173611111115,
+        64.99930555555555
+      ],
+      "region": "rbf"
+    },
+    {
+      "text": "$\\widehat\\theta_{\\mathrm{tip},c}$",
+      "font_size_pt": 9.0,
+      "bbox_mm": [
+        70.98666666666666,
+        61.10111111111111,
+        80.3,
+        65.89888888888888
+      ],
+      "region": "rbf"
+    },
+    {
+      "text": "$d$",
+      "font_size_pt": 8.0,
+      "bbox_mm": [
+        52.48277777777778,
+        78.33211371527777,
+        54.31722222222222,
+        81.26788628472221
+      ],
+      "region": null
+    },
+    {
+      "text": "…",
+      "font_size_pt": 9.0,
+      "bbox_mm": [
+        60.67722222222222,
+        80.51249999999999,
+        63.922777777777775,
+        83.68749999999999
+      ],
+      "region": null
+    },
+    {
+      "text": "$\\phi(d)=d^3$",
+      "font_size_pt": 8.5,
+      "bbox_mm": [
+        68.14444444444445,
+        68.64648193359375,
+        82.25555555555556,
+        72.75351806640624
+      ],
+      "region": null
+    },
+    {
+      "text": "03",
+      "font_size_pt": 9.0,
+      "bbox_mm": [
+        96.0,
+        42.812499999999986,
+        100.51555555555555,
+        45.9875
+      ],
+      "region": "physics"
+    },
+    {
+      "text": "Fixed physics",
+      "font_size_pt": 9.5,
+      "bbox_mm": [
+        102.2,
+        42.724305555555546,
+        127.6,
+        46.07569444444444
+      ],
+      "region": "physics"
+    },
+    {
+      "text": "Restore force scale",
+      "font_size_pt": 8.0,
+      "bbox_mm": [
+        101.2,
+        55.088888888888874,
+        127.62085069444444,
+        57.9111111111111
+      ],
+      "region": "physics"
+    },
+    {
+      "text": "Column shielding",
+      "font_size_pt": 8.0,
+      "bbox_mm": [
+        101.2,
+        62.08888888888888,
+        125.89444444444445,
+        64.9111111111111
+      ],
+      "region": "physics"
+    },
+    {
+      "text": "Add stem drag",
+      "font_size_pt": 8.0,
+      "bbox_mm": [
+        101.2,
+        69.08888888888887,
+        121.89482638888889,
+        71.9111111111111
+      ],
+      "region": "physics"
+    },
+    {
+      "text": "$A=F_{\\mathrm{stem}}+\\sum_{c=1}^{3}S_cQ\\widehat r_c$",
+      "font_size_pt": 8.5,
+      "bbox_mm": [
+        96.92555555555556,
+        76.54333333333332,
+        131.07444444444445,
+        85.85666666666665
+      ],
+      "region": "physics"
+    },
+    {
+      "text": "04",
+      "font_size_pt": 9.0,
+      "bbox_mm": [
+        145.0,
+        42.812499999999986,
+        149.51555555555555,
+        45.9875
+      ],
+      "region": "correction"
+    },
+    {
+      "text": "Source",
+      "font_size_pt": 9.5,
+      "bbox_mm": [
+        151.20000000000002,
+        42.324305555555554,
+        164.18222222222224,
+        45.675694444444446
+      ],
+      "region": "correction"
+    },
+    {
+      "text": "correction",
+      "font_size_pt": 9.5,
+      "bbox_mm": [
+        151.20000000000002,
+        46.724305555555546,
+        170.39111111111112,
+        50.07569444444444
+      ],
+      "region": "correction"
+    },
+    {
+      "text": "Stiffness-dependent gain",
+      "font_size_pt": 8.0,
+      "bbox_mm": [
+        142.95,
+        52.98888888888888,
+        178.51,
+        55.8111111111111
+      ],
+      "region": "correction"
+    },
+    {
+      "text": "$G_g=(1-\\xi_E)a_g+\\xi_E b_g$",
+      "font_size_pt": 8.5,
+      "bbox_mm": [
+        143.65555555555554,
+        58.7361111111111,
+        177.80444444444444,
+        62.263888888888886
+      ],
+      "region": "correction"
+    },
+    {
+      "text": "$p=[1-\\alpha+\\alpha G_g]A$",
+      "font_size_pt": 8.5,
+      "bbox_mm": [
+        146.97166666666666,
+        66.33611111111111,
+        174.48833333333332,
+        69.86388888888888
+      ],
+      "region": "correction"
+    },
+    {
+      "text": "Total drag  $p$",
+      "font_size_pt": 9.5,
+      "bbox_mm": [
+        148.94722222222222,
+        75.3361111111111,
+        172.51277777777776,
+        78.86388888888888
+      ],
+      "region": "correction"
+    },
+    {
+      "text": "Transfer: α = 0.91",
+      "font_size_pt": 8.0,
+      "bbox_mm": [
+        148.12039930555554,
+        82.88888888888889,
+        173.33960069444444,
+        85.71111111111111
+      ],
+      "region": "correction"
+    },
+    {
+      "text": "Scale + geometry",
+      "font_size_pt": 8.0,
+      "bbox_mm": [
+        52.87055555555556,
+        90.08888888888887,
+        78.12944444444445,
+        92.91111111111111
+      ],
+      "region": null
+    },
+    {
+      "text": "$\\xi_E,\\,g$",
+      "font_size_pt": 8.5,
+      "bbox_mm": [
+        133.69000000000003,
+        89.87722222222222,
+        141.31,
+        93.12277777777777
+      ],
+      "region": null
+    },
+    {
+      "text": "C",
+      "font_size_pt": 9.0,
+      "bbox_mm": [
+        5.0005555555555565,
+        97.1125,
+        7.399444444444445,
+        100.2875
+      ],
+      "region": null
+    },
+    {
+      "text": "Optional target calibration",
+      "font_size_pt": 9.0,
+      "bbox_mm": [
+        10.5,
+        97.1125,
+        59.60666666666667,
+        100.2875
+      ],
+      "region": null
+    },
+    {
+      "text": "8 target force measurements",
+      "font_size_pt": 9.5,
+      "bbox_mm": [
+        17.0,
+        106.32430555555555,
+        72.17444444444445,
+        109.67569444444445
+      ],
+      "region": "anchors"
+    },
+    {
+      "text": "2 anchors per geometry",
+      "font_size_pt": 8.5,
+      "bbox_mm": [
+        17.0,
+        112.50069444444443,
+        52.84222222222222,
+        115.49930555555555
+      ],
+      "region": "anchors"
+    },
+    {
+      "text": "Optional calibration · frozen model",
+      "font_size_pt": 9.5,
+      "bbox_mm": [
+        97.0,
+        106.32430555555555,
+        162.47555555555556,
+        109.67569444444445
+      ],
+      "region": "calibration"
+    },
+    {
+      "text": "4 nonnegative output scales",
+      "font_size_pt": 8.5,
+      "bbox_mm": [
+        97.0,
+        112.50069444444443,
+        139.0511111111111,
+        115.49930555555555
+      ],
+      "region": "calibration"
+    },
+    {
+      "text": "$\\widehat F_{\\mathrm{few}}=\\gamma_g p$",
+      "font_size_pt": 9.0,
+      "bbox_mm": [
+        158.28444444444443,
+        111.74222222222222,
+        175.5,
+        116.25777777777778
+      ],
+      "region": "calibration"
+    },
+    {
+      "text": "Solid: inference",
+      "font_size_pt": 8.0,
+      "bbox_mm": [
+        14.0,
+        120.38888888888887,
+        36.092708333333334,
+        123.2111111111111
+      ],
+      "region": null
+    },
+    {
+      "text": "Dashed: fitting / selection",
+      "font_size_pt": 8.0,
+      "bbox_mm": [
+        56.0,
+        120.38888888888887,
+        92.40666666666667,
+        123.2111111111111
+      ],
+      "region": null
+    },
+    {
+      "text": "No target solver labels",
+      "font_size_pt": 8.0,
+      "bbox_mm": [
+        147.76050694444444,
+        120.38888888888887,
+        179.462,
+        123.2111111111111
+      ],
+      "region": null
+    }
+  ]
+}

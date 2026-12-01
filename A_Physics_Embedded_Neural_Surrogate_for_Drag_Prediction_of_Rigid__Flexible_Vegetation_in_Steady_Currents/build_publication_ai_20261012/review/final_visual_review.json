@@ -1,0 +1,45 @@
+{
+  "pdf": "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/build_publication_ai_20261012/manuscript.pdf",
+  "sha256": "75160bd168bcc271d1a5fc4706e2e918c919b6bb8b6b85c02026ef87ffdd8393",
+  "page_count": 15,
+  "page_numbering": "Physical PDF pages, including Highlights as page 1.",
+  "method": "Rendered all pages with pdftoppm at 150 dpi; visually inspected PNGs with Read, including full-document and remaining-page contact sheets.",
+  "pages_inspected": {
+    "contact_sheets": "1-15",
+    "individual_full_page_renders": [2, 3, 5, 8, 9, 10, 11, 12, 13, 14],
+    "principal_framework": 5,
+    "quantitative_figures": [9, 11, 12],
+    "seven_tables": [3, 8, 10, 11, 13],
+    "historical_framework": 14
+  },
+  "visual_checks": {
+    "figure_and_table_integration": "PASS: readable labels and panel fonts; no observed clipping, collisions, or caption overlap.",
+    "final_page": "References only; no isolated table. Final table is on PDF page 13 alongside appendix text.",
+    "quantitative_palette": "Purple eight-anchor series confirmed in actual PDF; no visual defect found. Numerical palette checks were supplied as passing and were not rerun.",
+    "principal_framework_contrast": "Qualified: decorative teal retains its documented contrast warning. Dark labels, icons, and outlines are visible; this review does not certify universal contrast compliance.",
+    "text_outside_page_bounds": 0,
+    "build_inputs": "Final .fls confirms revision_02 principal framework, all three publication_20261012_final result PDFs, and seven publication_20261012 table fragments."
+  },
+  "log_checks": {
+    "tex_errors": 0,
+    "latex_or_package_warnings": 0,
+    "undefined_references_or_citations": 0,
+    "overfull_boxes": 0,
+    "underfull_hboxes": 23,
+    "underfull_vboxes": 3
+  },
+  "defects": [
+    {
+      "pdf_page": 2,
+      "description": "Email footnote visibly prints literal LaTeX markup: \\textcolor {red}{[TODO: confirm corresponding-author e-mail]}."
+    }
+  ],
+  "remaining_editorial_items": [
+    {
+      "pdf_pages": [2, 11, 12, 15],
+      "description": "Visible TODO placeholders remain for author/correspondence details, CRediT, competing-interest declaration, data availability, acknowledgements, and the Zhu et al. reference."
+    }
+  ],
+  "conclusion": "Figure/table visual integration passes with the documented teal qualification; whole-document sign-off remains qualified by the visible email markup defect and editorial placeholders.",
+  "changes": "Only review PNG renders, contact sheets, and this JSON were written, all inside the specified review directory. PDF hash was unchanged at the final check."
+}

@@ -1,0 +1,950 @@
+{
+  "scope": "Conventional evaluation; all three materials present during training; Modular RBF surrogate.",
+  "seeds": [
+    1,
+    7,
+    42,
+    123,
+    200
+  ],
+  "test_appearances": 240,
+  "unique_test_rows": 155,
+  "group_order": [
+    [
+      "PVC",
+      20
+    ],
+    [
+      "PVC",
+      10
+    ],
+    [
+      "Rguijiao",
+      20
+    ],
+    [
+      "Rguijiao",
+      10
+    ],
+    [
+      "guijiao",
+      20
+    ],
+    [
+      "guijiao",
+      10
+    ]
+  ],
+  "selection": {
+    "material": "guijiao",
+    "width_mm": 20,
+    "criterion": "Largest ratio-of-means RMSE reduction across all six material-width groups, using all five saved splits.",
+    "disclosure": "Descriptive showcase selected after inspecting test results; no seed selection; not independent evidence of generalization."
+  },
+  "groups": [
+    {
+      "material": "PVC",
+      "width_mm": 20,
+      "absolute_metrics": {
+        "matlab": {
+          "rmse": {
+            "mean": 0.20848224976879806,
+            "sample_sd": 0.04941707012278349
+          },
+          "r2": {
+            "mean": 0.9640161420114065,
+            "sample_sd": 0.008529447682220734
+          },
+          "mae": {
+            "mean": 0.15682970922494363,
+            "sample_sd": 0.0378388814276734
+          }
+        },
+        "modular": {
+          "rmse": {
+            "mean": 0.21053293824805525,
+            "sample_sd": 0.04129511290317897
+          },
+          "r2": {
+            "mean": 0.9633057536578173,
+            "sample_sd": 0.005382099191425169
+          },
+          "mae": {
+            "mean": 0.163843627656238,
+            "sample_sd": 0.03267896566031694
+          }
+        }
+      },
+      "ratio_of_means_reduction_pct": -0.983627374287907,
+      "paired_differences": {
+        "delta_rmse_N": {
+          "mean": -0.002050688479257173,
+          "sample_sd": 0.01144084486712344,
+          "positive": 3,
+          "zero": 0,
+          "negative": 2
+        },
+        "delta_r2": {
+          "mean": -0.0007103883535891642,
+          "sample_sd": 0.00390798284248292,
+          "positive": 3,
+          "zero": 0,
+          "negative": 2
+        }
+      },
+      "per_seed_signs": [
+        {
+          "seed": 1,
+          "delta_rmse_sign": 1,
+          "delta_r2_sign": 1
+        },
+        {
+          "seed": 7,
+          "delta_rmse_sign": 1,
+          "delta_r2_sign": 1
+        },
+        {
+          "seed": 42,
+          "delta_rmse_sign": 1,
+          "delta_r2_sign": 1
+        },
+        {
+          "seed": 123,
+          "delta_rmse_sign": -1,
+          "delta_r2_sign": -1
+        },
+        {
+          "seed": 200,
+          "delta_rmse_sign": -1,
+          "delta_r2_sign": -1
+        }
+      ],
+      "test_appearances": 40,
+      "unique_rows": 24,
+      "orientation_coverage": [
+        {
+          "orientation_label": 0,
+          "test_appearances": 20,
+          "unique_rows": 13,
+          "test_rows_per_seed": {
+            "1": 4,
+            "7": 4,
+            "42": 4,
+            "123": 4,
+            "200": 4
+          },
+          "eligible_prediction_count_min": 1,
+          "eligible_prediction_count_max": 3,
+          "observed_U_values_m_s": [
+            0.07500000000000001,
+            0.1,
+            0.125,
+            0.22500000000000003,
+            0.25,
+            0.275,
+            0.3,
+            0.375,
+            0.4,
+            0.425,
+            0.45,
+            0.475,
+            0.5
+          ]
+        },
+        {
+          "orientation_label": 180,
+          "test_appearances": 20,
+          "unique_rows": 11,
+          "test_rows_per_seed": {
+            "1": 4,
+            "7": 4,
+            "42": 4,
+            "123": 4,
+            "200": 4
+          },
+          "eligible_prediction_count_min": 1,
+          "eligible_prediction_count_max": 3,
+          "observed_U_values_m_s": [
+            0.05,
+            0.1,
+            0.125,
+            0.15000000000000002,
+            0.2,
+            0.22500000000000003,
+            0.25,
+            0.275,
+            0.3,
+            0.32499999999999996,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "material": "PVC",
+      "width_mm": 10,
+      "absolute_metrics": {
+        "matlab": {
+          "rmse": {
+            "mean": 0.13970794296763062,
+            "sample_sd": 0.05617052181789328
+          },
+          "r2": {
+            "mean": 0.954609683668647,
+            "sample_sd": 0.015158571229259716
+          },
+          "mae": {
+            "mean": 0.10858221776756719,
+            "sample_sd": 0.03890018995371905
+          }
+        },
+        "modular": {
+          "rmse": {
+            "mean": 0.11672743044233402,
+            "sample_sd": 0.030140072372186837
+          },
+          "r2": {
+            "mean": 0.9636915818052616,
+            "sample_sd": 0.017751573573644007
+          },
+          "mae": {
+            "mean": 0.09343813613218585,
+            "sample_sd": 0.022497412471929427
+          }
+        }
+      },
+      "ratio_of_means_reduction_pct": 16.448966348764454,
+      "paired_differences": {
+        "delta_rmse_N": {
+          "mean": 0.022980512525296624,
+          "sample_sd": 0.03380436277445071,
+          "positive": 3,
+          "zero": 0,
+          "negative": 2
+        },
+        "delta_r2": {
+          "mean": 0.00908189813661473,
+          "sample_sd": 0.0203920775507566,
+          "positive": 3,
+          "zero": 0,
+          "negative": 2
+        }
+      },
+      "per_seed_signs": [
+        {
+          "seed": 1,
+          "delta_rmse_sign": 1,
+          "delta_r2_sign": 1
+        },
+        {
+          "seed": 7,
+          "delta_rmse_sign": 1,
+          "delta_r2_sign": 1
+        },
+        {
+          "seed": 42,
+          "delta_rmse_sign": 1,
+          "delta_r2_sign": 1
+        },
+        {
+          "seed": 123,
+          "delta_rmse_sign": -1,
+          "delta_r2_sign": -1
+        },
+        {
+          "seed": 200,
+          "delta_rmse_sign": -1,
+          "delta_r2_sign": -1
+        }
+      ],
+      "test_appearances": 40,
+      "unique_rows": 27,
+      "orientation_coverage": [
+        {
+          "orientation_label": 0,
+          "test_appearances": 20,
+          "unique_rows": 12,
+          "test_rows_per_seed": {
+            "1": 4,
+            "7": 4,
+            "42": 4,
+            "123": 4,
+            "200": 4
+          },
+          "eligible_prediction_count_min": 1,
+          "eligible_prediction_count_max": 3,
+          "observed_U_values_m_s": [
+            0.05,
+            0.1,
+            0.175,
+            0.2,
+            0.22500000000000003,
+            0.275,
+            0.3,
+            0.35,
+            0.375,
+            0.4,
+            0.425,
+            0.5
+          ]
+        },
+        {
+          "orientation_label": 180,
+          "test_appearances": 20,
+          "unique_rows": 15,
+          "test_rows_per_seed": {
+            "1": 4,
+            "7": 4,
+            "42": 4,
+            "123": 4,
+            "200": 4
+          },
+          "eligible_prediction_count_min": 1,
+          "eligible_prediction_count_max": 4,
+          "observed_U_values_m_s": [
+            0.07500000000000001,
+            0.125,
+            0.15000000000000002,
+            0.175,
+            0.2,
+            0.22500000000000003,
+            0.25,
+            0.275,
+            0.3,
+            0.32499999999999996,
+            0.35,
+            0.375,
+            0.45,
+            0.475,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "material": "Rguijiao",
+      "width_mm": 20,
+      "absolute_metrics": {
+        "matlab": {
+          "rmse": {
+            "mean": 0.11608506598481132,
+            "sample_sd": 0.022622216843674114
+          },
+          "r2": {
+            "mean": 0.9593435067679635,
+            "sample_sd": 0.018445052683950677
+          },
+          "mae": {
+            "mean": 0.08897017878576485,
+            "sample_sd": 0.0282444957743087
+          }
+        },
+        "modular": {
+          "rmse": {
+            "mean": 0.09170909271188275,
+            "sample_sd": 0.014997170761457672
+          },
+          "r2": {
+            "mean": 0.9730721574895126,
+            "sample_sd": 0.015947944499848443
+          },
+          "mae": {
+            "mean": 0.07241746920963843,
+            "sample_sd": 0.016631735837014657
+          }
+        }
+      },
+      "ratio_of_means_reduction_pct": 20.998371380620085,
+      "paired_differences": {
+        "delta_rmse_N": {
+          "mean": 0.024375973272928564,
+          "sample_sd": 0.012728180857306955,
+          "positive": 5,
+          "zero": 0,
+          "negative": 0
+        },
+        "delta_r2": {
+          "mean": 0.013728650721549097,
+          "sample_sd": 0.006256603067538217,
+          "positive": 5,
+          "zero": 0,
+          "negative": 0
+        }
+      },
+      "per_seed_signs": [
+        {
+          "seed": 1,
+          "delta_rmse_sign": 1,
+          "delta_r2_sign": 1
+        },
+        {
+          "seed": 7,
+          "delta_rmse_sign": 1,
+          "delta_r2_sign": 1
+        },
+        {
+          "seed": 42,
+          "delta_rmse_sign": 1,
+          "delta_r2_sign": 1
+        },
+        {
+          "seed": 123,
+          "delta_rmse_sign": 1,
+          "delta_r2_sign": 1
+        },
+        {
+          "seed": 200,
+          "delta_rmse_sign": 1,
+          "delta_r2_sign": 1
+        }
+      ],
+      "test_appearances": 40,
+      "unique_rows": 27,
+      "orientation_coverage": [
+        {
+          "orientation_label": 0,
+          "test_appearances": 20,
+          "unique_rows": 15,
+          "test_rows_per_seed": {
+            "1": 4,
+            "7": 4,
+            "42": 4,
+            "123": 4,
+            "200": 4
+          },
+          "eligible_prediction_count_min": 1,
+          "eligible_prediction_count_max": 2,
+          "observed_U_values_m_s": [
+            0.05,
+            0.07500000000000001,
+            0.1,
+            0.125,
+            0.175,
+            0.2,
+            0.22500000000000003,
+            0.25,
+            0.275,
+            0.3,
+            0.35,
+            0.375,
+            0.4,
+            0.425,
+            0.45
+          ]
+        },
+        {
+          "orientation_label": 180,
+          "test_appearances": 20,
+          "unique_rows": 12,
+          "test_rows_per_seed": {
+            "1": 4,
+            "7": 4,
+            "42": 4,
+            "123": 4,
+            "200": 4
+          },
+          "eligible_prediction_count_min": 1,
+          "eligible_prediction_count_max": 3,
+          "observed_U_values_m_s": [
+            0.05,
+            0.07500000000000001,
+            0.125,
+            0.15000000000000002,
+            0.175,
+            0.2,
+            0.275,
+            0.32499999999999996,
+            0.35,
+            0.375,
+            0.425,
+            0.45
+          ]
+        }
+      ]
+    },
+    {
+      "material": "Rguijiao",
+      "width_mm": 10,
+      "absolute_metrics": {
+        "matlab": {
+          "rmse": {
+            "mean": 0.07368420137099013,
+            "sample_sd": 0.014502737364394136
+          },
+          "r2": {
+            "mean": 0.9568277689247118,
+            "sample_sd": 0.010354791274437522
+          },
+          "mae": {
+            "mean": 0.06304207193388126,
+            "sample_sd": 0.01122620723889184
+          }
+        },
+        "modular": {
+          "rmse": {
+            "mean": 0.07129834291489745,
+            "sample_sd": 0.01717065036391538
+          },
+          "r2": {
+            "mean": 0.959917242999041,
+            "sample_sd": 0.011695987390853979
+          },
+          "mae": {
+            "mean": 0.05492789495098106,
+            "sample_sd": 0.014333111642406166
+          }
+        }
+      },
+      "ratio_of_means_reduction_pct": 3.2379511641582472,
+      "paired_differences": {
+        "delta_rmse_N": {
+          "mean": 0.0023858584560926795,
+          "sample_sd": 0.006632165466636348,
+          "positive": 2,
+          "zero": 0,
+          "negative": 3
+        },
+        "delta_r2": {
+          "mean": 0.0030894740743294237,
+          "sample_sd": 0.008320916618689755,
+          "positive": 2,
+          "zero": 0,
+          "negative": 3
+        }
+      },
+      "per_seed_signs": [
+        {
+          "seed": 1,
+          "delta_rmse_sign": 1,
+          "delta_r2_sign": 1
+        },
+        {
+          "seed": 7,
+          "delta_rmse_sign": -1,
+          "delta_r2_sign": -1
+        },
+        {
+          "seed": 42,
+          "delta_rmse_sign": -1,
+          "delta_r2_sign": -1
+        },
+        {
+          "seed": 123,
+          "delta_rmse_sign": 1,
+          "delta_r2_sign": 1
+        },
+        {
+          "seed": 200,
+          "delta_rmse_sign": -1,
+          "delta_r2_sign": -1
+        }
+      ],
+      "test_appearances": 40,
+      "unique_rows": 26,
+      "orientation_coverage": [
+        {
+          "orientation_label": 0,
+          "test_appearances": 20,
+          "unique_rows": 14,
+          "test_rows_per_seed": {
+            "1": 4,
+            "7": 4,
+            "42": 4,
+            "123": 4,
+            "200": 4
+          },
+          "eligible_prediction_count_min": 1,
+          "eligible_prediction_count_max": 4,
+          "observed_U_values_m_s": [
+            0.05,
+            0.1,
+            0.125,
+            0.175,
+            0.2,
+            0.22500000000000003,
+            0.25,
+            0.275,
+            0.3,
+            0.35,
+            0.4,
+            0.425,
+            0.45,
+            0.475
+          ]
+        },
+        {
+          "orientation_label": 180,
+          "test_appearances": 20,
+          "unique_rows": 12,
+          "test_rows_per_seed": {
+            "1": 4,
+            "7": 4,
+            "42": 4,
+            "123": 4,
+            "200": 4
+          },
+          "eligible_prediction_count_min": 1,
+          "eligible_prediction_count_max": 3,
+          "observed_U_values_m_s": [
+            0.05,
+            0.07500000000000001,
+            0.1,
+            0.125,
+            0.15000000000000002,
+            0.175,
+            0.2,
+            0.22500000000000003,
+            0.3,
+            0.32499999999999996,
+            0.4,
+            0.425
+          ]
+        }
+      ]
+    },
+    {
+      "material": "guijiao",
+      "width_mm": 20,
+      "absolute_metrics": {
+        "matlab": {
+          "rmse": {
+            "mean": 0.12441493341096477,
+            "sample_sd": 0.014941657004463763
+          },
+          "r2": {
+            "mean": 0.9135198271519311,
+            "sample_sd": 0.038372306076537
+          },
+          "mae": {
+            "mean": 0.10501504817159471,
+            "sample_sd": 0.010780813336067755
+          }
+        },
+        "modular": {
+          "rmse": {
+            "mean": 0.08853742635667695,
+            "sample_sd": 0.019481605296320488
+          },
+          "r2": {
+            "mean": 0.9517046620429405,
+            "sample_sd": 0.037487600622582586
+          },
+          "mae": {
+            "mean": 0.07228800961613613,
+            "sample_sd": 0.013572133402022528
+          }
+        }
+      },
+      "ratio_of_means_reduction_pct": 28.83697806257549,
+      "paired_differences": {
+        "delta_rmse_N": {
+          "mean": 0.03587750705428781,
+          "sample_sd": 0.011558476554868333,
+          "positive": 5,
+          "zero": 0,
+          "negative": 0
+        },
+        "delta_r2": {
+          "mean": 0.03818483489100941,
+          "sample_sd": 0.005183857516194385,
+          "positive": 5,
+          "zero": 0,
+          "negative": 0
+        }
+      },
+      "per_seed_signs": [
+        {
+          "seed": 1,
+          "delta_rmse_sign": 1,
+          "delta_r2_sign": 1
+        },
+        {
+          "seed": 7,
+          "delta_rmse_sign": 1,
+          "delta_r2_sign": 1
+        },
+        {
+          "seed": 42,
+          "delta_rmse_sign": 1,
+          "delta_r2_sign": 1
+        },
+        {
+          "seed": 123,
+          "delta_rmse_sign": 1,
+          "delta_r2_sign": 1
+        },
+        {
+          "seed": 200,
+          "delta_rmse_sign": 1,
+          "delta_r2_sign": 1
+        }
+      ],
+      "test_appearances": 40,
+      "unique_rows": 26,
+      "orientation_coverage": [
+        {
+          "orientation_label": 0,
+          "test_appearances": 20,
+          "unique_rows": 13,
+          "test_rows_per_seed": {
+            "1": 4,
+            "7": 4,
+            "42": 4,
+            "123": 4,
+            "200": 4
+          },
+          "eligible_prediction_count_min": 1,
+          "eligible_prediction_count_max": 3,
+          "observed_U_values_m_s": [
+            0.05,
+            0.07500000000000001,
+            0.1,
+            0.125,
+            0.175,
+            0.22500000000000003,
+            0.3,
+            0.32499999999999996,
+            0.35,
+            0.375,
+            0.4,
+            0.45,
+            0.475
+          ]
+        },
+        {
+          "orientation_label": 180,
+          "test_appearances": 20,
+          "unique_rows": 13,
+          "test_rows_per_seed": {
+            "1": 4,
+            "7": 4,
+            "42": 4,
+            "123": 4,
+            "200": 4
+          },
+          "eligible_prediction_count_min": 1,
+          "eligible_prediction_count_max": 4,
+          "observed_U_values_m_s": [
+            0.05,
+            0.07500000000000001,
+            0.1,
+            0.125,
+            0.15000000000000002,
+            0.175,
+            0.22500000000000003,
+            0.25,
+            0.275,
+            0.425,
+            0.45,
+            0.475,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "material": "guijiao",
+      "width_mm": 10,
+      "absolute_metrics": {
+        "matlab": {
+          "rmse": {
+            "mean": 0.0786279707855865,
+            "sample_sd": 0.02737129024059817
+          },
+          "r2": {
+            "mean": 0.9104361818556523,
+            "sample_sd": 0.03690645254073116
+          },
+          "mae": {
+            "mean": 0.058675857339099434,
+            "sample_sd": 0.019953918214669762
+          }
+        },
+        "modular": {
+          "rmse": {
+            "mean": 0.07063808240720297,
+            "sample_sd": 0.014962463516790562
+          },
+          "r2": {
+            "mean": 0.9251908645593137,
+            "sample_sd": 0.01027323839037068
+          },
+          "mae": {
+            "mean": 0.05712100488410329,
+            "sample_sd": 0.012964171934582762
+          }
+        }
+      },
+      "ratio_of_means_reduction_pct": 10.161636245416346,
+      "paired_differences": {
+        "delta_rmse_N": {
+          "mean": 0.007989888378383528,
+          "sample_sd": 0.01616191415531515,
+          "positive": 4,
+          "zero": 0,
+          "negative": 1
+        },
+        "delta_r2": {
+          "mean": 0.014754682703661471,
+          "sample_sd": 0.043308189102621,
+          "positive": 4,
+          "zero": 0,
+          "negative": 1
+        }
+      },
+      "per_seed_signs": [
+        {
+          "seed": 1,
+          "delta_rmse_sign": -1,
+          "delta_r2_sign": -1
+        },
+        {
+          "seed": 7,
+          "delta_rmse_sign": 1,
+          "delta_r2_sign": 1
+        },
+        {
+          "seed": 42,
+          "delta_rmse_sign": 1,
+          "delta_r2_sign": 1
+        },
+        {
+          "seed": 123,
+          "delta_rmse_sign": 1,
+          "delta_r2_sign": 1
+        },
+        {
+          "seed": 200,
+          "delta_rmse_sign": 1,
+          "delta_r2_sign": 1
+        }
+      ],
+      "test_appearances": 40,
+      "unique_rows": 25,
+      "orientation_coverage": [
+        {
+          "orientation_label": 0,
+          "test_appearances": 20,
+          "unique_rows": 13,
+          "test_rows_per_seed": {
+            "1": 4,
+            "7": 4,
+            "42": 4,
+            "123": 4,
+            "200": 4
+          },
+          "eligible_prediction_count_min": 1,
+          "eligible_prediction_count_max": 3,
+          "observed_U_values_m_s": [
+            0.05,
+            0.07500000000000001,
+            0.1,
+            0.125,
+            0.15000000000000002,
+            0.175,
+            0.275,
+            0.3,
+            0.32499999999999996,
+            0.35,
+            0.375,
+            0.45,
+            0.5
+          ]
+        },
+        {
+          "orientation_label": 180,
+          "test_appearances": 20,
+          "unique_rows": 12,
+          "test_rows_per_seed": {
+            "1": 4,
+            "7": 4,
+            "42": 4,
+            "123": 4,
+            "200": 4
+          },
+          "eligible_prediction_count_min": 1,
+          "eligible_prediction_count_max": 3,
+          "observed_U_values_m_s": [
+            0.05,
+            0.07500000000000001,
+            0.1,
+            0.125,
+            0.175,
+            0.22500000000000003,
+            0.275,
+            0.3,
+            0.35,
+            0.375,
+            0.45,
+            0.5
+          ]
+        }
+      ]
+    }
+  ],
+  "pairwise_split_overlap": [
+    {
+      "seed_a": 1,
+      "seed_b": 7,
+      "shared_test_rows": 11
+    },
+    {
+      "seed_a": 1,
+      "seed_b": 42,
+      "shared_test_rows": 10
+    },
+    {
+      "seed_a": 1,
+      "seed_b": 123,
+      "shared_test_rows": 12
+    },
+    {
+      "seed_a": 1,
+      "seed_b": 200,
+      "shared_test_rows": 10
+    },
+    {
+      "seed_a": 7,
+      "seed_b": 42,
+      "shared_test_rows": 12
+    },
+    {
+      "seed_a": 7,
+      "seed_b": 123,
+      "shared_test_rows": 9
+    },
+    {
+      "seed_a": 7,
+      "seed_b": 200,
+      "shared_test_rows": 14
+    },
+    {
+      "seed_a": 42,
+      "seed_b": 123,
+      "shared_test_rows": 12
+    },
+    {
+      "seed_a": 42,
+      "seed_b": 200,
+      "shared_test_rows": 13
+    },
+    {
+      "seed_a": 123,
+      "seed_b": 200,
+      "shared_test_rows": 7
+    }
+  ],
+  "formulas": {
+    "residual_N": "prediction - F_exp",
+    "rmse": "sqrt(sum((prediction_i - F_exp_i)^2) / n)",
+    "r2": "1 - sum((prediction_i - F_exp_i)^2) / sum((F_exp_i - mean(F_exp))^2)",
+    "mae": "sum(abs(prediction_i - F_exp_i)) / n",
+    "delta_rmse_N": "RMSE_MATLAB(seed, group) - RMSE_Modular(seed, group)",
+    "delta_r2": "R2_Modular(seed, group) - R2_MATLAB(seed, group)",
+    "mean_delta": "sum(delta_s for s in [1,7,42,123,200]) / 5",
+    "sample_sd_of_differences": "sqrt(sum((delta_s - mean_delta)^2) / (5 - 1)); numpy.std(ddof=1)",
+    "interval": "mean_delta +/- sample_sd_of_differences; not a confidence interval",
+    "ratio_of_means_reduction_pct": "100 * (mean_s(RMSE_MATLAB_s) - mean_s(RMSE_Modular_s)) / mean_s(RMSE_MATLAB_s)",
+    "U_plot": "U + U_OFFSET[seed] for Modular; U for experiment and MATLAB; display only"
+  }
+}

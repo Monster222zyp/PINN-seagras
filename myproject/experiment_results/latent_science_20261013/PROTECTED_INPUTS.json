@@ -1,0 +1,31 @@
+{
+  "purpose": "Protect main code, original measurements/angles and existing latest-run pointer during isolated latent restart. Existing user modifications are preserved.",
+  "files": [
+    {
+      "path": "myproject/train_latent_physics_pinn.py",
+      "sha256": "42dbe70e41a37c9174f8ec65b418c143cf349d1a47a252df53db808a80bfa12a",
+      "bytes": 96000
+    },
+    {
+      "path": "myproject/matlab/calculate_drag_coefficient_v2.m",
+      "sha256": "35461c7642e0b67322e7de7b82297f4323d2a92ade54131672d2d45b576fcf8d",
+      "bytes": 11529
+    },
+    {
+      "path": "myproject/data/pinn_training_data.mat",
+      "sha256": "79c55a367e4b9b54169ea11a425239ef437dd48d94113090ad1d3e38494aaff9",
+      "bytes": 290359
+    },
+    {
+      "path": "myproject/data/pinn_training_data_synth.mat",
+      "sha256": "605bfa7d081b87ffbdfee8f76cafcf0885432fc77b2e1914cb15f9c603b89f84",
+      "bytes": 251622
+    },
+    {
+      "path": "myproject/runs/pinn_drag/LATEST.txt",
+      "sha256": "a7439b4527b3d0396b409ea2cab210af20d930fa5bb19781efe3da6e13b5e618",
+      "bytes": 31
+    }
+  ],
+  "git_head": "8570489471dc59985b820a4661856779c4bcab16"
+}

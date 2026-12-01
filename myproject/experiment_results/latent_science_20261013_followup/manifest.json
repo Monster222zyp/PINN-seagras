@@ -1,0 +1,47 @@
+{
+  "status": "pre_registered_source_only",
+  "date": "2026-10-14",
+  "purpose": "检验优化预算充分性与最小角度不变量闭合；目标结果只在freeze后统一报告",
+  "data_path": "myproject/data/pinn_training_data.mat",
+  "source_permission": "仅152条源实验X与Y0；排除config 4,5,6,7；不读取synthetic、目标Y或目标solver标签",
+  "source_split": "既有seed=7行映射，114 train / 38 val；训练标准化只拟合114 train行",
+  "physics": {
+    "version": "geometrically_exact_normal_drag_jacobi_v1",
+    "n_modes": 9,
+    "n_quad": 64,
+    "tolerance": 1e-9,
+    "max_newton": 40,
+    "rho": 1000.0,
+    "continuation_ratio": 1.6,
+    "initial_load": 0.25
+  },
+  "arms": [
+    "fixed_physics",
+    "output_gain",
+    "scalar_load",
+    "neural_frozen",
+    "neural_coupled",
+    "plain_ann",
+    "angle_frozen",
+    "angle_coupled"
+  ],
+  "angle_features": {
+    "names": ["mean_sin2_theta", "std_sin2_theta", "mean_pair_sin2_delta"],
+    "definition": "mean(sin(theta_j)^2), std(sin(theta_j)^2), mean_{i<j}(sin(theta_i-theta_j)^2)",
+    "properties": ["360-degree periodic", "column-permutation invariant", "mirror invariant under theta -> -theta"],
+    "interpretation": "effective configuration descriptors only; not recovered Cd, shielding or shape"
+  },
+  "seeds": [7, 42, 123],
+  "epochs": 300,
+  "patience": 250,
+  "optimizer": {"name": "AdamW", "lr": 0.0005, "weight_decay": 0.0003},
+  "loss": {"absolute_standardized_mse": 1.0, "relative_mse": 0.35, "log1p_mse": 0.2, "relative_floor_scale": 0.08, "closure_logmultiplier_prior": 0.02},
+  "checkpoint_selection": "每个seed、每个arm只按源validation force objective选择，包含epoch0；不看目标",
+  "smoke": {"epochs": 20, "seed": 7, "status": "PASS", "directory": "smoke20"},
+  "stopping_rules": [
+    "数值残差、梯度、周期/置换不变性或checkpoint往返失败则停止候选且不读目标",
+    "所有预注册seed和arm完成后才freeze",
+    "不根据target指标改候选、seed、epoch、特征、checkpoint或图表"
+  ],
+  "target_status": "historically viewed retrospective evaluation; report-only after freeze"
+}

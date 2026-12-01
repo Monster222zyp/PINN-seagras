@@ -1,0 +1,61 @@
+{
+  "scope": "固定物理的全部152源记录，含训练与验证；只作误差诊断，不改变本轮模型设置",
+  "per_source_config": {
+    "0": {
+      "n": 19,
+      "rmse_N": 0.2667114049610255,
+      "mean_prediction_minus_experiment_N": 0.21475643705150252,
+      "overpredict_count": 17,
+      "underpredict_count": 2
+    },
+    "1": {
+      "n": 19,
+      "rmse_N": 1.0656986679388454,
+      "mean_prediction_minus_experiment_N": -0.8008091772433164,
+      "overpredict_count": 0,
+      "underpredict_count": 19
+    },
+    "2": {
+      "n": 19,
+      "rmse_N": 0.12234975480184662,
+      "mean_prediction_minus_experiment_N": 0.07471018236545596,
+      "overpredict_count": 15,
+      "underpredict_count": 4
+    },
+    "3": {
+      "n": 19,
+      "rmse_N": 0.6516358181658317,
+      "mean_prediction_minus_experiment_N": -0.4977116044197479,
+      "overpredict_count": 0,
+      "underpredict_count": 19
+    },
+    "8": {
+      "n": 19,
+      "rmse_N": 0.1920877747466403,
+      "mean_prediction_minus_experiment_N": 0.11930816391908346,
+      "overpredict_count": 14,
+      "underpredict_count": 5
+    },
+    "9": {
+      "n": 19,
+      "rmse_N": 0.37405921311903956,
+      "mean_prediction_minus_experiment_N": -0.35056547691327483,
+      "overpredict_count": 0,
+      "underpredict_count": 19
+    },
+    "10": {
+      "n": 19,
+      "rmse_N": 0.16281728056734326,
+      "mean_prediction_minus_experiment_N": 0.0992318384917629,
+      "overpredict_count": 15,
+      "underpredict_count": 4
+    },
+    "11": {
+      "n": 19,
+      "rmse_N": 0.13335727531766875,
+      "mean_prediction_minus_experiment_N": -0.11783317970698369,
+      "overpredict_count": 0,
+      "underpredict_count": 19
+    }
+  }
+}

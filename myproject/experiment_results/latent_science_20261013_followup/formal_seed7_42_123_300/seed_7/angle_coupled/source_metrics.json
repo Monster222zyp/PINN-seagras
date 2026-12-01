@@ -1,0 +1,21 @@
+{
+  "seed": 7,
+  "arm": "angle_coupled",
+  "train": {
+    "n": 114,
+    "r2": 0.7638472720141023,
+    "rmse": 0.40059254712741316,
+    "mae": 0.2273322056644483
+  },
+  "val": {
+    "n": 38,
+    "r2": 0.7113504666666457,
+    "rmse": 0.3782784873340193,
+    "mae": 0.195224917655255
+  },
+  "best_epoch": 300,
+  "best_val_force_objective": 0.2636733408738107,
+  "num_parameters": 433,
+  "elapsed_seconds": 968.0212064160733,
+  "roundtrip_exact": true
+}

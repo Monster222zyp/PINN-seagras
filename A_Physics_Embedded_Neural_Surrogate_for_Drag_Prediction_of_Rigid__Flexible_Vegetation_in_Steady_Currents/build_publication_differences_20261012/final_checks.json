@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "scope": "Presentation and integration of paired method-difference figures; no new experiments.",
+  "pdf": "build_publication_differences_20261012/manuscript.pdf",
+  "pdf_sha256": "338465b7bd5ad49d80ea7f2b5a30fdf516539c3fb630dac7ff427c3d1a1ecdb7",
+  "manuscript_sha256": "a14ee782f04fb3a3a8a2d10eb8fc4fcbfe95bf6632bd4b09bacc9ea830561493",
+  "page_count": 15,
+  "trace": "build_publication_differences_20261012/figure_table_trace_final.json",
+  "trace_hash_records_checked": 57,
+  "trace_hash_mismatches": [],
+  "artifact_count": 13,
+  "uncited_labels": [],
+  "unchanged_artifacts": [
+    "fig:modular_architecture",
+    "fig:target_curves",
+    "fig:test_errors",
+    "fig:architecture",
+    "tab:dataset",
+    "tab:transfer_matched",
+    "tab:normal_test",
+    "tab:six_groups",
+    "tab:representation_ablation",
+    "tab:robust_correction",
+    "tab:normal_train"
+  ],
+  "unchanged_artifact_scope": "Data, captions, rendered assets, transformation scripts, historical TikZ block and seven table TeX fragments match the restrained-framework trace. Citing paragraphs are not asserted unchanged.",
+  "compiled_new_figure_pdfs": [
+    "normal_group_gains.pdf",
+    "normal_group_detail.pdf"
+  ],
+  "obsolete_six_group_pdf_included": false,
+  "independent_figure_review": {
+    "verdict": "accept",
+    "report": "figures/method_differences_20261012/revision_01/independent_verification.json",
+    "report_sha256": "6fdcacf1bdbcf7581ea19cd07649e5fed9c9f8a5e068dcb4aa29e1ac2b218bdb",
+    "source_scalar_comparisons": {
+      "count": 282,
+      "maximum_absolute_difference": 2.220446049250313e-16
+    },
+    "reviewed_asset_hashes_rechecked": 23,
+    "source_hashes_rechecked": 4,
+    "required_corrections": []
+  },
+  "latex_package_warnings": [],
+  "overfull_boxes": 0,
+  "underfull_hboxes": 23,
+  "underfull_vboxes": 4,
+  "text_outside_page_bounds": [],
+  "text_word_bounds_checked": 9911,
+  "xml_invalid_control_glyphs_removed_for_bbox_parsing": 6,
+  "visual_review": {
+    "contact_sheet": "page_review_final/contact.png",
+    "all_pages_contact_sheet_opened": true,
+    "full_final_page_images_opened": [
+      13,
+      14,
+      15
+    ],
+    "page_12_opened_before_placement_change": true,
+    "unchanged_page_pixels_from_16_page_build": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "new_figures_physical_pages": {
+      "paired_gains": 12,
+      "group_detail": 13
+    },
+    "result": "No observed clipping, collisions or caption overlap. Detail follows the gains overview and precedes the references; allowing a float page reduced the build from 16 to 15 pages."
+  },
+  "limitations": "Existing author metadata and bibliography TODOs remain. Conventional splits overlap; the guijiao20 showcase was chosen after test inspection. This is not a submission-readiness certification."
+}

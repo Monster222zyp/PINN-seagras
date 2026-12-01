@@ -1,0 +1,2355 @@
+{
+  "normalized_components": {
+    "status": "selected",
+    "candidate_id": 41,
+    "spec": {
+      "kernel": "cubic",
+      "smoothing": 0.0,
+      "coordinates": "logCa_logE",
+      "response": "log"
+    },
+    "alpha": 0.91,
+    "teacher_cv_rmse": 0.004699735754618517,
+    "experimental_cv_rmse": 0.11920482114353496,
+    "candidate_budget": 48,
+    "valid_candidate_count": 48,
+    "failed_candidate_count": 0,
+    "failed_candidate_ids": [],
+    "synthetic_rows": 80,
+    "candidates": [
+      {
+        "candidate_id": 0,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.0,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.011973381901665416
+      },
+      {
+        "candidate_id": 1,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.0,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.013907089164858184
+      },
+      {
+        "candidate_id": 2,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.001,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.01222308734613898
+      },
+      {
+        "candidate_id": 3,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.001,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.014249707484024876
+      },
+      {
+        "candidate_id": 4,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.01,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.014162198870882665
+      },
+      {
+        "candidate_id": 5,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.01,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.016927572296823047
+      },
+      {
+        "candidate_id": 6,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.1,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.02499049296169206
+      },
+      {
+        "candidate_id": 7,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.1,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.03249305924338119
+      },
+      {
+        "candidate_id": 8,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.0,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.006789168351773591
+      },
+      {
+        "candidate_id": 9,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.0,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.008176441633637732
+      },
+      {
+        "candidate_id": 10,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.001,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.009362683222729895
+      },
+      {
+        "candidate_id": 11,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.001,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.012313370440788073
+      },
+      {
+        "candidate_id": 12,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.01,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.018716652676480355
+      },
+      {
+        "candidate_id": 13,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.01,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.027553456597649826
+      },
+      {
+        "candidate_id": 14,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.1,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.03765383720925111
+      },
+      {
+        "candidate_id": 15,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.1,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.050564640291766
+      },
+      {
+        "candidate_id": 16,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.0,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.005184825376954735
+      },
+      {
+        "candidate_id": 17,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.0,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.005198095134058863
+      },
+      {
+        "candidate_id": 18,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.001,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.01832679771880267
+      },
+      {
+        "candidate_id": 19,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.001,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.027237818727764703
+      },
+      {
+        "candidate_id": 20,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.01,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.03172245847216508
+      },
+      {
+        "candidate_id": 21,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.01,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.05172303831020248
+      },
+      {
+        "candidate_id": 22,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.1,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.06059187965860892
+      },
+      {
+        "candidate_id": 23,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.1,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.07507617771363885
+      },
+      {
+        "candidate_id": 24,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.0,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.01220835202802301
+      },
+      {
+        "candidate_id": 25,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.0,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.014742713648529164
+      },
+      {
+        "candidate_id": 26,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.001,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.012591393021697189
+      },
+      {
+        "candidate_id": 27,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.001,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.01529426655130303
+      },
+      {
+        "candidate_id": 28,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.01,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.015448653178751711
+      },
+      {
+        "candidate_id": 29,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.01,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.01944347909794936
+      },
+      {
+        "candidate_id": 30,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.1,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.028888099944546573
+      },
+      {
+        "candidate_id": 31,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.1,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.037812164031212514
+      },
+      {
+        "candidate_id": 32,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.0,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.006696614993620439
+      },
+      {
+        "candidate_id": 33,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.0,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.007531718645936532
+      },
+      {
+        "candidate_id": 34,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.001,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.011689176483985259
+      },
+      {
+        "candidate_id": 35,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.001,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.015276030274758915
+      },
+      {
+        "candidate_id": 36,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.01,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.024866842841662188
+      },
+      {
+        "candidate_id": 37,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.01,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.041840682751610174
+      },
+      {
+        "candidate_id": 38,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.1,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.047120580641412314
+      },
+      {
+        "candidate_id": 39,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.1,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.060512291806348775
+      },
+      {
+        "candidate_id": 40,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.0,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.005146181101497604
+      },
+      {
+        "candidate_id": 41,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.0,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.004699735754618517
+      },
+      {
+        "candidate_id": 42,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.001,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.028175851839457686
+      },
+      {
+        "candidate_id": 43,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.001,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.05022131290412026
+      },
+      {
+        "candidate_id": 44,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.01,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.03862040074365703
+      },
+      {
+        "candidate_id": 45,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.01,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.06053675638724847
+      },
+      {
+        "candidate_id": 46,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.1,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.07537063775709453
+      },
+      {
+        "candidate_id": 47,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.1,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.0904078705319905
+      }
+    ]
+  },
+  "raw_components": {
+    "status": "selected",
+    "candidate_id": 41,
+    "spec": {
+      "kernel": "cubic",
+      "smoothing": 0.0,
+      "coordinates": "logCa_logE",
+      "response": "log"
+    },
+    "alpha": 0.91,
+    "teacher_cv_rmse": 0.004689399463872514,
+    "experimental_cv_rmse": 0.11918335219171587,
+    "candidate_budget": 48,
+    "valid_candidate_count": 48,
+    "failed_candidate_count": 0,
+    "failed_candidate_ids": [],
+    "synthetic_rows": 80,
+    "candidates": [
+      {
+        "candidate_id": 0,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.0,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.019002149594901187
+      },
+      {
+        "candidate_id": 1,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.0,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.013919294683548416
+      },
+      {
+        "candidate_id": 2,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.001,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.01938830733033309
+      },
+      {
+        "candidate_id": 3,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.001,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.01426635690256535
+      },
+      {
+        "candidate_id": 4,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.01,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.022514355552599685
+      },
+      {
+        "candidate_id": 5,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.01,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.017034231307814656
+      },
+      {
+        "candidate_id": 6,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.1,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.04475555221028569
+      },
+      {
+        "candidate_id": 7,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.1,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.035786314680646414
+      },
+      {
+        "candidate_id": 8,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.0,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.008459407008926136
+      },
+      {
+        "candidate_id": 9,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.0,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.008348497029284353
+      },
+      {
+        "candidate_id": 10,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.001,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.010177720122192133
+      },
+      {
+        "candidate_id": 11,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.001,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.012812989133341448
+      },
+      {
+        "candidate_id": 12,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.01,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.017499960671680963
+      },
+      {
+        "candidate_id": 13,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.01,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.03171472981505659
+      },
+      {
+        "candidate_id": 14,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.1,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.04887730496154055
+      },
+      {
+        "candidate_id": 15,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.1,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.05553556504425953
+      },
+      {
+        "candidate_id": 16,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.0,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.0059584308799555214
+      },
+      {
+        "candidate_id": 17,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.0,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.004786482453004808
+      },
+      {
+        "candidate_id": 18,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.001,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.015343585869681195
+      },
+      {
+        "candidate_id": 19,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.001,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.02926337844548138
+      },
+      {
+        "candidate_id": 20,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.01,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.028456929621390417
+      },
+      {
+        "candidate_id": 21,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.01,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.06557109812681355
+      },
+      {
+        "candidate_id": 22,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.1,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.06941267825905136
+      },
+      {
+        "candidate_id": 23,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.1,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.07376178047331107
+      },
+      {
+        "candidate_id": 24,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.0,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.020910751235872927
+      },
+      {
+        "candidate_id": 25,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.0,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.012241872937456615
+      },
+      {
+        "candidate_id": 26,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.001,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.02154383775994124
+      },
+      {
+        "candidate_id": 27,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.001,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.01271909181014091
+      },
+      {
+        "candidate_id": 28,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.01,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.02647868552077104
+      },
+      {
+        "candidate_id": 29,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.01,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.016416024397281345
+      },
+      {
+        "candidate_id": 30,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.1,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.05950113872297186
+      },
+      {
+        "candidate_id": 31,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.1,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.04235766748998739
+      },
+      {
+        "candidate_id": 32,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.0,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.008855772780418271
+      },
+      {
+        "candidate_id": 33,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.0,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.00802939944126655
+      },
+      {
+        "candidate_id": 34,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.001,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.012221001086474255
+      },
+      {
+        "candidate_id": 35,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.001,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.0161702039267891
+      },
+      {
+        "candidate_id": 36,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.01,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.025301067371566933
+      },
+      {
+        "candidate_id": 37,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.01,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.04624644412492571
+      },
+      {
+        "candidate_id": 38,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.1,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.08114486272234567
+      },
+      {
+        "candidate_id": 39,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.1,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.06395428961496835
+      },
+      {
+        "candidate_id": 40,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.0,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.007065897359126825
+      },
+      {
+        "candidate_id": 41,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.0,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.004689399463872514
+      },
+      {
+        "candidate_id": 42,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.001,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.021203728842005307
+      },
+      {
+        "candidate_id": 43,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.001,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.0531321418188686
+      },
+      {
+        "candidate_id": 44,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.01,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.05034034519324746
+      },
+      {
+        "candidate_id": 45,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.01,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.07382311838802684
+      },
+      {
+        "candidate_id": 46,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.1,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.11761203321411706
+      },
+      {
+        "candidate_id": 47,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.1,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.08402637442296235
+      }
+    ]
+  },
+  "total_force": {
+    "status": "selected",
+    "candidate_id": 40,
+    "spec": {
+      "kernel": "cubic",
+      "smoothing": 0.0,
+      "coordinates": "logCa_logE",
+      "response": "direct"
+    },
+    "alpha": 0.91,
+    "teacher_cv_rmse": 0.005350709607685389,
+    "experimental_cv_rmse": 0.11902039230198173,
+    "candidate_budget": 48,
+    "valid_candidate_count": 48,
+    "failed_candidate_count": 0,
+    "failed_candidate_ids": [],
+    "synthetic_rows": 80,
+    "candidates": [
+      {
+        "candidate_id": 0,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.0,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.01677142813320437
+      },
+      {
+        "candidate_id": 1,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.0,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.015410655426649924
+      },
+      {
+        "candidate_id": 2,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.001,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.017176984372209995
+      },
+      {
+        "candidate_id": 3,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.001,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.015778266820858554
+      },
+      {
+        "candidate_id": 4,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.01,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.020294856620811777
+      },
+      {
+        "candidate_id": 5,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.01,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.018619900344813818
+      },
+      {
+        "candidate_id": 6,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.1,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.035466014760839146
+      },
+      {
+        "candidate_id": 7,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.1,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.032700889055595365
+      },
+      {
+        "candidate_id": 8,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.0,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.007942926797907496
+      },
+      {
+        "candidate_id": 9,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.0,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.007706712466854223
+      },
+      {
+        "candidate_id": 10,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.001,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.01173079556124696
+      },
+      {
+        "candidate_id": 11,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.001,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.01119203303616628
+      },
+      {
+        "candidate_id": 12,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.01,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.024539054947688235
+      },
+      {
+        "candidate_id": 13,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.01,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.023498036880689892
+      },
+      {
+        "candidate_id": 14,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.1,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.0438516340532696
+      },
+      {
+        "candidate_id": 15,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.1,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.041083083804854724
+      },
+      {
+        "candidate_id": 16,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.0,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.00561366082769776
+      },
+      {
+        "candidate_id": 17,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.0,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.005643592909624152
+      },
+      {
+        "candidate_id": 18,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.001,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.02424904502037496
+      },
+      {
+        "candidate_id": 19,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.001,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.023904839971757335
+      },
+      {
+        "candidate_id": 20,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.01,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.03923599904938952
+      },
+      {
+        "candidate_id": 21,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.01,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.038751198175831475
+      },
+      {
+        "candidate_id": 22,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.1,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.06323651682320693
+      },
+      {
+        "candidate_id": 23,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.1,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.05744325407642937
+      },
+      {
+        "candidate_id": 24,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.0,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.015428939111897813
+      },
+      {
+        "candidate_id": 25,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.0,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.014724363649427832
+      },
+      {
+        "candidate_id": 26,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.001,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.015934664981772977
+      },
+      {
+        "candidate_id": 27,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.001,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.015201292615062527
+      },
+      {
+        "candidate_id": 28,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.01,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.019687696044659732
+      },
+      {
+        "candidate_id": 29,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.01,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.01874453497675739
+      },
+      {
+        "candidate_id": 30,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.1,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.03704900239082286
+      },
+      {
+        "candidate_id": 31,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.1,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.03506435469934398
+      },
+      {
+        "candidate_id": 32,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.0,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.00752899163970054
+      },
+      {
+        "candidate_id": 33,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.0,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.007546716873653452
+      },
+      {
+        "candidate_id": 34,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.001,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.013450419121366745
+      },
+      {
+        "candidate_id": 35,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.001,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.01334119673451571
+      },
+      {
+        "candidate_id": 36,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.01,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.028947053343908433
+      },
+      {
+        "candidate_id": 37,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.01,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.028745079609371182
+      },
+      {
+        "candidate_id": 38,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.1,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.052116480223910015
+      },
+      {
+        "candidate_id": 39,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.1,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.049286251501578456
+      },
+      {
+        "candidate_id": 40,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.0,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.005350709607685389
+      },
+      {
+        "candidate_id": 41,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.0,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.005445713056083579
+      },
+      {
+        "candidate_id": 42,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.001,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.03190413117781954
+      },
+      {
+        "candidate_id": 43,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.001,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.03299198424924582
+      },
+      {
+        "candidate_id": 44,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.01,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.04485018544235716
+      },
+      {
+        "candidate_id": 45,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.01,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.04355976330128632
+      },
+      {
+        "candidate_id": 46,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.1,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.07628447458932376
+      },
+      {
+        "candidate_id": 47,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.1,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.06998616205759854
+      }
+    ]
+  },
+  "normalized_no_synthetic": {
+    "status": "selected",
+    "candidate_id": 1,
+    "spec": {
+      "kernel": "linear",
+      "smoothing": 0.0,
+      "coordinates": "logU_logE",
+      "response": "log"
+    },
+    "alpha": 0.9,
+    "teacher_cv_rmse": 0.014346182842322234,
+    "experimental_cv_rmse": 0.11833948896267918,
+    "candidate_budget": 48,
+    "valid_candidate_count": 16,
+    "failed_candidate_count": 32,
+    "failed_candidate_ids": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ],
+    "synthetic_rows": 0,
+    "candidates": [
+      {
+        "candidate_id": 0,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.0,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.014670115578249422
+      },
+      {
+        "candidate_id": 1,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.0,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.014346182842322234
+      },
+      {
+        "candidate_id": 2,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.001,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.01500138632549278
+      },
+      {
+        "candidate_id": 3,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.001,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.014743882828944895
+      },
+      {
+        "candidate_id": 4,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.01,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.01762266112641684
+      },
+      {
+        "candidate_id": 5,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.01,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.017977070657735367
+      },
+      {
+        "candidate_id": 6,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.1,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.03225161625540809
+      },
+      {
+        "candidate_id": 7,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.1,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.03766786941472658
+      },
+      {
+        "candidate_id": 8,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.0,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "failed",
+        "teacher_cv_rmse": null,
+        "failed_stage": "cv_fit",
+        "failed_fold": 0,
+        "error_type": "LinAlgError",
+        "error": "Singular matrix. The matrix of monomials evaluated at the data point coordinates does not have full column rank (2/3)."
+      },
+      {
+        "candidate_id": 9,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.0,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "failed",
+        "teacher_cv_rmse": null,
+        "failed_stage": "cv_fit",
+        "failed_fold": 0,
+        "error_type": "LinAlgError",
+        "error": "Singular matrix. The matrix of monomials evaluated at the data point coordinates does not have full column rank (2/3)."
+      },
+      {
+        "candidate_id": 10,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.001,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "failed",
+        "teacher_cv_rmse": null,
+        "failed_stage": "cv_fit",
+        "failed_fold": 0,
+        "error_type": "LinAlgError",
+        "error": "Singular matrix. The matrix of monomials evaluated at the data point coordinates does not have full column rank (2/3)."
+      },
+      {
+        "candidate_id": 11,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.001,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "failed",
+        "teacher_cv_rmse": null,
+        "failed_stage": "cv_fit",
+        "failed_fold": 0,
+        "error_type": "LinAlgError",
+        "error": "Singular matrix. The matrix of monomials evaluated at the data point coordinates does not have full column rank (2/3)."
+      },
+      {
+        "candidate_id": 12,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.01,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "failed",
+        "teacher_cv_rmse": null,
+        "failed_stage": "cv_fit",
+        "failed_fold": 0,
+        "error_type": "LinAlgError",
+        "error": "Singular matrix. The matrix of monomials evaluated at the data point coordinates does not have full column rank (2/3)."
+      },
+      {
+        "candidate_id": 13,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.01,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "failed",
+        "teacher_cv_rmse": null,
+        "failed_stage": "cv_fit",
+        "failed_fold": 0,
+        "error_type": "LinAlgError",
+        "error": "Singular matrix. The matrix of monomials evaluated at the data point coordinates does not have full column rank (2/3)."
+      },
+      {
+        "candidate_id": 14,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.1,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "failed",
+        "teacher_cv_rmse": null,
+        "failed_stage": "cv_fit",
+        "failed_fold": 0,
+        "error_type": "LinAlgError",
+        "error": "Singular matrix. The matrix of monomials evaluated at the data point coordinates does not have full column rank (2/3)."
+      },
+      {
+        "candidate_id": 15,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.1,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "failed",
+        "teacher_cv_rmse": null,
+        "failed_stage": "cv_fit",
+        "failed_fold": 0,
+        "error_type": "LinAlgError",
+        "error": "Singular matrix. The matrix of monomials evaluated at the data point coordinates does not have full column rank (2/3)."
+      },
+      {
+        "candidate_id": 16,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.0,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "failed",
+        "teacher_cv_rmse": null,
+        "failed_stage": "cv_fit",
+        "failed_fold": 0,
+        "error_type": "LinAlgError",
+        "error": "Singular matrix. The matrix of monomials evaluated at the data point coordinates does not have full column rank (2/3)."
+      },
+      {
+        "candidate_id": 17,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.0,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "failed",
+        "teacher_cv_rmse": null,
+        "failed_stage": "cv_fit",
+        "failed_fold": 0,
+        "error_type": "LinAlgError",
+        "error": "Singular matrix. The matrix of monomials evaluated at the data point coordinates does not have full column rank (2/3)."
+      },
+      {
+        "candidate_id": 18,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.001,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "failed",
+        "teacher_cv_rmse": null,
+        "failed_stage": "cv_fit",
+        "failed_fold": 0,
+        "error_type": "LinAlgError",
+        "error": "Singular matrix. The matrix of monomials evaluated at the data point coordinates does not have full column rank (2/3)."
+      },
+      {
+        "candidate_id": 19,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.001,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "failed",
+        "teacher_cv_rmse": null,
+        "failed_stage": "cv_fit",
+        "failed_fold": 0,
+        "error_type": "LinAlgError",
+        "error": "Singular matrix. The matrix of monomials evaluated at the data point coordinates does not have full column rank (2/3)."
+      },
+      {
+        "candidate_id": 20,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.01,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "failed",
+        "teacher_cv_rmse": null,
+        "failed_stage": "cv_fit",
+        "failed_fold": 0,
+        "error_type": "LinAlgError",
+        "error": "Singular matrix. The matrix of monomials evaluated at the data point coordinates does not have full column rank (2/3)."
+      },
+      {
+        "candidate_id": 21,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.01,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "failed",
+        "teacher_cv_rmse": null,
+        "failed_stage": "cv_fit",
+        "failed_fold": 0,
+        "error_type": "LinAlgError",
+        "error": "Singular matrix. The matrix of monomials evaluated at the data point coordinates does not have full column rank (2/3)."
+      },
+      {
+        "candidate_id": 22,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.1,
+          "coordinates": "logU_logE",
+          "response": "direct"
+        },
+        "status": "failed",
+        "teacher_cv_rmse": null,
+        "failed_stage": "cv_fit",
+        "failed_fold": 0,
+        "error_type": "LinAlgError",
+        "error": "Singular matrix. The matrix of monomials evaluated at the data point coordinates does not have full column rank (2/3)."
+      },
+      {
+        "candidate_id": 23,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.1,
+          "coordinates": "logU_logE",
+          "response": "log"
+        },
+        "status": "failed",
+        "teacher_cv_rmse": null,
+        "failed_stage": "cv_fit",
+        "failed_fold": 0,
+        "error_type": "LinAlgError",
+        "error": "Singular matrix. The matrix of monomials evaluated at the data point coordinates does not have full column rank (2/3)."
+      },
+      {
+        "candidate_id": 24,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.0,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.01493520840478532
+      },
+      {
+        "candidate_id": 25,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.0,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.01518905662416348
+      },
+      {
+        "candidate_id": 26,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.001,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.01543441242310556
+      },
+      {
+        "candidate_id": 27,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.001,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.01579606772572209
+      },
+      {
+        "candidate_id": 28,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.01,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.019186975257329736
+      },
+      {
+        "candidate_id": 29,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.01,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.020504395842384913
+      },
+      {
+        "candidate_id": 30,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.1,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.03754045455726895
+      },
+      {
+        "candidate_id": 31,
+        "spec": {
+          "kernel": "linear",
+          "smoothing": 0.1,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "valid",
+        "teacher_cv_rmse": 0.046010429659035255
+      },
+      {
+        "candidate_id": 32,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.0,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "failed",
+        "teacher_cv_rmse": null,
+        "failed_stage": "cv_fit",
+        "failed_fold": 0,
+        "error_type": "LinAlgError",
+        "error": "Singular matrix. The matrix of monomials evaluated at the data point coordinates does not have full column rank (2/3)."
+      },
+      {
+        "candidate_id": 33,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.0,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "failed",
+        "teacher_cv_rmse": null,
+        "failed_stage": "cv_fit",
+        "failed_fold": 0,
+        "error_type": "LinAlgError",
+        "error": "Singular matrix. The matrix of monomials evaluated at the data point coordinates does not have full column rank (2/3)."
+      },
+      {
+        "candidate_id": 34,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.001,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "failed",
+        "teacher_cv_rmse": null,
+        "failed_stage": "cv_fit",
+        "failed_fold": 0,
+        "error_type": "LinAlgError",
+        "error": "Singular matrix. The matrix of monomials evaluated at the data point coordinates does not have full column rank (2/3)."
+      },
+      {
+        "candidate_id": 35,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.001,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "failed",
+        "teacher_cv_rmse": null,
+        "failed_stage": "cv_fit",
+        "failed_fold": 0,
+        "error_type": "LinAlgError",
+        "error": "Singular matrix. The matrix of monomials evaluated at the data point coordinates does not have full column rank (2/3)."
+      },
+      {
+        "candidate_id": 36,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.01,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "failed",
+        "teacher_cv_rmse": null,
+        "failed_stage": "cv_fit",
+        "failed_fold": 0,
+        "error_type": "LinAlgError",
+        "error": "Singular matrix. The matrix of monomials evaluated at the data point coordinates does not have full column rank (2/3)."
+      },
+      {
+        "candidate_id": 37,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.01,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "failed",
+        "teacher_cv_rmse": null,
+        "failed_stage": "cv_fit",
+        "failed_fold": 0,
+        "error_type": "LinAlgError",
+        "error": "Singular matrix. The matrix of monomials evaluated at the data point coordinates does not have full column rank (2/3)."
+      },
+      {
+        "candidate_id": 38,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.1,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "failed",
+        "teacher_cv_rmse": null,
+        "failed_stage": "cv_fit",
+        "failed_fold": 0,
+        "error_type": "LinAlgError",
+        "error": "Singular matrix. The matrix of monomials evaluated at the data point coordinates does not have full column rank (2/3)."
+      },
+      {
+        "candidate_id": 39,
+        "spec": {
+          "kernel": "thin_plate_spline",
+          "smoothing": 0.1,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "failed",
+        "teacher_cv_rmse": null,
+        "failed_stage": "cv_fit",
+        "failed_fold": 0,
+        "error_type": "LinAlgError",
+        "error": "Singular matrix. The matrix of monomials evaluated at the data point coordinates does not have full column rank (2/3)."
+      },
+      {
+        "candidate_id": 40,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.0,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "failed",
+        "teacher_cv_rmse": null,
+        "failed_stage": "cv_fit",
+        "failed_fold": 0,
+        "error_type": "LinAlgError",
+        "error": "Singular matrix. The matrix of monomials evaluated at the data point coordinates does not have full column rank (2/3)."
+      },
+      {
+        "candidate_id": 41,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.0,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "failed",
+        "teacher_cv_rmse": null,
+        "failed_stage": "cv_fit",
+        "failed_fold": 0,
+        "error_type": "LinAlgError",
+        "error": "Singular matrix. The matrix of monomials evaluated at the data point coordinates does not have full column rank (2/3)."
+      },
+      {
+        "candidate_id": 42,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.001,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "failed",
+        "teacher_cv_rmse": null,
+        "failed_stage": "cv_fit",
+        "failed_fold": 0,
+        "error_type": "LinAlgError",
+        "error": "Singular matrix. The matrix of monomials evaluated at the data point coordinates does not have full column rank (2/3)."
+      },
+      {
+        "candidate_id": 43,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.001,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "failed",
+        "teacher_cv_rmse": null,
+        "failed_stage": "cv_fit",
+        "failed_fold": 0,
+        "error_type": "LinAlgError",
+        "error": "Singular matrix. The matrix of monomials evaluated at the data point coordinates does not have full column rank (2/3)."
+      },
+      {
+        "candidate_id": 44,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.01,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "failed",
+        "teacher_cv_rmse": null,
+        "failed_stage": "cv_fit",
+        "failed_fold": 0,
+        "error_type": "LinAlgError",
+        "error": "Singular matrix. The matrix of monomials evaluated at the data point coordinates does not have full column rank (2/3)."
+      },
+      {
+        "candidate_id": 45,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.01,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "failed",
+        "teacher_cv_rmse": null,
+        "failed_stage": "cv_fit",
+        "failed_fold": 0,
+        "error_type": "LinAlgError",
+        "error": "Singular matrix. The matrix of monomials evaluated at the data point coordinates does not have full column rank (2/3)."
+      },
+      {
+        "candidate_id": 46,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.1,
+          "coordinates": "logCa_logE",
+          "response": "direct"
+        },
+        "status": "failed",
+        "teacher_cv_rmse": null,
+        "failed_stage": "cv_fit",
+        "failed_fold": 0,
+        "error_type": "LinAlgError",
+        "error": "Singular matrix. The matrix of monomials evaluated at the data point coordinates does not have full column rank (2/3)."
+      },
+      {
+        "candidate_id": 47,
+        "spec": {
+          "kernel": "cubic",
+          "smoothing": 0.1,
+          "coordinates": "logCa_logE",
+          "response": "log"
+        },
+        "status": "failed",
+        "teacher_cv_rmse": null,
+        "failed_stage": "cv_fit",
+        "failed_fold": 0,
+        "error_type": "LinAlgError",
+        "error": "Singular matrix. The matrix of monomials evaluated at the data point coordinates does not have full column rank (2/3)."
+      }
+    ]
+  }
+}

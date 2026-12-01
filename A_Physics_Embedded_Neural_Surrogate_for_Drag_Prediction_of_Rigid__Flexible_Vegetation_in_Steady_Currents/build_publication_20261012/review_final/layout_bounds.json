@@ -1,0 +1,156 @@
+[
+  {
+    "pdf_page": 1,
+    "word_count": 82,
+    "text_bounds_bp": [
+      37.613,
+      81.498315,
+      504.809127,
+      717.935847
+    ],
+    "off_page_words": []
+  },
+  {
+    "pdf_page": 2,
+    "word_count": 692,
+    "text_bounds_bp": [
+      37.613,
+      91.181315,
+      557.663054,
+      762.842847
+    ],
+    "off_page_words": []
+  },
+  {
+    "pdf_page": 3,
+    "word_count": 852,
+    "text_bounds_bp": [
+      37.613,
+      84.457245,
+      557.667305,
+      780.775847
+    ],
+    "off_page_words": []
+  },
+  {
+    "pdf_page": 4,
+    "word_count": 957,
+    "text_bounds_bp": [
+      37.364,
+      84.457245,
+      557.664489,
+      780.775847
+    ],
+    "off_page_words": []
+  },
+  {
+    "pdf_page": 5,
+    "word_count": 708,
+    "text_bounds_bp": [
+      37.613,
+      84.539965,
+      557.663513,
+      780.775847
+    ],
+    "off_page_words": []
+  },
+  {
+    "pdf_page": 6,
+    "word_count": 870,
+    "text_bounds_bp": [
+      37.613,
+      84.457245,
+      557.667262,
+      780.775847
+    ],
+    "off_page_words": []
+  },
+  {
+    "pdf_page": 7,
+    "word_count": 890,
+    "text_bounds_bp": [
+      37.613,
+      84.407432,
+      557.66419,
+      780.776847
+    ],
+    "off_page_words": []
+  },
+  {
+    "pdf_page": 8,
+    "word_count": 752,
+    "text_bounds_bp": [
+      37.613,
+      91.182183,
+      557.662025,
+      780.775847
+    ],
+    "off_page_words": []
+  },
+  {
+    "pdf_page": 9,
+    "word_count": 498,
+    "text_bounds_bp": [
+      37.613,
+      89.430876,
+      557.662025,
+      780.775847
+    ],
+    "off_page_words": []
+  },
+  {
+    "pdf_page": 10,
+    "word_count": 703,
+    "text_bounds_bp": [
+      37.613,
+      91.102482,
+      557.66663,
+      780.775847
+    ],
+    "off_page_words": []
+  },
+  {
+    "pdf_page": 11,
+    "word_count": 589,
+    "text_bounds_bp": [
+      37.613,
+      89.430191,
+      557.666501,
+      780.775847
+    ],
+    "off_page_words": []
+  },
+  {
+    "pdf_page": 12,
+    "word_count": 494,
+    "text_bounds_bp": [
+      37.613,
+      102.187789,
+      557.665531,
+      780.775847
+    ],
+    "off_page_words": []
+  },
+  {
+    "pdf_page": 13,
+    "word_count": 647,
+    "text_bounds_bp": [
+      37.613,
+      91.102482,
+      557.664449,
+      780.775847
+    ],
+    "off_page_words": []
+  },
+  {
+    "pdf_page": 14,
+    "word_count": 722,
+    "text_bounds_bp": [
+      37.613,
+      84.457245,
+      557.666171,
+      780.775847
+    ],
+    "off_page_words": []
+  }
+]

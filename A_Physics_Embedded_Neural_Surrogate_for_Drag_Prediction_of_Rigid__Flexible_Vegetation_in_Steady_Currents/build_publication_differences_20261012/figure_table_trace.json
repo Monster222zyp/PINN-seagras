@@ -1,0 +1,388 @@
+{
+  "schema_version": 1,
+  "manuscript": {
+    "path": "A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/manuscript.tex",
+    "sha256": "b0a6e95accb94f08ee7ffb6164a90e3dcf4c84ca500cb32a649c17051feb4370"
+  },
+  "trace_generator": {
+    "path": "A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/scripts/build_publication_trace.py",
+    "sha256": "8acfeaec348d1c02178768ae9bb2032826d266eb07f9f6c9cdec3d1b980d1a71"
+  },
+  "scope": "Six manuscript figures and seven tables. Caption and supporting prose are copied from the actual current TeX, not inferred or invented. Hashes bind this trace to this version.",
+  "artifacts": [
+    {
+      "label": "fig:modular_architecture",
+      "source_tex": {
+        "path": "A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/manuscript.tex",
+        "sha256": "b0a6e95accb94f08ee7ffb6164a90e3dcf4c84ca500cb32a649c17051feb4370"
+      },
+      "source_data": [
+        {
+          "path": "myproject/experiment_results/no_anchor_20261008/regime_predictor.py",
+          "sha256": "e314d5a653363cca4f7bb0dbee5d31509c17f2a02eb605534b9df689c601dbf6"
+        },
+        {
+          "path": "myproject/experiment_results/no_anchor_20261008/modular_predictor.py",
+          "sha256": "aac3dfff7df8c67269ad19b8ca2bb99f9f03e6be36ad34560db50f1225df0063"
+        },
+        {
+          "path": "myproject/experiment_results/no_anchor_20261008/regime_comparison.py",
+          "sha256": "59d0484c9519698155aed9e1e3ddfb1cb6f1061b525fb2b9dc73ec1cbdd8f344"
+        }
+      ],
+      "caption_claim": "Modular surrogate for drag prediction. Source and synthetic solver labels train angle-specific RBFs. Source data determine the gain, and out-of-fold (OOF) errors select the teacher and blend. Predicted force ratios and tip angles enter the fixed physical assembly to give $A$, followed by the corrected force $p$. Here $Q$ is the column-force scale, $S_c$ is the shielding factor and $G_g$ is the stiffness-dependent gain for geometry $g$. Eight target measurements optionally fit four nonnegative output scales after the source model is frozen. Solid arrows indicate inference; dashed arrows indicate fitting or selection. Target solver labels are excluded, and inference requires no MATLAB execution.",
+      "supported_manuscript_claims": [
+        "The saved artifact contains the RBFs, gain coefficients, blend coefficient, and, when applicable, target-calibration scalars. The separate \\texttt{regime\\_predictor.py} consumes this artifact and a matrix of 17 physical inputs. It does not import a training-data loader or call MATLAB. Neither measured target force nor target solver output is an inference input. Figure~\\ref{fig:modular_architecture} summarizes the main prediction path and the separate anchor-calibration step."
+      ],
+      "limitations": "Conceptual architecture, not performance data or a neural network. Training uses allowed solver labels; no MATLAB execution at inference. Optional anchor calibration is separate.",
+      "rendered_assets": [
+        {
+          "path": "A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/framework_20261012_restrained/revision_01/framework.pdf",
+          "sha256": "41bd66ce8cc8209991ada63fb958bae517b64be25f2a33b69214017a41fbf30d"
+        }
+      ],
+      "transformation_script": {
+        "path": "A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/scripts/plot_framework.py",
+        "sha256": "098bf456ef90c3e0d1228999a3a73a06256c9a662e359dfed100cd349db5d4cb"
+      }
+    },
+    {
+      "label": "fig:target_curves",
+      "source_tex": {
+        "path": "A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/manuscript.tex",
+        "sha256": "b0a6e95accb94f08ee7ffb6164a90e3dcf4c84ca500cb32a649c17051feb4370"
+      },
+      "source_data": [
+        {
+          "path": "myproject/experiment_results/no_anchor_20261008/regime_comparison_v2/predictions.csv",
+          "sha256": "aea462308ca2ab78913bc9c488a391b15a2fd943930455223953c4e778d8b4b9"
+        }
+      ],
+      "caption_claim": "Exploratory transfer to Rguijiao. Rows show widths of 20 and 10 mm; columns show orientation labels 0 and 180, which identify leaf arrangements rather than a common angle for every leaf. Lines connect only the 19 saved predictions per curve. Black circles mark 17 common test observations per curve; open diamonds mark two calibration anchors at $U=0.475$ and 0.500 m s$^{-1}$, with their range shaded. Every method's common68 score excludes all eight anchors. The separate target76 evaluation uses all observations for MATLAB and the no-anchor modular model only. Relative to MATLAB, the no-anchor model improves two curves and worsens two on both subsets. Its inference needs no MATLAB execution, although training uses source and synthetic solver labels.",
+      "supported_manuscript_claims": [
+        "The separate evaluation on all 76 target observations gives no-anchor $R^2=0.977609$ and RMSE $=0.093866$ N, versus $R^2=0.972696$ and RMSE $=0.103653$ N for MATLAB. This 76-row score is not ranked against the calibrated 68-row score. Figure~\\ref{fig:target_curves} shows the four target force--velocity curves and distinguishes the eight calibration observations from the common test subset."
+      ],
+      "limitations": "Only the 19 stored points per curve are connected. Eight anchors are separate from common68; two configurations improve and two worsen.",
+      "rendered_assets": [
+        {
+          "path": "A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/publication_20261012_final/target_curves.pdf",
+          "sha256": "e6ca7fa4322819b6a8a5ec6b55bc598a1d8e1f7f48dfc80d1697dd8ad2665863"
+        }
+      ],
+      "transformation_script": {
+        "path": "A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/scripts/plot_publication_figures.py",
+        "sha256": "11b9f4fa73d57223cf6cc9eb1df2f736ef5529c30ed65228c4b36a078007c68b"
+      }
+    },
+    {
+      "label": "fig:test_errors",
+      "source_tex": {
+        "path": "A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/manuscript.tex",
+        "sha256": "b0a6e95accb94f08ee7ffb6164a90e3dcf4c84ca500cb32a649c17051feb4370"
+      },
+      "source_data": [
+        {
+          "path": "myproject/experiment_results/no_anchor_20261008/regime_comparison_v2/predictions.csv",
+          "sha256": "aea462308ca2ab78913bc9c488a391b15a2fd943930455223953c4e778d8b4b9"
+        },
+        {
+          "path": "myproject/experiment_results/no_anchor_20261008/regime_comparison_v2/results.json",
+          "sha256": "455a1c5ae854c661df2aa7c734bb0c962752fed33d7e7e5454aa0e46377d17f5"
+        }
+      ],
+      "caption_claim": "Exploratory test RMSE under distinct evaluation regimes on a common horizontal scale: (a) common68, with all eight anchors excluded for every method; (b) the separate target76 evaluation for MATLAB and the no-anchor modular surrogate; and (c) five conventional splits with 180 training and 48 test records, ordered by seeds 1, 7, 42, 123, and 200. Thin gray connectors in (c) pair MATLAB and modular errors on identical test rows. Eight-anchor calibration increases common68 RMSE relative to the no-anchor model and has no target76 score. The conventional splits overlap and describe partition sensitivity, not independent experimental replications.",
+      "supported_manuscript_claims": [
+        "Across the five 180/48 splits, mean pooled test $R^2$ is $0.973019\\pm0.002663$ for the modular surrogate and $0.966291\\pm0.005121$ for MATLAB. Mean RMSE is $0.119963\\pm0.013809$ N versus $0.134018\\pm0.018358$ N, and mean MAE is $0.085673\\pm0.006445$ N versus $0.096853\\pm0.009774$ N (Table~\\ref{tab:normal_test}). The surrogate has lower pooled test RMSE in every seed. Figure~\\ref{fig:test_errors} pairs each split's MATLAB and modular errors so that split-to-split variation remains visible."
+      ],
+      "limitations": "68 and 76 target sets remain separate; normal-split pairs use identical rows. Nonzero RMSE point-plot axis; no bars or significance claims.",
+      "rendered_assets": [
+        {
+          "path": "A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/publication_20261012_final/test_errors.pdf",
+          "sha256": "8e10147bfcd2310087e7d4022f1c76d89535d25b0e09a1edb61e6ea87c39057e"
+        }
+      ],
+      "transformation_script": {
+        "path": "A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/scripts/plot_publication_figures.py",
+        "sha256": "11b9f4fa73d57223cf6cc9eb1df2f736ef5529c30ed65228c4b36a078007c68b"
+      }
+    },
+    {
+      "label": "fig:normal_six_groups",
+      "source_tex": {
+        "path": "A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/manuscript.tex",
+        "sha256": "b0a6e95accb94f08ee7ffb6164a90e3dcf4c84ca500cb32a649c17051feb4370"
+      },
+      "source_data": [
+        {
+          "path": "myproject/experiment_results/no_anchor_20261008/regime_comparison_v2/predictions.csv",
+          "sha256": "aea462308ca2ab78913bc9c488a391b15a2fd943930455223953c4e778d8b4b9"
+        },
+        {
+          "path": "myproject/experiment_results/no_anchor_20261008/regime_comparison_v2/six_group_test_metrics.csv",
+          "sha256": "402dc2c31b9004c1177d4b428951802a916c5168b9e2483c90c0c92f4372d5bb"
+        },
+        {
+          "path": "myproject/experiment_results/no_anchor_20261008/regime_comparison_v2/six_group_test_summary.json",
+          "sha256": "a27683580f6a6fa99823e6eb2d1819dbb275e8da2e9ec5617a0e308b544f12d0"
+        }
+      ],
+      "caption_claim": "Paired differences between the modular surrogate and MATLAB in conventional testing: (a) RMSE reduction, $\\mathrm{RMSE}_{\\mathrm{MATLAB}}-\\mathrm{RMSE}_{\\mathrm{modular}}$, and (b) $R^2$ gain, $R^2_{\\mathrm{modular}}-R^2_{\\mathrm{MATLAB}}$. Positive values favor the modular model. Small markers show the five split-wise differences, ordered from top to bottom by seeds 1, 7, 42, 123 and 200; large markers and intervals show their mean $\\pm$ sample SD. Each group has eight test records per split, four per orientation. SD is computed from the paired differences and describes variation across overlapping splits, not a confidence interval. All six groups are shown, including the slightly unfavorable mean result for PVC at 20 mm.",
+      "supported_manuscript_claims": [
+        "Material-wise mean test $R^2$ is 0.967181, 0.972825, and 0.956040 for PVC, Rguijiao, and guijiao, compared with 0.964789, 0.962775, and 0.926798 for MATLAB. The improvement is not universal at the material--seed level: PVC RMSE increases for seeds 123 and 200. The six material--width groups give a further qualification (Table~\\ref{tab:six_groups}): PVC at 20 mm has slightly lower mean $R^2$ for the modular model (0.9633 versus 0.9640) and slightly higher mean RMSE (0.2105 versus 0.2085 N), whereas the other five groups have higher mean $R^2$. Each group contains eight test records per split, four per orientation. Figure~\\ref{fig:normal_six_groups} shows paired RMSE reductions and $R^2$ gains for all six groups. Positive differences favor the modular model. Individual markers show the five split-wise differences; intervals show their mean $\\pm$ sample SD. These intervals describe partition variation across overlapping splits, not uncertainty from independent experiments.",
+        "The largest relative reduction in mean test RMSE occurs for guijiao at 20 mm: from 0.124415 N for MATLAB to 0.088537 N for the modular model, a reduction of 28.84\\%. RMSE is lower in all five splits. Figure~\\ref{fig:normal_group_detail} shows the predictions and signed residuals for both orientations, using all 40 test appearances of 26 distinct experimental rows in this group. This group was selected after inspecting the six-group results as a descriptive example; the complete group comparison remains in Figure~\\ref{fig:normal_six_groups} and Table~\\ref{tab:six_groups}."
+      ],
+      "limitations": "Paired RMSE reduction and R2 gain, each positive for improvement. Mean +/- sample SD of five split-wise differences, ddof=1, not CI. All six groups retained, including PVC20 deterioration.",
+      "rendered_assets": [
+        {
+          "path": "A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/method_differences_20261012/revision_01/normal_group_gains.pdf",
+          "sha256": "80fad10c133ace1ea9970f08ca9ce374f3f2f743e31a032703280726447c6502"
+        }
+      ],
+      "transformation_script": {
+        "path": "A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/scripts/plot_method_differences.py",
+        "sha256": "1d023f9424b971f6674603b8eb3a19a26ff9866085b9848aece7ea5cb61caa21"
+      }
+    },
+    {
+      "label": "fig:normal_group_detail",
+      "source_tex": {
+        "path": "A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/manuscript.tex",
+        "sha256": "b0a6e95accb94f08ee7ffb6164a90e3dcf4c84ca500cb32a649c17051feb4370"
+      },
+      "source_data": [
+        {
+          "path": "myproject/experiment_results/no_anchor_20261008/regime_comparison_v2/predictions.csv",
+          "sha256": "aea462308ca2ab78913bc9c488a391b15a2fd943930455223953c4e778d8b4b9"
+        },
+        {
+          "path": "myproject/experiment_results/no_anchor_20261008/regime_comparison_v2/six_group_test_metrics.csv",
+          "sha256": "402dc2c31b9004c1177d4b428951802a916c5168b9e2483c90c0c92f4372d5bb"
+        },
+        {
+          "path": "myproject/experiment_results/no_anchor_20261008/regime_comparison_v2/six_group_test_summary.json",
+          "sha256": "a27683580f6a6fa99823e6eb2d1819dbb275e8da2e9ec5617a0e308b544f12d0"
+        }
+      ],
+      "caption_claim": "Conventional-test predictions for guijiao, 20 mm, selected after inspecting the six groups for the largest relative reduction in mean RMSE. Columns show orientation labels 0 and 180; (a,b) show drag force and (c,d) signed residuals, prediction minus experiment. Crosses denote measurements, open circles MATLAB and squares all eligible modular test predictions. Measurements and MATLAB are drawn once per distinct input; modular markers use fixed seed offsets of up to $\\pm0.008$ m s$^{-1}$ horizontally for visibility only. Both orientations use the same force and residual scales. All 40 test appearances from five overlapping splits are included, representing 26 unique rows: 20 appearances of 13 rows per orientation. The annotated RMSEs are means of five group-level test metrics; the percentage reduction is computed from these means. No curve is fitted through the displayed points.",
+      "supported_manuscript_claims": [
+        "The largest relative reduction in mean test RMSE occurs for guijiao at 20 mm: from 0.124415 N for MATLAB to 0.088537 N for the modular model, a reduction of 28.84\\%. RMSE is lower in all five splits. Figure~\\ref{fig:normal_group_detail} shows the predictions and signed residuals for both orientations, using all 40 test appearances of 26 distinct experimental rows in this group. This group was selected after inspecting the six-group results as a descriptive example; the complete group comparison remains in Figure~\\ref{fig:normal_six_groups} and Table~\\ref{tab:six_groups}."
+      ],
+      "limitations": "Descriptive showcase chosen by largest relative reduction of five-split mean test RMSE. Both orientations and all five splits retained; repeated test appearances are not independent observations. Conventional testing is not no-anchor transfer.",
+      "rendered_assets": [
+        {
+          "path": "A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/method_differences_20261012/revision_01/normal_group_detail.pdf",
+          "sha256": "a7dc91f3db65e52f383c90a938ba0b2c3dedc13339593d6b1d4034a30db6c4ff"
+        }
+      ],
+      "transformation_script": {
+        "path": "A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/scripts/plot_method_differences.py",
+        "sha256": "1d023f9424b971f6674603b8eb3a19a26ff9866085b9848aece7ea5cb61caa21"
+      }
+    },
+    {
+      "label": "fig:architecture",
+      "source_tex": {
+        "path": "A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/manuscript.tex",
+        "sha256": "b0a6e95accb94f08ee7ffb6164a90e3dcf4c84ca500cb32a649c17051feb4370"
+      },
+      "source_data": [
+        {
+          "path": "myproject/train_latent_physics_pinn.py",
+          "sha256": "42dbe70e41a37c9174f8ec65b418c143cf349d1a47a252df53db808a80bfa12a"
+        }
+      ],
+      "caption_claim": "Historical neural architecture. The bounded neural residual uses a detached physical-force scale, shown by the dashed connection. The beam block in the historical implementation has the length-normalization inconsistency described in \\ref{app:beam}; this diagram is not evidence of a corrected or protocol-matched neural experiment. The main RBF method is defined in Section~\\ref{sec:modular}.",
+      "supported_manuscript_claims": [
+        "The raw input contains 17 quantities,\n\\begin{equation}\n\\begin{split}\n\\mathbf{x}_{\\mathrm{raw}}=[&U,Re,Ca,E,h,t,\\theta_1,\\theta_2,\\theta_3,D,H,L,\\\\\n&H_{\\mathrm{soft}},b,N_c,C_{D,l}^{0},C_{D,s}^{0}].\n\\end{split}\n\\end{equation}\nDeterministic transformations expand them to 23 engineered features, including normalized dimensional variables, logarithmic stiffness/scaling variables, and periodic angle representations. The encoder has five hidden layers of width 256 and a 10-dimensional latent head. A separate parameter network receives material and geometry variables $(\\log_{10}E,h,\\boldsymbol\\theta)$ and predicts six bounded effective parameters: stem and leaf drag coefficients, a shielding coefficient, and three column corrections. In the historical configuration described here, the physical parameters come from this network; the tenth latent coordinate supplies the bounded discrepancy correction. Figure~\\ref{fig:architecture} records this architecture."
+      ],
+      "limitations": "Historical neural schematic only; detached residual scale and historical beam normalization caveat do not establish a corrected or protocol-matched experiment.",
+      "rendered_assets": [],
+      "manual_derivation": "Native TikZ schematic in the labeled figure environment of manuscript.tex. Node labels and arrows describe the retained historical implementation; no numerical transformation.",
+      "diagram_tex_sha256": "fd3760a4c3f06052b583523b53b1cdaa2bf41fe3c9ddf798a1f1e8c33d1fa32c"
+    },
+    {
+      "label": "tab:dataset",
+      "source_tex": {
+        "path": "A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/tables/publication_20261012/dataset.tex",
+        "sha256": "51fb4c633f2e939b1048d6c2e1ed8c3bda9f36afe8fe87c434573172915eb230"
+      },
+      "source_data": [
+        {
+          "path": "A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/full_228_experimental_with_predictions.csv",
+          "sha256": "97ea145193369e16b5a616c0a49a73b2e8902a8d9acf6ea9cfa9cf4318d7d65f"
+        }
+      ],
+      "caption_claim": "Experimental matrix used in the present study.",
+      "supported_manuscript_claims": [
+        "The dataset contains three materials, four geometries per material, and 19 velocities per geometry, giving 228 measurements (Table~\\ref{tab:dataset}). Velocity ranges from 0.05 to 0.50 m s$^{-1}$ in increments of 0.025 m s$^{-1}$. The four geometries combine $h=0.01$ or 0.02 m with two leaf-orientation arrangements, denoted by the configuration labels ``0'' and ``180''. These labels identify arrangements rather than a common angle assigned to every leaf. The original column-angle inputs are preserved. The remaining dimensions are $D=0.025$ m, $H=0.23$ m, $L=0.08$ m, flexible-region height $H_{\\mathrm{soft}}=0.20$ m, column spacing parameter $b=0.0275$ m, and five leaves per column."
+      ],
+      "limitations": "Counts describe the existing 228-record matrix; original orientation labels and angles are preserved.",
+      "rendered_assets": [],
+      "transformation_script": {
+        "path": "A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/scripts/build_publication_tables.py",
+        "sha256": "7012b56583be629b12f2232e5d3f68336e48e5fa862cf50de39a15a6f043aa03"
+      }
+    },
+    {
+      "label": "tab:transfer_matched",
+      "source_tex": {
+        "path": "A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/tables/publication_20261012/transfer_matched.tex",
+        "sha256": "45ecf7a1941681454b5dc8282a306de8698e45706bc5b34e2c97e1ac226cd30c"
+      },
+      "source_data": [
+        {
+          "path": "myproject/experiment_results/no_anchor_20261008/regime_comparison_v2/results.json",
+          "sha256": "455a1c5ae854c661df2aa7c734bb0c962752fed33d7e7e5454aa0e46377d17f5"
+        },
+        {
+          "path": "myproject/experiment_results/no_anchor_20261008/regime_comparison_v2/predictions.csv",
+          "sha256": "aea462308ca2ab78913bc9c488a391b15a2fd943930455223953c4e778d8b4b9"
+        }
+      ],
+      "caption_claim": "Exploratory cross-material transfer to Rguijiao on the common non-anchor target subset and the separate full target set.",
+      "supported_manuscript_claims": [
+        "On the common 68 non-anchor target rows, the no-anchor modular surrogate achieves $R^2=0.974759$ and RMSE $=0.088954$ N, compared with $R^2=0.966386$ and RMSE $=0.102654$ N for MATLAB (Table~\\ref{tab:transfer_matched}). This is a 13.35\\% reduction in RMSE on identical observations. The eight-anchor scalar calibration gives $R^2=0.967668$ and RMSE $=0.100677$ N. Its RMSE is 13.18\\% higher than the no-anchor value, although slightly below MATLAB. The completed comparison therefore provides no calibration gain for this rule and anchor placement. The rule is reported as evaluated; the 68 test observations are not used to revise it."
+      ],
+      "limitations": "Common68 excludes eight calibration anchors for every method; target76 is a separate MATLAB/no-anchor comparison. Exploratory evaluation.",
+      "rendered_assets": [],
+      "transformation_script": {
+        "path": "A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/scripts/build_publication_tables.py",
+        "sha256": "7012b56583be629b12f2232e5d3f68336e48e5fa862cf50de39a15a6f043aa03"
+      }
+    },
+    {
+      "label": "tab:normal_test",
+      "source_tex": {
+        "path": "A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/tables/publication_20261012/normal_test.tex",
+        "sha256": "a8fd0512e2cddf8c4dfb0abe4520ebf81625ad044187abfb167c7bfd404316a6"
+      },
+      "source_data": [
+        {
+          "path": "myproject/experiment_results/no_anchor_20261008/regime_comparison_v2/results.json",
+          "sha256": "455a1c5ae854c661df2aa7c734bb0c962752fed33d7e7e5454aa0e46377d17f5"
+        }
+      ],
+      "caption_claim": "Conventional held-out test performance: mean $\\pm$ sample SD across five overlapping splits. Each split has 48 pooled test records and 16 per material.",
+      "supported_manuscript_claims": [
+        "Across the five 180/48 splits, mean pooled test $R^2$ is $0.973019\\pm0.002663$ for the modular surrogate and $0.966291\\pm0.005121$ for MATLAB. Mean RMSE is $0.119963\\pm0.013809$ N versus $0.134018\\pm0.018358$ N, and mean MAE is $0.085673\\pm0.006445$ N versus $0.096853\\pm0.009774$ N (Table~\\ref{tab:normal_test}). The surrogate has lower pooled test RMSE in every seed. Figure~\\ref{fig:test_errors} pairs each split's MATLAB and modular errors so that split-to-split variation remains visible.",
+        "Table~\\ref{tab:normal_train} separates fitted-set metrics from the test results in Table~\\ref{tab:normal_test}. The statistics are computed from the five saved training partitions, with sample standard deviation across seeds. Synthetic rows are not included."
+      ],
+      "limitations": "Mean and sample SD of five per-split metrics; overlapping splits are not independent experiments or confidence intervals.",
+      "rendered_assets": [],
+      "transformation_script": {
+        "path": "A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/scripts/build_publication_tables.py",
+        "sha256": "7012b56583be629b12f2232e5d3f68336e48e5fa862cf50de39a15a6f043aa03"
+      }
+    },
+    {
+      "label": "tab:six_groups",
+      "source_tex": {
+        "path": "A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/tables/publication_20261012/six_groups.tex",
+        "sha256": "8160a08b9d25b2f0e0d83568c75276b1d63b9a1dbb9fcb9ff5ffb9ca60a0f18d"
+      },
+      "source_data": [
+        {
+          "path": "myproject/experiment_results/no_anchor_20261008/regime_comparison_v2/six_group_test_metrics.csv",
+          "sha256": "402dc2c31b9004c1177d4b428951802a916c5168b9e2483c90c0c92f4372d5bb"
+        },
+        {
+          "path": "myproject/experiment_results/no_anchor_20261008/regime_comparison_v2/six_group_test_summary.json",
+          "sha256": "a27683580f6a6fa99823e6eb2d1819dbb275e8da2e9ec5617a0e308b544f12d0"
+        }
+      ],
+      "caption_claim": "Conventional held-out performance by material and leaf width: mean $\\pm$ sample SD across five overlapping splits, each with 180 training and 48 test records. Every group has eight test records per split, four per orientation.",
+      "supported_manuscript_claims": [
+        "Material-wise mean test $R^2$ is 0.967181, 0.972825, and 0.956040 for PVC, Rguijiao, and guijiao, compared with 0.964789, 0.962775, and 0.926798 for MATLAB. The improvement is not universal at the material--seed level: PVC RMSE increases for seeds 123 and 200. The six material--width groups give a further qualification (Table~\\ref{tab:six_groups}): PVC at 20 mm has slightly lower mean $R^2$ for the modular model (0.9633 versus 0.9640) and slightly higher mean RMSE (0.2105 versus 0.2085 N), whereas the other five groups have higher mean $R^2$. Each group contains eight test records per split, four per orientation. Figure~\\ref{fig:normal_six_groups} shows paired RMSE reductions and $R^2$ gains for all six groups. Positive differences favor the modular model. Individual markers show the five split-wise differences; intervals show their mean $\\pm$ sample SD. These intervals describe partition variation across overlapping splits, not uncertainty from independent experiments.",
+        "The largest relative reduction in mean test RMSE occurs for guijiao at 20 mm: from 0.124415 N for MATLAB to 0.088537 N for the modular model, a reduction of 28.84\\%. RMSE is lower in all five splits. Figure~\\ref{fig:normal_group_detail} shows the predictions and signed residuals for both orientations, using all 40 test appearances of 26 distinct experimental rows in this group. This group was selected after inspecting the six-group results as a descriptive example; the complete group comparison remains in Figure~\\ref{fig:normal_six_groups} and Table~\\ref{tab:six_groups}."
+      ],
+      "limitations": "Eight test rows per group per split; sample SD measures partition variation. PVC20 exception retained.",
+      "rendered_assets": [],
+      "transformation_script": {
+        "path": "A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/scripts/build_publication_tables.py",
+        "sha256": "7012b56583be629b12f2232e5d3f68336e48e5fa862cf50de39a15a6f043aa03"
+      }
+    },
+    {
+      "label": "tab:representation_ablation",
+      "source_tex": {
+        "path": "A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/tables/publication_20261012/representation_ablation.tex",
+        "sha256": "ecd8c3684d14f02235a6dff469ab95a336c5088954558b17468506d93f437215"
+      },
+      "source_data": [
+        {
+          "path": "myproject/experiment_results/no_anchor_20261008/representation_ablation_v2/results.json",
+          "sha256": "7a61c86b6de599fe5ce35996242fdb2e2c8f32c8fdcf8b13c33865f4f8bf6a85"
+        },
+        {
+          "path": "myproject/experiment_results/no_anchor_20261008/representation_ablation_v2/selection.json",
+          "sha256": "69b761ead2f9ed74a70845af8a016c0a98d182b47866de0850d71cc4f947893c"
+        },
+        {
+          "path": "myproject/experiment_results/no_anchor_20261008/representation_ablation_v2/predictions.csv",
+          "sha256": "105950378cc8c665c5deb82a57692a9df1d271990b658157e2e612bab75f45be"
+        }
+      ],
+      "caption_claim": "Source-selected representation ablations scored against experimental force on all target observations ($n=76$). Teacher and corrected predictions share the same target records.",
+      "supported_manuscript_claims": [
+        "Table~\\ref{tab:representation_ablation} reports the completed source-selected comparisons on the same 76 target rows. With synthetic data, normalized components give teacher $R^2=0.971627$ and corrected $R^2=0.977609$. The corresponding corrected scores are 0.972603 for dimensional components and 0.961841 for total-force regression. Corrected RMSE is 0.093866, 0.103831, and 0.122538 N, respectively. The normalized model is more accurate in this comparison, both before and after correction, but these three implementations do not exhaust the possible representations or establish superiority over neural models."
+      ],
+      "limitations": "Not a single-factor causal ablation; no-synthetic comparison changes coverage and feasible family (32 failed candidates).",
+      "rendered_assets": [],
+      "transformation_script": {
+        "path": "A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/scripts/build_publication_tables.py",
+        "sha256": "7012b56583be629b12f2232e5d3f68336e48e5fa862cf50de39a15a6f043aa03"
+      }
+    },
+    {
+      "label": "tab:robust_correction",
+      "source_tex": {
+        "path": "A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/tables/publication_20261012/robust_correction.tex",
+        "sha256": "fe75b0ca24d0cedbd29699ad3a258ff9dee7328946517f592fffca28aba9cd6b"
+      },
+      "source_data": [
+        {
+          "path": "myproject/experiment_results/no_anchor_20261008/robust_components_v2/results.json",
+          "sha256": "80fd28e6faac8952f76b15073c96e8fe167844cb40748015f495fe0a64fa4df8"
+        },
+        {
+          "path": "myproject/experiment_results/no_anchor_20261008/robust_components_v2/predictions.csv",
+          "sha256": "68fa01a1e03ec2ac13edd84f12c028cc11640be172016c4a2319c4107f0e4365"
+        }
+      ],
+      "caption_claim": "Flexible source-residual corrections evaluated on the full target set ($n=76$). All three source-selected rules are retained.",
+      "supported_manuscript_claims": [
+        "The completed correction search provides a negative transfer result (Table~\\ref{tab:robust_correction}). The models selected by pooled, worst-curve, and balanced source objectives obtain target $R^2=0.447112$, 0.941024, and 0.481203, respectively, all below the main no-anchor value of 0.977609. Pooled and balanced selection choose geometry-specific stem/leaf corrections with $\\alpha=0.95$ and 0.92; worst-curve selection chooses a width-specific stem/leaf correction with $\\alpha=0.38$."
+      ],
+      "limitations": "Source-selected exploratory negative result; 702 configuration-rule records are not independent experiments.",
+      "rendered_assets": [],
+      "transformation_script": {
+        "path": "A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/scripts/build_publication_tables.py",
+        "sha256": "7012b56583be629b12f2232e5d3f68336e48e5fa862cf50de39a15a6f043aa03"
+      }
+    },
+    {
+      "label": "tab:normal_train",
+      "source_tex": {
+        "path": "A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/tables/publication_20261012/normal_train.tex",
+        "sha256": "1c5af3485543460d00b218352d1a6519858de0fb79e2e48a96c16214a6861ebc"
+      },
+      "source_data": [
+        {
+          "path": "myproject/experiment_results/no_anchor_20261008/regime_comparison_v2/results.json",
+          "sha256": "455a1c5ae854c661df2aa7c734bb0c962752fed33d7e7e5454aa0e46377d17f5"
+        }
+      ],
+      "caption_claim": "Conventional training-set performance: mean $\\pm$ sample SD across five overlapping splits. Each split has 180 pooled training records and 60 per material; these are fitted-set scores.",
+      "supported_manuscript_claims": [
+        "Table~\\ref{tab:normal_train} separates fitted-set metrics from the test results in Table~\\ref{tab:normal_test}. The statistics are computed from the five saved training partitions, with sample standard deviation across seeds. Synthetic rows are not included."
+      ],
+      "limitations": "Fitted-set metrics only; no synthetic rows. Five per-split metrics summarized with sample SD.",
+      "rendered_assets": [],
+      "transformation_script": {
+        "path": "A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/scripts/build_publication_tables.py",
+        "sha256": "7012b56583be629b12f2232e5d3f68336e48e5fa862cf50de39a15a6f043aa03"
+      }
+    }
+  ],
+  "uncited_labels": []
+}

@@ -1,0 +1,89 @@
+{
+  "status": "accepted",
+  "selected_revision": "revision_01",
+  "verification_date": "2026-10-12",
+  "defects": [],
+  "script": "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/scripts/plot_framework.py",
+  "assets": {
+    "pdf": "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/framework_20261012_restrained/revision_01/framework.pdf",
+    "png": "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/framework_20261012_restrained/revision_01/framework.png",
+    "svg": "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/framework_20261012_restrained/revision_01/framework.svg",
+    "independent_pdf_render": "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/framework_20261012_restrained/revision_01/framework_pdf_render.png",
+    "proposed_caption": "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/framework_20261012_restrained/revision_01/proposed_caption.txt"
+  },
+  "actual_image_inspection": {
+    "selected_png_opened_with_Read": true,
+    "independent_pdf_raster_opened_with_Read": true,
+    "fresh_independent_render": "Poppler pdftoppm at 220 dpi, captured in memory; no image file written.",
+    "fresh_render_matches_inspected_raster_pixel_for_pixel": true,
+    "findings": []
+  },
+  "design": {
+    "accepted_for_less_AI_feedback": true,
+    "observations": [
+      "Four aligned open stages with short square-ended rules, STIX serif typography, and white space establish a coherent academic hierarchy.",
+      "Black and gray only; no rounded cards, shadows, stacked sheets, badges, decorative icons, or categorical color encoding.",
+      "Two compact source-fitting annotations sit above the runtime path; calibration occupies one separate lower branch.",
+      "All equations, arrowheads, and labels remain distinct in both inspected raster outputs."
+    ],
+    "english_words_excluding_math": 68
+  },
+  "scientific_accuracy": {
+    "reference": "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/manuscript.tex",
+    "reference_lines": {
+      "modular_responses_and_assembly": [142, 167],
+      "source_gain_and_blend": [172, 200],
+      "frozen_target_calibration": [222, 231]
+    },
+    "selected_coordinates": "z = (log10(Ca)/3, xi_E)",
+    "decoded_outputs": "Normalized unshielded column force rhat_c and original-convention tip angle.",
+    "assembly": "A = F_stem + sum_c S_c Q rhat_c",
+    "source_correction": "p = [1 - alpha + alpha G_g] A; caption correctly defines G_g = (1 - xi_E) a_g + xi_E b_g.",
+    "source_learning": "Source and synthetic solver labels train angle-specific RBF responses; source OOF MATLAB-total error selects the teacher. Eight unconstrained coefficients map source MATLAB totals to measured forces; source OOF experimental loss selects alpha.",
+    "physical_bypass": "Explicit solid input bypass branches to physical assembly for scale/geometry and to the gain for xi_E and geometry g.",
+    "calibration": "Source model frozen; eight measured target anchors, two per geometry, fit four nonnegative output gains. Fhat_few = gamma_g p.",
+    "arrow_semantics": "Solid arrows carry inference quantities, including frozen p into calibration. Dashed arrows indicate source fitting/selection and target-gain fitting.",
+    "target_solver_labels": "Excluded in the proposed caption and current method; no diagram edge supplies them.",
+    "neural_misrepresentation": false,
+    "original_angle_conventions_preserved": true
+  },
+  "independent_export_checks": {
+    "pdf_pages": 1,
+    "pdf_mediabox_pt": [0, 0, 520.0497637795, 255.1181102362],
+    "canvas_mm": [183.462, 90.0],
+    "svg_canvas_pt": [520.049764, 255.11811],
+    "fixed_canvas_without_tight_cropping": true,
+    "png_pixels": [4333, 2125],
+    "png_dpi": [599.9988, 599.9988],
+    "minimum_base_text_pt": 8.5,
+    "minimum_math_character_pt": 8.05,
+    "font_size_evidence": "Direct SVG text/tspan font-size inspection and decompressed PDF Tf operators agree. The only sizes below 8 pt belong to three fitted combining-hat outlines, not letters, numbers, or subscripts.",
+    "pdf_fonts_total": 7,
+    "pdf_fonts_embedded": 7,
+    "pdf_font_format": "Subset CID TrueType with Unicode maps; STIXGeneral and STIXSize symbol fonts.",
+    "pdf_raster_image_objects": 0,
+    "editable_svg_text_nodes": 31,
+    "svg_image_nodes": 0,
+    "actual_pdf_words_outside_page": [],
+    "recomputed_text_labels_outside_canvas": [],
+    "recomputed_text_overlap_pairs": [],
+    "minimum_connector_centerline_to_text_bbox_clearance_mm": 1.0715277777777672,
+    "minimum_text_contrast": 9.739769120526205,
+    "minimum_rule_contrast": 3.4522201871078138,
+    "all_10_metadata_asset_hashes_match": true,
+    "generator_matches_bundled_script_snapshot": true,
+    "pdf_sha256": "41bd66ce8cc8209991ada63fb958bae517b64be25f2a33b69214017a41fbf30d",
+    "png_sha256": "5eb7ba574269d4408b9704c937ae15d5a984da2f29943a10c9a1718d5c404671",
+    "svg_sha256": "caef35f38445ed8fa471bff04223eaabbcf5c9bbcc53895270021fea900d559e",
+    "overwrite_guard": {
+      "tested_on_existing_selected_directory": true,
+      "exit_code": 2,
+      "all_existing_files_and_hashes_unchanged": true
+    }
+  },
+  "conditions": [
+    "Include at the native 183.462 mm width to retain the verified character sizes.",
+    "Editable SVG text requires the STIX font families to be available to the editor."
+  ],
+  "scope": "Only this verification JSON was written. Verification used read-only method/script/asset inspection, in-memory rendering of fixed diagram geometry, and export checks. No scientific fitting, model inference, solver calls, numeric experiments, data edits, manuscript edits, other-figure audit, shared-file changes, or commits."
+}

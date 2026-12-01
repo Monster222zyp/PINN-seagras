@@ -1,0 +1,125 @@
+{
+  "created_utc": "2026-10-12T12:44:25.092588+00:00",
+  "title": "Physics-structured modular RBF surrogate",
+  "width_mm": 183.462,
+  "height_mm": 90.0,
+  "fixed_canvas_no_bbox_tight": true,
+  "png_dpi": 600,
+  "font_family": "STIXGeneral",
+  "math_fontset": "stix",
+  "minimum_base_font_pt": 8.5,
+  "minimum_math_character_font_pt": 8.049999999999999,
+  "english_word_count": 68,
+  "svg_text_nodes": 31,
+  "svg_embedded_images": 0,
+  "editable_svg_text": true,
+  "svg_font_note": "Text remains editable; STIXGeneral and Matplotlib's STIX math fonts must be available to an SVG editor.",
+  "pdf_fonttype": 42,
+  "background": "white",
+  "contrast": {
+    "surface": "#ffffff",
+    "palette_type": "Monochrome; no categorical color encoding or accent.",
+    "text": {
+      "#222222": 15.909984431773273,
+      "#444444": 9.739769120526205
+    },
+    "minimum_text_contrast": 9.739769120526205,
+    "text_contrast_threshold": 4.5,
+    "connector_contrast": {
+      "#222222": 15.909984431773273,
+      "#444444": 9.739769120526205
+    },
+    "light_rule_contrast": 3.4522201871078138,
+    "graphical_contrast_threshold": 3.0,
+    "pass": true,
+    "meaning_without_color": "Stage labels, explicit equations, solid inference arrows, dashed fitting arrows.",
+    "categorical_CVD_check": "Not applicable: no hue encodes a series or process category."
+  },
+  "generation_command": "/Users/zyp/miniforge3/bin/python /Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/scripts/plot_framework.py --output /Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/framework_20261012_restrained/revision_01",
+  "reproduction_note": "Use the same command with a new output directory; existing directories are refused.",
+  "python": "/Users/zyp/miniforge3/bin/python",
+  "matplotlib_version": "3.11.1",
+  "numpy_version": "2.5.1",
+  "script_path": "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/scripts/plot_framework.py",
+  "script_sha256": "098bf456ef90c3e0d1228999a3a73a06256c9a662e359dfed100cd349db5d4cb",
+  "output_directory": "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/framework_20261012_restrained/revision_01",
+  "layout_warnings": [],
+  "minimum_connector_to_text_distance_mm": 1.0715277777777672,
+  "scientific_scope": [
+    "Angle-specific radial basis interpolation with selected log10(Ca)/3 and xi_E coordinates.",
+    "Decoded normalized unshielded column forces and tip angles enter fixed scaling, shielding, and stem assembly.",
+    "Source OOF MATLAB error selects the teacher; source OOF experimental loss selects alpha.",
+    "Eight unconstrained source gain coefficients map stored MATLAB totals to source measured forces.",
+    "Physical inputs also enter force assembly and the stiffness/geometry-dependent source gain directly.",
+    "Optional calibration freezes the source model; eight measurements (two per geometry) fit four nonnegative gains.",
+    "No target solver labels; original angles and all numerical results remain untouched."
+  ],
+  "execution_scope": "Only fixed drawing geometry and publication checks; no fitting, solver calls, data edits, or model inference.",
+  "visual_review": "Inspect framework_pdf_render.png independently after generation; report findings separately.",
+  "assets": {
+    "contrast_checks.json": {
+      "sha256": "03d9f45486c0f745d53eb4a8e97fe1aa35d8397d0ff87cb611be2383960fbe90",
+      "bytes": 667
+    },
+    "framework.pdf": {
+      "sha256": "41bd66ce8cc8209991ada63fb958bae517b64be25f2a33b69214017a41fbf30d",
+      "bytes": 32924
+    },
+    "framework.png": {
+      "sha256": "5eb7ba574269d4408b9704c937ae15d5a984da2f29943a10c9a1718d5c404671",
+      "bytes": 432770,
+      "pixels": [
+        4333,
+        2125
+      ],
+      "dpi": [
+        599.9988,
+        599.9988
+      ]
+    },
+    "framework.svg": {
+      "sha256": "caef35f38445ed8fa471bff04223eaabbcf5c9bbcc53895270021fea900d559e",
+      "bytes": 24045
+    },
+    "framework_pdf_render.png": {
+      "sha256": "b479c0ba90ebf875abd5510606be582d2ed0193e8a87c7ea04e9c77d5b0b4ce3",
+      "bytes": 138962,
+      "pixels": [
+        1590,
+        780
+      ],
+      "dpi": [
+        219.9894,
+        219.9894
+      ]
+    },
+    "framework_preview.png": {
+      "sha256": "cd22de90f7f4fa6007e3ea9e0b64c7c998a9d8410fb4994e1dc21f45ac950e76",
+      "bytes": 125730,
+      "pixels": [
+        1589,
+        779
+      ],
+      "dpi": [
+        219.9894,
+        219.9894
+      ]
+    },
+    "layout_checks.json": {
+      "sha256": "fe40ff68ddd53e4d895ef5be27c22ebe7a76e2d1df5e82ef11053eb953f6a557",
+      "bytes": 13281
+    },
+    "pdf_checks.json": {
+      "sha256": "64aafd451bd0f971e4dfe50f5a9c2dd3c4337f929cb8109a5579e0f5d87cb738",
+      "bytes": 4214
+    },
+    "plot_framework.py": {
+      "sha256": "098bf456ef90c3e0d1228999a3a73a06256c9a662e359dfed100cd349db5d4cb",
+      "bytes": 21984
+    },
+    "proposed_caption.txt": {
+      "sha256": "433d310d5ec27145e3019ba694ddbd432176de5b20868f18b855566242c28cdf",
+      "bytes": 1043
+    }
+  }
+}

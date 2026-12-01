@@ -1,0 +1,1368 @@
+{
+  "schema_version": 1,
+  "verdict": "accept",
+  "required_corrections": [],
+  "bundle": "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/method_differences_20261012/revision_01",
+  "source_directory": "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/regime_comparison_v2",
+  "verification_method": "Independent standard-library CSV recomputation using math.fsum and statistics.stdev; no import or execution of the generator. Actual SVG marker, mean and interval coordinates verified against recomputed values. Fresh Poppler PDF renders generated in memory and matched pixel-for-pixel to visually inspected renders. Only this JSON is persisted.",
+  "checks_executed": 6306,
+  "source_hashes": {
+    "predictions.csv": "aea462308ca2ab78913bc9c488a391b15a2fd943930455223953c4e778d8b4b9",
+    "six_group_test_metrics.csv": "402dc2c31b9004c1177d4b428951802a916c5168b9e2483c90c0c92f4372d5bb",
+    "six_group_test_summary.json": "a27683580f6a6fa99823e6eb2d1819dbb275e8da2e9ec5617a0e308b544f12d0",
+    "results.json": "455a1c5ae854c661df2aa7c734bb0c962752fed33d7e7e5454aa0e46377d17f5"
+  },
+  "preexisting_asset_hashes": {
+    "normal_group_gains_intervals.csv": "d5dbe6c499bab64582dab895a35bf8721fc99e10b93285b28771ece3b144fb86",
+    "normal_group_detail_test_appearances.csv": "91f97a631a9be8fde422b50667a7d8e322604c274671cbd5230ab233d845ce33",
+    "normal_group_gains_per_seed.csv": "920a7fd4e7b7c92a4b604e6dfbebc47e8f53650115b283e4c8005881428cd744",
+    "normal_group_detail_pdf_render.png": "6905f5375669b13173f19c83517413795ce14facf608521c102c40c2e3a0c6b7",
+    "numerical_checks.json": "8fde09fecf27a2976d6218ae4f0010256b47ca2938eeb49df5ce1a9f28f973b6",
+    "figure_metadata.json": "4c3e0360909f3db61bd9ab3afc76f2c49ff3ea1149150c07c5a3a220ec02991e",
+    "formulas.json": "9c3f9b9621df57b3f464335fdcae31001d14f7a2dad9c5b5660ad5206f803938",
+    "normal_group_gains_preview.png": "0e5e9472a927a8dd43e9fcd3388eb307eca6cfba65b7520e356cea013c6e02ea",
+    "palette_validation.json": "f27f6270876fbb63eaa1b64002f6873115ef13edb63d7db250938013ef5de9c9",
+    "normal_group_detail_points.csv": "12aa02cd1338b531e984d846cb1cb38aa3b075be5e6e719eff020e79ce816cfe",
+    "normal_group_detail_preview.png": "7f69ac125f28e4a02bb4a3673e0ae7a0eb37245d7391ea26647846219a99b46c",
+    "independent_checks.json": "fd918e7da0c6ee99e9b240056614de52254d8d2db5075aeb24140f7c081b19a2",
+    "proposed_captions.json": "755aa1c17ed4140b0abed284f056d5b2610515beb873ad60aa4a6700567d7fb3",
+    "normal_group_gains.pdf": "80fad10c133ace1ea9970f08ca9ce374f3f2f743e31a032703280726447c6502",
+    "normal_group_detail.svg": "c82bf365844e0011f73f5e0543ec0ebd4163584d72dcab74028963ee4b12ed89",
+    "normal_group_gains.png": "c432e75375a6c9d84aeb1e6965f92030e7123c9941c1b649807e3141f356fed9",
+    "analysis.json": "3785deb4c8d9c455658d8337fcb3aa67a1a08e966ae6363d0a02b03a76db67b3",
+    "normal_group_gains.svg": "33e4dc1a9b8b5b407b5b1a9cc4617c69aba2f6a8f768242c87601ddab2f3aaed",
+    "normal_group_detail.png": "16510bd6e14535fb9dc0ad689328199a6ded79e51778208bc3c9853007400327",
+    "normal_group_detail.pdf": "a7dc91f3db65e52f383c90a938ba0b2c3dedc13339593d6b1d4034a30db6c4ff",
+    "normal_group_gains_pdf_render.png": "7864b7508d0a25ba6dc5ebe8af6e77d6ab1c5c0a14e3d7c79eae716d1a4cfe51",
+    "layout_checks.json": "58f889754c2d5711d23d5406ab7ac77f97ec4a15d9ce9ab6db69edc4c7590032",
+    "asset_sha256.json": "22368c9f107e2e553092a36262f8a0094c3c33aa8d7faafd9510cdaa5f77edad"
+  },
+  "numeric_comparisons": {
+    "source": {
+      "count": 282,
+      "maximum_absolute_difference": 2.220446049250313e-16
+    },
+    "companion": {
+      "count": 1322,
+      "maximum_absolute_difference": 2.4868995751603507e-14
+    },
+    "svg": {
+      "count": 516,
+      "maximum_absolute_difference": 4.993289053345507e-07
+    },
+    "artifact": {
+      "count": 8,
+      "maximum_absolute_difference": 8.333333332188886e-05
+    }
+  },
+  "numeric_tolerances": {
+    "source_and_companion": 1e-12,
+    "detail_point_values": 0,
+    "svg_coordinates_pt": 1e-06,
+    "pdf_native_dimensions_mm": 0.001
+  },
+  "data_scope": {
+    "source_rows": 316,
+    "transfer_rows_excluded": 76,
+    "normal_test_appearances": 240,
+    "normal_unique_rows": 155,
+    "seeds": [
+      1,
+      7,
+      42,
+      123,
+      200
+    ],
+    "test_rows_per_split": 48,
+    "test_rows_per_group_split": 8,
+    "test_rows_per_orientation_group_split": 4,
+    "all_three_materials_in_conventional_training": true,
+    "training_material_counts_each_split": {
+      "PVC": 60,
+      "Rguijiao": 60,
+      "guijiao": 60
+    },
+    "train_rows_plotted": 0,
+    "geometry_mapping": {
+      "0": {
+        "width_mm": 20,
+        "orientation_label": 0
+      },
+      "1": {
+        "width_mm": 20,
+        "orientation_label": 180
+      },
+      "2": {
+        "width_mm": 10,
+        "orientation_label": 0
+      },
+      "3": {
+        "width_mm": 10,
+        "orientation_label": 180
+      }
+    },
+    "row_overlap": [
+      {
+        "seed_a": 1,
+        "seed_b": 7,
+        "shared_test_rows": 11
+      },
+      {
+        "seed_a": 1,
+        "seed_b": 42,
+        "shared_test_rows": 10
+      },
+      {
+        "seed_a": 1,
+        "seed_b": 123,
+        "shared_test_rows": 12
+      },
+      {
+        "seed_a": 1,
+        "seed_b": 200,
+        "shared_test_rows": 10
+      },
+      {
+        "seed_a": 7,
+        "seed_b": 42,
+        "shared_test_rows": 12
+      },
+      {
+        "seed_a": 7,
+        "seed_b": 123,
+        "shared_test_rows": 9
+      },
+      {
+        "seed_a": 7,
+        "seed_b": 200,
+        "shared_test_rows": 14
+      },
+      {
+        "seed_a": 42,
+        "seed_b": 123,
+        "shared_test_rows": 12
+      },
+      {
+        "seed_a": 42,
+        "seed_b": 200,
+        "shared_test_rows": 13
+      },
+      {
+        "seed_a": 123,
+        "seed_b": 200,
+        "shared_test_rows": 7
+      }
+    ],
+    "same_row_experiment_matlab_input_agreement": true
+  },
+  "recomputed_groups": [
+    {
+      "material": "PVC",
+      "width_mm": 20,
+      "absolute_metrics": {
+        "matlab": {
+          "rmse": {
+            "mean": 0.20848224976879803,
+            "sample_sd": 0.04941707012278349
+          },
+          "r2": {
+            "mean": 0.9640161420114065,
+            "sample_sd": 0.008529447682220734
+          },
+          "mae": {
+            "mean": 0.1568297092249436,
+            "sample_sd": 0.0378388814276734
+          }
+        },
+        "modular": {
+          "rmse": {
+            "mean": 0.2105329382480552,
+            "sample_sd": 0.04129511290317897
+          },
+          "r2": {
+            "mean": 0.9633057536578175,
+            "sample_sd": 0.005382099191425159
+          },
+          "mae": {
+            "mean": 0.16384362765623797,
+            "sample_sd": 0.03267896566031694
+          }
+        }
+      },
+      "ratio_of_means_reduction_pct": -0.9836273742878938,
+      "paired_differences": {
+        "delta_rmse_N": {
+          "mean": -0.002050688479257173,
+          "sample_sd": 0.01144084486712344,
+          "lower": -0.013491533346380612,
+          "upper": 0.009390156387866267,
+          "positive": 3,
+          "negative": 2,
+          "zero": 0
+        },
+        "delta_r2": {
+          "mean": -0.000710388353589142,
+          "sample_sd": 0.003907982842482942,
+          "lower": -0.0046183711960720835,
+          "upper": 0.0031975944888938,
+          "positive": 3,
+          "negative": 2,
+          "zero": 0
+        }
+      },
+      "per_seed": [
+        {
+          "material": "PVC",
+          "width_mm": 20,
+          "seed": 1,
+          "delta_rmse_N": 0.0023545165887170205,
+          "delta_r2": 0.0007013137305931227,
+          "y_plot": -0.3
+        },
+        {
+          "material": "PVC",
+          "width_mm": 20,
+          "seed": 7,
+          "delta_rmse_N": 0.004743462635106721,
+          "delta_r2": 0.0016874762532252952,
+          "y_plot": -0.18
+        },
+        {
+          "material": "PVC",
+          "width_mm": 20,
+          "seed": 42,
+          "delta_rmse_N": 0.006499289068727071,
+          "delta_r2": 0.0023008879697534734,
+          "y_plot": -0.06
+        },
+        {
+          "material": "PVC",
+          "width_mm": 20,
+          "seed": 123,
+          "delta_rmse_N": -0.0021815060903564998,
+          "delta_r2": -0.0008791338025435635,
+          "y_plot": 0.06
+        },
+        {
+          "material": "PVC",
+          "width_mm": 20,
+          "seed": 200,
+          "delta_rmse_N": -0.02166920459848018,
+          "delta_r2": -0.007362485918974038,
+          "y_plot": 0.18
+        }
+      ],
+      "test_appearances": 40,
+      "unique_rows": 24,
+      "orientation_coverage": [
+        {
+          "orientation_label": 0,
+          "test_appearances": 20,
+          "unique_rows": 13,
+          "test_rows_per_seed": {
+            "1": 4,
+            "7": 4,
+            "42": 4,
+            "123": 4,
+            "200": 4
+          },
+          "eligible_prediction_count_min": 1,
+          "eligible_prediction_count_max": 3,
+          "observed_U_values_m_s": [
+            0.07500000000000001,
+            0.1,
+            0.125,
+            0.22500000000000003,
+            0.25,
+            0.275,
+            0.3,
+            0.375,
+            0.4,
+            0.425,
+            0.45,
+            0.475,
+            0.5
+          ]
+        },
+        {
+          "orientation_label": 180,
+          "test_appearances": 20,
+          "unique_rows": 11,
+          "test_rows_per_seed": {
+            "1": 4,
+            "7": 4,
+            "42": 4,
+            "123": 4,
+            "200": 4
+          },
+          "eligible_prediction_count_min": 1,
+          "eligible_prediction_count_max": 3,
+          "observed_U_values_m_s": [
+            0.05,
+            0.1,
+            0.125,
+            0.15000000000000002,
+            0.2,
+            0.22500000000000003,
+            0.25,
+            0.275,
+            0.3,
+            0.32499999999999996,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "material": "PVC",
+      "width_mm": 10,
+      "absolute_metrics": {
+        "matlab": {
+          "rmse": {
+            "mean": 0.13970794296763064,
+            "sample_sd": 0.05617052181789328
+          },
+          "r2": {
+            "mean": 0.954609683668647,
+            "sample_sd": 0.015158571229259716
+          },
+          "mae": {
+            "mean": 0.10858221776756719,
+            "sample_sd": 0.03890018995371905
+          }
+        },
+        "modular": {
+          "rmse": {
+            "mean": 0.11672743044233401,
+            "sample_sd": 0.03014007237218684
+          },
+          "r2": {
+            "mean": 0.9636915818052616,
+            "sample_sd": 0.017751573573644003
+          },
+          "mae": {
+            "mean": 0.09343813613218585,
+            "sample_sd": 0.022497412471929445
+          }
+        }
+      },
+      "ratio_of_means_reduction_pct": 16.44896634876448,
+      "paired_differences": {
+        "delta_rmse_N": {
+          "mean": 0.022980512525296627,
+          "sample_sd": 0.03380436277445071,
+          "lower": -0.010823850249154082,
+          "upper": 0.05678487529974734,
+          "positive": 3,
+          "negative": 2,
+          "zero": 0
+        },
+        "delta_r2": {
+          "mean": 0.00908189813661473,
+          "sample_sd": 0.0203920775507566,
+          "lower": -0.011310179414141872,
+          "upper": 0.029473975687371333,
+          "positive": 3,
+          "negative": 2,
+          "zero": 0
+        }
+      },
+      "per_seed": [
+        {
+          "material": "PVC",
+          "width_mm": 10,
+          "seed": 1,
+          "delta_rmse_N": 0.03140918595147281,
+          "delta_r2": 0.010534108090885286,
+          "y_plot": 0.7
+        },
+        {
+          "material": "PVC",
+          "width_mm": 10,
+          "seed": 7,
+          "delta_rmse_N": 0.046996662168513045,
+          "delta_r2": 0.027561941710309568,
+          "y_plot": 0.8200000000000001
+        },
+        {
+          "material": "PVC",
+          "width_mm": 10,
+          "seed": 42,
+          "delta_rmse_N": 0.0609632534538167,
+          "delta_r2": 0.030570827144513646,
+          "y_plot": 0.94
+        },
+        {
+          "material": "PVC",
+          "width_mm": 10,
+          "seed": 123,
+          "delta_rmse_N": -0.012687305349481079,
+          "delta_r2": -0.01141059697577107,
+          "y_plot": 1.06
+        },
+        {
+          "material": "PVC",
+          "width_mm": 10,
+          "seed": 200,
+          "delta_rmse_N": -0.011779233597838334,
+          "delta_r2": -0.01184678928686378,
+          "y_plot": 1.18
+        }
+      ],
+      "test_appearances": 40,
+      "unique_rows": 27,
+      "orientation_coverage": [
+        {
+          "orientation_label": 0,
+          "test_appearances": 20,
+          "unique_rows": 12,
+          "test_rows_per_seed": {
+            "1": 4,
+            "7": 4,
+            "42": 4,
+            "123": 4,
+            "200": 4
+          },
+          "eligible_prediction_count_min": 1,
+          "eligible_prediction_count_max": 3,
+          "observed_U_values_m_s": [
+            0.05,
+            0.1,
+            0.175,
+            0.2,
+            0.22500000000000003,
+            0.275,
+            0.3,
+            0.35,
+            0.375,
+            0.4,
+            0.425,
+            0.5
+          ]
+        },
+        {
+          "orientation_label": 180,
+          "test_appearances": 20,
+          "unique_rows": 15,
+          "test_rows_per_seed": {
+            "1": 4,
+            "7": 4,
+            "42": 4,
+            "123": 4,
+            "200": 4
+          },
+          "eligible_prediction_count_min": 1,
+          "eligible_prediction_count_max": 4,
+          "observed_U_values_m_s": [
+            0.07500000000000001,
+            0.125,
+            0.15000000000000002,
+            0.175,
+            0.2,
+            0.22500000000000003,
+            0.25,
+            0.275,
+            0.3,
+            0.32499999999999996,
+            0.35,
+            0.375,
+            0.45,
+            0.475,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "material": "Rguijiao",
+      "width_mm": 20,
+      "absolute_metrics": {
+        "matlab": {
+          "rmse": {
+            "mean": 0.11608506598481133,
+            "sample_sd": 0.022622216843674107
+          },
+          "r2": {
+            "mean": 0.9593435067679634,
+            "sample_sd": 0.018445052683950677
+          },
+          "mae": {
+            "mean": 0.08897017878576485,
+            "sample_sd": 0.0282444957743087
+          }
+        },
+        "modular": {
+          "rmse": {
+            "mean": 0.09170909271188275,
+            "sample_sd": 0.01499717076145767
+          },
+          "r2": {
+            "mean": 0.9730721574895126,
+            "sample_sd": 0.015947944499848443
+          },
+          "mae": {
+            "mean": 0.07241746920963843,
+            "sample_sd": 0.016631735837014657
+          }
+        }
+      },
+      "ratio_of_means_reduction_pct": 20.9983713806201,
+      "paired_differences": {
+        "delta_rmse_N": {
+          "mean": 0.02437597327292857,
+          "sample_sd": 0.012728180857306945,
+          "lower": 0.011647792415621626,
+          "upper": 0.03710415413023552,
+          "positive": 5,
+          "negative": 0,
+          "zero": 0
+        },
+        "delta_r2": {
+          "mean": 0.013728650721549097,
+          "sample_sd": 0.006256603067538217,
+          "lower": 0.00747204765401088,
+          "upper": 0.019985253789087314,
+          "positive": 5,
+          "negative": 0,
+          "zero": 0
+        }
+      },
+      "per_seed": [
+        {
+          "material": "Rguijiao",
+          "width_mm": 20,
+          "seed": 1,
+          "delta_rmse_N": 0.012687316344653837,
+          "delta_r2": 0.013875625994442253,
+          "y_plot": 1.95
+        },
+        {
+          "material": "Rguijiao",
+          "width_mm": 20,
+          "seed": 7,
+          "delta_rmse_N": 0.03485885612582672,
+          "delta_r2": 0.0217414147998507,
+          "y_plot": 2.07
+        },
+        {
+          "material": "Rguijiao",
+          "width_mm": 20,
+          "seed": 42,
+          "delta_rmse_N": 0.01060440929066167,
+          "delta_r2": 0.006941193324496164,
+          "y_plot": 2.19
+        },
+        {
+          "material": "Rguijiao",
+          "width_mm": 20,
+          "seed": 123,
+          "delta_rmse_N": 0.02480438324536187,
+          "delta_r2": 0.008281040376945104,
+          "y_plot": 2.31
+        },
+        {
+          "material": "Rguijiao",
+          "width_mm": 20,
+          "seed": 200,
+          "delta_rmse_N": 0.03892490135813875,
+          "delta_r2": 0.01780397911201126,
+          "y_plot": 2.43
+        }
+      ],
+      "test_appearances": 40,
+      "unique_rows": 27,
+      "orientation_coverage": [
+        {
+          "orientation_label": 0,
+          "test_appearances": 20,
+          "unique_rows": 15,
+          "test_rows_per_seed": {
+            "1": 4,
+            "7": 4,
+            "42": 4,
+            "123": 4,
+            "200": 4
+          },
+          "eligible_prediction_count_min": 1,
+          "eligible_prediction_count_max": 2,
+          "observed_U_values_m_s": [
+            0.05,
+            0.07500000000000001,
+            0.1,
+            0.125,
+            0.175,
+            0.2,
+            0.22500000000000003,
+            0.25,
+            0.275,
+            0.3,
+            0.35,
+            0.375,
+            0.4,
+            0.425,
+            0.45
+          ]
+        },
+        {
+          "orientation_label": 180,
+          "test_appearances": 20,
+          "unique_rows": 12,
+          "test_rows_per_seed": {
+            "1": 4,
+            "7": 4,
+            "42": 4,
+            "123": 4,
+            "200": 4
+          },
+          "eligible_prediction_count_min": 1,
+          "eligible_prediction_count_max": 3,
+          "observed_U_values_m_s": [
+            0.05,
+            0.07500000000000001,
+            0.125,
+            0.15000000000000002,
+            0.175,
+            0.2,
+            0.275,
+            0.32499999999999996,
+            0.35,
+            0.375,
+            0.425,
+            0.45
+          ]
+        }
+      ]
+    },
+    {
+      "material": "Rguijiao",
+      "width_mm": 10,
+      "absolute_metrics": {
+        "matlab": {
+          "rmse": {
+            "mean": 0.07368420137099013,
+            "sample_sd": 0.014502737364394136
+          },
+          "r2": {
+            "mean": 0.9568277689247118,
+            "sample_sd": 0.010354791274437515
+          },
+          "mae": {
+            "mean": 0.06304207193388126,
+            "sample_sd": 0.011226207238891844
+          }
+        },
+        "modular": {
+          "rmse": {
+            "mean": 0.07129834291489745,
+            "sample_sd": 0.01717065036391538
+          },
+          "r2": {
+            "mean": 0.9599172429990411,
+            "sample_sd": 0.011695987390853979
+          },
+          "mae": {
+            "mean": 0.05492789495098106,
+            "sample_sd": 0.014333111642406166
+          }
+        }
+      },
+      "ratio_of_means_reduction_pct": 3.2379511641582472,
+      "paired_differences": {
+        "delta_rmse_N": {
+          "mean": 0.002385858456092682,
+          "sample_sd": 0.006632165466636342,
+          "lower": -0.00424630701054366,
+          "upper": 0.009018023922729025,
+          "positive": 2,
+          "negative": 3,
+          "zero": 0
+        },
+        "delta_r2": {
+          "mean": 0.003089474074329401,
+          "sample_sd": 0.008320916618689772,
+          "lower": -0.005231442544360371,
+          "upper": 0.011410390693019173,
+          "positive": 2,
+          "negative": 3,
+          "zero": 0
+        }
+      },
+      "per_seed": [
+        {
+          "material": "Rguijiao",
+          "width_mm": 10,
+          "seed": 1,
+          "delta_rmse_N": 0.014047344863972563,
+          "delta_r2": 0.017755857076419468,
+          "y_plot": 2.95
+        },
+        {
+          "material": "Rguijiao",
+          "width_mm": 10,
+          "seed": 7,
+          "delta_rmse_N": -0.0018366616723508866,
+          "delta_r2": -0.002331743190207569,
+          "y_plot": 3.07
+        },
+        {
+          "material": "Rguijiao",
+          "width_mm": 10,
+          "seed": 42,
+          "delta_rmse_N": -0.0014065018357806436,
+          "delta_r2": -0.0012889761281402734,
+          "y_plot": 3.19
+        },
+        {
+          "material": "Rguijiao",
+          "width_mm": 10,
+          "seed": 123,
+          "delta_rmse_N": 0.0013013617405241013,
+          "delta_r2": 0.0015060987425540295,
+          "y_plot": 3.31
+        },
+        {
+          "material": "Rguijiao",
+          "width_mm": 10,
+          "seed": 200,
+          "delta_rmse_N": -0.00017625081590172398,
+          "delta_r2": -0.00019386612897864808,
+          "y_plot": 3.43
+        }
+      ],
+      "test_appearances": 40,
+      "unique_rows": 26,
+      "orientation_coverage": [
+        {
+          "orientation_label": 0,
+          "test_appearances": 20,
+          "unique_rows": 14,
+          "test_rows_per_seed": {
+            "1": 4,
+            "7": 4,
+            "42": 4,
+            "123": 4,
+            "200": 4
+          },
+          "eligible_prediction_count_min": 1,
+          "eligible_prediction_count_max": 4,
+          "observed_U_values_m_s": [
+            0.05,
+            0.1,
+            0.125,
+            0.175,
+            0.2,
+            0.22500000000000003,
+            0.25,
+            0.275,
+            0.3,
+            0.35,
+            0.4,
+            0.425,
+            0.45,
+            0.475
+          ]
+        },
+        {
+          "orientation_label": 180,
+          "test_appearances": 20,
+          "unique_rows": 12,
+          "test_rows_per_seed": {
+            "1": 4,
+            "7": 4,
+            "42": 4,
+            "123": 4,
+            "200": 4
+          },
+          "eligible_prediction_count_min": 1,
+          "eligible_prediction_count_max": 3,
+          "observed_U_values_m_s": [
+            0.05,
+            0.07500000000000001,
+            0.1,
+            0.125,
+            0.15000000000000002,
+            0.175,
+            0.2,
+            0.22500000000000003,
+            0.3,
+            0.32499999999999996,
+            0.4,
+            0.425
+          ]
+        }
+      ]
+    },
+    {
+      "material": "guijiao",
+      "width_mm": 20,
+      "absolute_metrics": {
+        "matlab": {
+          "rmse": {
+            "mean": 0.12441493341096477,
+            "sample_sd": 0.014941657004463763
+          },
+          "r2": {
+            "mean": 0.9135198271519309,
+            "sample_sd": 0.038372306076537
+          },
+          "mae": {
+            "mean": 0.10501504817159472,
+            "sample_sd": 0.010780813336067752
+          }
+        },
+        "modular": {
+          "rmse": {
+            "mean": 0.08853742635667695,
+            "sample_sd": 0.019481605296320488
+          },
+          "r2": {
+            "mean": 0.9517046620429404,
+            "sample_sd": 0.037487600622582586
+          },
+          "mae": {
+            "mean": 0.07228800961613613,
+            "sample_sd": 0.013572133402022526
+          }
+        }
+      },
+      "ratio_of_means_reduction_pct": 28.83697806257549,
+      "paired_differences": {
+        "delta_rmse_N": {
+          "mean": 0.03587750705428781,
+          "sample_sd": 0.011558476554868335,
+          "lower": 0.024319030499419476,
+          "upper": 0.04743598360915615,
+          "positive": 5,
+          "negative": 0,
+          "zero": 0
+        },
+        "delta_r2": {
+          "mean": 0.038184834891009434,
+          "sample_sd": 0.005183857516194411,
+          "lower": 0.03300097737481502,
+          "upper": 0.04336869240720385,
+          "positive": 5,
+          "negative": 0,
+          "zero": 0
+        }
+      },
+      "per_seed": [
+        {
+          "material": "guijiao",
+          "width_mm": 20,
+          "seed": 1,
+          "delta_rmse_N": 0.01811673456724386,
+          "delta_r2": 0.03714550431030872,
+          "y_plot": 4.2
+        },
+        {
+          "material": "guijiao",
+          "width_mm": 20,
+          "seed": 7,
+          "delta_rmse_N": 0.03212582349163021,
+          "delta_r2": 0.04306358554164991,
+          "y_plot": 4.32
+        },
+        {
+          "material": "guijiao",
+          "width_mm": 20,
+          "seed": 42,
+          "delta_rmse_N": 0.038804518731879165,
+          "delta_r2": 0.03238582958967984,
+          "y_plot": 4.44
+        },
+        {
+          "material": "guijiao",
+          "width_mm": 20,
+          "seed": 123,
+          "delta_rmse_N": 0.04173536508205705,
+          "delta_r2": 0.034313923980342054,
+          "y_plot": 4.56
+        },
+        {
+          "material": "guijiao",
+          "width_mm": 20,
+          "seed": 200,
+          "delta_rmse_N": 0.04860509339862877,
+          "delta_r2": 0.04401533103306665,
+          "y_plot": 4.68
+        }
+      ],
+      "test_appearances": 40,
+      "unique_rows": 26,
+      "orientation_coverage": [
+        {
+          "orientation_label": 0,
+          "test_appearances": 20,
+          "unique_rows": 13,
+          "test_rows_per_seed": {
+            "1": 4,
+            "7": 4,
+            "42": 4,
+            "123": 4,
+            "200": 4
+          },
+          "eligible_prediction_count_min": 1,
+          "eligible_prediction_count_max": 3,
+          "observed_U_values_m_s": [
+            0.05,
+            0.07500000000000001,
+            0.1,
+            0.125,
+            0.175,
+            0.22500000000000003,
+            0.3,
+            0.32499999999999996,
+            0.35,
+            0.375,
+            0.4,
+            0.45,
+            0.475
+          ]
+        },
+        {
+          "orientation_label": 180,
+          "test_appearances": 20,
+          "unique_rows": 13,
+          "test_rows_per_seed": {
+            "1": 4,
+            "7": 4,
+            "42": 4,
+            "123": 4,
+            "200": 4
+          },
+          "eligible_prediction_count_min": 1,
+          "eligible_prediction_count_max": 4,
+          "observed_U_values_m_s": [
+            0.05,
+            0.07500000000000001,
+            0.1,
+            0.125,
+            0.15000000000000002,
+            0.175,
+            0.22500000000000003,
+            0.25,
+            0.275,
+            0.425,
+            0.45,
+            0.475,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "material": "guijiao",
+      "width_mm": 10,
+      "absolute_metrics": {
+        "matlab": {
+          "rmse": {
+            "mean": 0.07862797078558652,
+            "sample_sd": 0.02737129024059817
+          },
+          "r2": {
+            "mean": 0.9104361818556523,
+            "sample_sd": 0.03690645254073116
+          },
+          "mae": {
+            "mean": 0.05867585733909943,
+            "sample_sd": 0.019953918214669762
+          }
+        },
+        "modular": {
+          "rmse": {
+            "mean": 0.07063808240720298,
+            "sample_sd": 0.014962463516790562
+          },
+          "r2": {
+            "mean": 0.9251908645593138,
+            "sample_sd": 0.01027323839037068
+          },
+          "mae": {
+            "mean": 0.05712100488410329,
+            "sample_sd": 0.012964171934582762
+          }
+        }
+      },
+      "ratio_of_means_reduction_pct": 10.161636245416345,
+      "paired_differences": {
+        "delta_rmse_N": {
+          "mean": 0.00798988837838353,
+          "sample_sd": 0.01616191415531515,
+          "lower": -0.00817202577693162,
+          "upper": 0.02415180253369868,
+          "positive": 4,
+          "negative": 1,
+          "zero": 0
+        },
+        "delta_r2": {
+          "mean": 0.014754682703661471,
+          "sample_sd": 0.043308189102621,
+          "lower": -0.028553506398959528,
+          "upper": 0.05806287180628247,
+          "positive": 4,
+          "negative": 1,
+          "zero": 0
+        }
+      },
+      "per_seed": [
+        {
+          "material": "guijiao",
+          "width_mm": 10,
+          "seed": 1,
+          "delta_rmse_N": -0.016079929197912526,
+          "delta_r2": -0.050688618323704304,
+          "y_plot": 5.2
+        },
+        {
+          "material": "guijiao",
+          "width_mm": 10,
+          "seed": 7,
+          "delta_rmse_N": 0.024084548520546284,
+          "delta_r2": 0.06423523617590343,
+          "y_plot": 5.32
+        },
+        {
+          "material": "guijiao",
+          "width_mm": 10,
+          "seed": 42,
+          "delta_rmse_N": 0.0034277966581512664,
+          "delta_r2": 0.0062685506858090045,
+          "y_plot": 5.44
+        },
+        {
+          "material": "guijiao",
+          "width_mm": 10,
+          "seed": 123,
+          "delta_rmse_N": 0.02157396524384214,
+          "delta_r2": 0.04112758281812068,
+          "y_plot": 5.56
+        },
+        {
+          "material": "guijiao",
+          "width_mm": 10,
+          "seed": 200,
+          "delta_rmse_N": 0.006943060667290488,
+          "delta_r2": 0.012830662162178541,
+          "y_plot": 5.68
+        }
+      ],
+      "test_appearances": 40,
+      "unique_rows": 25,
+      "orientation_coverage": [
+        {
+          "orientation_label": 0,
+          "test_appearances": 20,
+          "unique_rows": 13,
+          "test_rows_per_seed": {
+            "1": 4,
+            "7": 4,
+            "42": 4,
+            "123": 4,
+            "200": 4
+          },
+          "eligible_prediction_count_min": 1,
+          "eligible_prediction_count_max": 3,
+          "observed_U_values_m_s": [
+            0.05,
+            0.07500000000000001,
+            0.1,
+            0.125,
+            0.15000000000000002,
+            0.175,
+            0.275,
+            0.3,
+            0.32499999999999996,
+            0.35,
+            0.375,
+            0.45,
+            0.5
+          ]
+        },
+        {
+          "orientation_label": 180,
+          "test_appearances": 20,
+          "unique_rows": 12,
+          "test_rows_per_seed": {
+            "1": 4,
+            "7": 4,
+            "42": 4,
+            "123": 4,
+            "200": 4
+          },
+          "eligible_prediction_count_min": 1,
+          "eligible_prediction_count_max": 3,
+          "observed_U_values_m_s": [
+            0.05,
+            0.07500000000000001,
+            0.1,
+            0.125,
+            0.175,
+            0.22500000000000003,
+            0.275,
+            0.3,
+            0.35,
+            0.375,
+            0.45,
+            0.5
+          ]
+        }
+      ]
+    }
+  ],
+  "selection": {
+    "material": "guijiao",
+    "width_mm": 20,
+    "criterion": "Largest percentage reduction computed from the ratio of the five-split mean RMSEs across all six groups",
+    "ratio_of_means_reduction_pct": 28.83697806257549,
+    "retrospective_test_conditioned_selection_disclosed": true,
+    "all_five_seeds_included": true
+  },
+  "detailed_provenance": {
+    "test_appearances": 40,
+    "unique_rows": 26,
+    "original_test_appearances_checked": 40,
+    "plotted_mark_records_checked": 158,
+    "force_marks": 92,
+    "residual_marks": 66,
+    "modular_marks_per_quantity": 40,
+    "distinct_experiment_and_matlab_inputs": 26,
+    "display_offsets_m_s": {
+      "1": -0.008,
+      "7": -0.004,
+      "42": 0,
+      "123": 0.004,
+      "200": 0.008
+    },
+    "true_velocities_preserved": true,
+    "invented_true_velocities": 0,
+    "unsampled_predictions": 0,
+    "new_predictions_or_interpolation": false,
+    "orientation_coverage": [
+      {
+        "orientation_label": 0,
+        "test_appearances": 20,
+        "unique_rows": 13,
+        "test_rows_per_seed": {
+          "1": 4,
+          "7": 4,
+          "42": 4,
+          "123": 4,
+          "200": 4
+        },
+        "eligible_prediction_count_min": 1,
+        "eligible_prediction_count_max": 3,
+        "observed_U_values_m_s": [
+          0.05,
+          0.07500000000000001,
+          0.1,
+          0.125,
+          0.175,
+          0.22500000000000003,
+          0.3,
+          0.32499999999999996,
+          0.35,
+          0.375,
+          0.4,
+          0.45,
+          0.475
+        ]
+      },
+      {
+        "orientation_label": 180,
+        "test_appearances": 20,
+        "unique_rows": 13,
+        "test_rows_per_seed": {
+          "1": 4,
+          "7": 4,
+          "42": 4,
+          "123": 4,
+          "200": 4
+        },
+        "eligible_prediction_count_min": 1,
+        "eligible_prediction_count_max": 4,
+        "observed_U_values_m_s": [
+          0.05,
+          0.07500000000000001,
+          0.1,
+          0.125,
+          0.15000000000000002,
+          0.175,
+          0.22500000000000003,
+          0.25,
+          0.275,
+          0.425,
+          0.45,
+          0.475,
+          0.5
+        ]
+      }
+    ],
+    "adverse_cases": [
+      {
+        "orientation_label": 0,
+        "test_appearances": 20,
+        "improved_appearances": 9,
+        "worsened_appearances": 11,
+        "ties": 0,
+        "worsened_row_seed_pairs": [
+          {
+            "row_id": 154,
+            "seed": 7,
+            "U": 0.1,
+            "MATLAB_residual_N": -0.014096262764825312,
+            "Modular_residual_N": -0.018386564775143277
+          },
+          {
+            "row_id": 162,
+            "seed": 7,
+            "U": 0.3,
+            "MATLAB_residual_N": -0.09769585092609467,
+            "Modular_residual_N": -0.11901657303103685
+          },
+          {
+            "row_id": 159,
+            "seed": 1,
+            "U": 0.22500000000000003,
+            "MATLAB_residual_N": -0.09692399393472434,
+            "Modular_residual_N": -0.11371024310558786
+          },
+          {
+            "row_id": 163,
+            "seed": 1,
+            "U": 0.32499999999999996,
+            "MATLAB_residual_N": -0.09620926857075474,
+            "Modular_residual_N": -0.12668955939962656
+          },
+          {
+            "row_id": 153,
+            "seed": 42,
+            "U": 0.07500000000000001,
+            "MATLAB_residual_N": -0.05478175776599542,
+            "Modular_residual_N": -0.057107789234457154
+          },
+          {
+            "row_id": 162,
+            "seed": 42,
+            "U": 0.3,
+            "MATLAB_residual_N": -0.09769585092609467,
+            "Modular_residual_N": -0.11461185742603763
+          },
+          {
+            "row_id": 159,
+            "seed": 123,
+            "U": 0.22500000000000003,
+            "MATLAB_residual_N": -0.09692399393472434,
+            "Modular_residual_N": -0.11403068412442219
+          },
+          {
+            "row_id": 164,
+            "seed": 123,
+            "U": 0.35,
+            "MATLAB_residual_N": -0.052825722956328036,
+            "Modular_residual_N": -0.0880224049289765
+          },
+          {
+            "row_id": 165,
+            "seed": 123,
+            "U": 0.375,
+            "MATLAB_residual_N": 0.013822775496807549,
+            "Modular_residual_N": -0.025762214185442556
+          },
+          {
+            "row_id": 157,
+            "seed": 200,
+            "U": 0.175,
+            "MATLAB_residual_N": -0.10022871263901745,
+            "Modular_residual_N": -0.1090457489287571
+          },
+          {
+            "row_id": 165,
+            "seed": 200,
+            "U": 0.375,
+            "MATLAB_residual_N": 0.013822775496807549,
+            "Modular_residual_N": -0.015996992422717238
+          }
+        ]
+      },
+      {
+        "orientation_label": 180,
+        "test_appearances": 20,
+        "improved_appearances": 20,
+        "worsened_appearances": 0,
+        "ties": 0,
+        "worsened_row_seed_pairs": []
+      }
+    ]
+  },
+  "visual_inspection": {
+    "images_opened": [
+      "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/method_differences_20261012/revision_01/normal_group_gains.png",
+      "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/method_differences_20261012/revision_01/normal_group_gains_pdf_render.png",
+      "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/method_differences_20261012/revision_01/normal_group_detail.png",
+      "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/method_differences_20261012/revision_01/normal_group_detail_pdf_render.png"
+    ],
+    "overview": "Acceptable at native width. All six groups, five split differences per group, and mean ± sample SD are visible. The positive direction is explicit and both zero lines are clear. PVC20 negative means and eight adverse split/group comparisons remain present. Linear axes are shared across groups and include all marks and intervals.",
+    "detail": "Acceptable at native width. Shared force and residual scales across orientations, distinct crosses/open circles/filled squares, white background, thin lines, readable STIX type. Signed residuals reveal strong label-180 improvement and label-0 worsening cases. Modular displacement is disclosed; no connecting or invented intermediate curve. No clipping, text collision, or concealed adverse data found.",
+    "caption_review": "Accept. Correct conventional regime and modular RBF identity; retrospective showcase selection, five seeds, exact display offsets, overlap, genuine appearance/unique counts, ratio-of-means group annotation, and sample SD rather than CI are disclosed.",
+    "issues_requiring_correction": []
+  },
+  "artifact_validation": {
+    "normal_group_gains": {
+      "width_mm": 183.462,
+      "height_mm": 101,
+      "png_pixels": [
+        4333,
+        2385
+      ],
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "minimum_base_text_pt": 8.5,
+      "pdf_embedded_stix_font_count": 3,
+      "pdf_raster_image_count": 0,
+      "svg_raster_image_count": 0,
+      "fresh_poppler_render_dpi": 220,
+      "fresh_poppler_render_size": [
+        1590,
+        875
+      ],
+      "fresh_poppler_matches_visually_inspected_render": true,
+      "pdf_sha256": "80fad10c133ace1ea9970f08ca9ce374f3f2f743e31a032703280726447c6502",
+      "svg_sha256": "33e4dc1a9b8b5b407b5b1a9cc4617c69aba2f6a8f768242c87601ddab2f3aaed"
+    },
+    "normal_group_detail": {
+      "width_mm": 183.462,
+      "height_mm": 150,
+      "png_pixels": [
+        4333,
+        3543
+      ],
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "minimum_base_text_pt": 8.5,
+      "pdf_embedded_stix_font_count": 3,
+      "pdf_raster_image_count": 0,
+      "svg_raster_image_count": 0,
+      "fresh_poppler_render_dpi": 220,
+      "fresh_poppler_render_size": [
+        1590,
+        1300
+      ],
+      "fresh_poppler_matches_visually_inspected_render": true,
+      "pdf_sha256": "a7dc91f3db65e52f383c90a938ba0b2c3dedc13339593d6b1d4034a30db6c4ff",
+      "svg_sha256": "c82bf365844e0011f73f5e0543ec0ebd4163584d72dcab74028963ee4b12ed89"
+    }
+  },
+  "write_scope": {
+    "output": "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/method_differences_20261012/revision_01/independent_verification.json",
+    "source_bytes_unchanged": true,
+    "preexisting_bundle_bytes_unchanged": true,
+    "generator_not_executed": true,
+    "no_training_inference_model_loading_solver_fitting_or_split_changes": true,
+    "no_manuscript_build_documentation_or_other_bundle_edits": true
+  }
+}

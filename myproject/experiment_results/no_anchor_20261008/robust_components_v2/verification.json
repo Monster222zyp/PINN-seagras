@@ -1,0 +1,714 @@
+{
+  "predictor": {
+    "python": "/Users/zyp/miniforge3/bin/python",
+    "array_coercion_exact_parity": [
+      "nested_list",
+      "tuple",
+      "object_array",
+      "string_array"
+    ],
+    "empty_batch_all_four_old_artifacts": true,
+    "invalid_input_cases_rejected": [
+      "one_dimensional",
+      "scalar",
+      "wrong_columns",
+      "empty_wrong_shape",
+      "empty_list",
+      "nonfinite",
+      "infinite",
+      "zero_U",
+      "negative_Ca",
+      "zero_E",
+      "width",
+      "angle",
+      "structure"
+    ],
+    "cli_cases": [
+      {
+        "name": "normal_npy",
+        "command": [
+          "/Users/zyp/miniforge3/bin/python",
+          "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_component_predictor.py",
+          "--model",
+          "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_components/original_source_blend.pkl",
+          "--inputs",
+          "/var/folders/8b/116y82xj3212b6drt22n906m0000gn/T/robust-predictor-cli-pxw1plk_/inputs.npy",
+          "--output",
+          "/var/folders/8b/116y82xj3212b6drt22n906m0000gn/T/robust-predictor-cli-pxw1plk_/normal.npy"
+        ],
+        "returncode": 0,
+        "input_sha256_unchanged": true,
+        "stdout": {
+          "n": 76,
+          "finite": true
+        },
+        "prediction_parity_exact": true,
+        "output_shape": [
+          76
+        ]
+      },
+      {
+        "name": "suffix_added",
+        "command": [
+          "/Users/zyp/miniforge3/bin/python",
+          "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_component_predictor.py",
+          "--model",
+          "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_components/original_source_blend.pkl",
+          "--inputs",
+          "/var/folders/8b/116y82xj3212b6drt22n906m0000gn/T/robust-predictor-cli-pxw1plk_/inputs.npy",
+          "--output",
+          "/var/folders/8b/116y82xj3212b6drt22n906m0000gn/T/robust-predictor-cli-pxw1plk_/suffixless"
+        ],
+        "returncode": 0,
+        "input_sha256_unchanged": true,
+        "stdout": {
+          "n": 76,
+          "finite": true
+        },
+        "prediction_parity_exact": true,
+        "output_shape": [
+          76
+        ]
+      },
+      {
+        "name": "non_npy_suffix",
+        "command": [
+          "/Users/zyp/miniforge3/bin/python",
+          "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_component_predictor.py",
+          "--model",
+          "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_components/original_source_blend.pkl",
+          "--inputs",
+          "/var/folders/8b/116y82xj3212b6drt22n906m0000gn/T/robust-predictor-cli-pxw1plk_/inputs.npy",
+          "--output",
+          "/var/folders/8b/116y82xj3212b6drt22n906m0000gn/T/robust-predictor-cli-pxw1plk_/predictions.bin"
+        ],
+        "returncode": 0,
+        "input_sha256_unchanged": true,
+        "stdout": {
+          "n": 76,
+          "finite": true
+        },
+        "prediction_parity_exact": true,
+        "output_shape": [
+          76
+        ]
+      },
+      {
+        "name": "empty_batch",
+        "command": [
+          "/Users/zyp/miniforge3/bin/python",
+          "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_component_predictor.py",
+          "--model",
+          "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_components/original_source_blend.pkl",
+          "--inputs",
+          "/var/folders/8b/116y82xj3212b6drt22n906m0000gn/T/robust-predictor-cli-pxw1plk_/empty.npy",
+          "--output",
+          "/var/folders/8b/116y82xj3212b6drt22n906m0000gn/T/robust-predictor-cli-pxw1plk_/empty_result"
+        ],
+        "returncode": 0,
+        "input_sha256_unchanged": true,
+        "stdout": {
+          "n": 0,
+          "finite": true
+        },
+        "prediction_parity_exact": true,
+        "output_shape": [
+          0
+        ]
+      },
+      {
+        "name": "string_array_coercion",
+        "command": [
+          "/Users/zyp/miniforge3/bin/python",
+          "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_component_predictor.py",
+          "--model",
+          "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_components/original_source_blend.pkl",
+          "--inputs",
+          "/var/folders/8b/116y82xj3212b6drt22n906m0000gn/T/robust-predictor-cli-pxw1plk_/strings.npy",
+          "--output",
+          "/var/folders/8b/116y82xj3212b6drt22n906m0000gn/T/robust-predictor-cli-pxw1plk_/string_result"
+        ],
+        "returncode": 0,
+        "input_sha256_unchanged": true,
+        "stdout": {
+          "n": 76,
+          "finite": true
+        },
+        "prediction_parity_exact": true,
+        "output_shape": [
+          76
+        ]
+      },
+      {
+        "name": "exact_input_collision",
+        "command": [
+          "/Users/zyp/miniforge3/bin/python",
+          "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_component_predictor.py",
+          "--model",
+          "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_components/original_source_blend.pkl",
+          "--inputs",
+          "/var/folders/8b/116y82xj3212b6drt22n906m0000gn/T/robust-predictor-cli-pxw1plk_/inputs.npy",
+          "--output",
+          "/var/folders/8b/116y82xj3212b6drt22n906m0000gn/T/robust-predictor-cli-pxw1plk_/inputs.npy"
+        ],
+        "returncode": 1,
+        "input_sha256_unchanged": true,
+        "error": "FileExistsError: /var/folders/8b/116y82xj3212b6drt22n906m0000gn/T/robust-predictor-cli-pxw1plk_/inputs.npy"
+      },
+      {
+        "name": "suffix_normalized_input_collision",
+        "command": [
+          "/Users/zyp/miniforge3/bin/python",
+          "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_component_predictor.py",
+          "--model",
+          "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_components/original_source_blend.pkl",
+          "--inputs",
+          "/var/folders/8b/116y82xj3212b6drt22n906m0000gn/T/robust-predictor-cli-pxw1plk_/inputs.npy",
+          "--output",
+          "/var/folders/8b/116y82xj3212b6drt22n906m0000gn/T/robust-predictor-cli-pxw1plk_/inputs"
+        ],
+        "returncode": 1,
+        "input_sha256_unchanged": true,
+        "error": "FileExistsError: /var/folders/8b/116y82xj3212b6drt22n906m0000gn/T/robust-predictor-cli-pxw1plk_/inputs.npy"
+      },
+      {
+        "name": "existing_output",
+        "command": [
+          "/Users/zyp/miniforge3/bin/python",
+          "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_component_predictor.py",
+          "--model",
+          "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_components/original_source_blend.pkl",
+          "--inputs",
+          "/var/folders/8b/116y82xj3212b6drt22n906m0000gn/T/robust-predictor-cli-pxw1plk_/inputs.npy",
+          "--output",
+          "/var/folders/8b/116y82xj3212b6drt22n906m0000gn/T/robust-predictor-cli-pxw1plk_/existing.npy"
+        ],
+        "returncode": 1,
+        "input_sha256_unchanged": true,
+        "error": "FileExistsError: /var/folders/8b/116y82xj3212b6drt22n906m0000gn/T/robust-predictor-cli-pxw1plk_/existing.npy"
+      },
+      {
+        "name": "existing_output_suffix_added",
+        "command": [
+          "/Users/zyp/miniforge3/bin/python",
+          "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_component_predictor.py",
+          "--model",
+          "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_components/original_source_blend.pkl",
+          "--inputs",
+          "/var/folders/8b/116y82xj3212b6drt22n906m0000gn/T/robust-predictor-cli-pxw1plk_/inputs.npy",
+          "--output",
+          "/var/folders/8b/116y82xj3212b6drt22n906m0000gn/T/robust-predictor-cli-pxw1plk_/existing"
+        ],
+        "returncode": 1,
+        "input_sha256_unchanged": true,
+        "error": "FileExistsError: /var/folders/8b/116y82xj3212b6drt22n906m0000gn/T/robust-predictor-cli-pxw1plk_/existing.npy"
+      },
+      {
+        "name": "symlink_input_collision",
+        "command": [
+          "/Users/zyp/miniforge3/bin/python",
+          "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_component_predictor.py",
+          "--model",
+          "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_components/original_source_blend.pkl",
+          "--inputs",
+          "/var/folders/8b/116y82xj3212b6drt22n906m0000gn/T/robust-predictor-cli-pxw1plk_/inputs.npy",
+          "--output",
+          "/var/folders/8b/116y82xj3212b6drt22n906m0000gn/T/robust-predictor-cli-pxw1plk_/alias"
+        ],
+        "returncode": 1,
+        "input_sha256_unchanged": true,
+        "error": "FileExistsError: /var/folders/8b/116y82xj3212b6drt22n906m0000gn/T/robust-predictor-cli-pxw1plk_/alias.npy"
+      },
+      {
+        "name": "hardlink_input_collision",
+        "command": [
+          "/Users/zyp/miniforge3/bin/python",
+          "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_component_predictor.py",
+          "--model",
+          "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_components/original_source_blend.pkl",
+          "--inputs",
+          "/var/folders/8b/116y82xj3212b6drt22n906m0000gn/T/robust-predictor-cli-pxw1plk_/inputs.npy",
+          "--output",
+          "/var/folders/8b/116y82xj3212b6drt22n906m0000gn/T/robust-predictor-cli-pxw1plk_/hardlink.npy"
+        ],
+        "returncode": 1,
+        "input_sha256_unchanged": true,
+        "error": "FileExistsError: /var/folders/8b/116y82xj3212b6drt22n906m0000gn/T/robust-predictor-cli-pxw1plk_/hardlink.npy"
+      },
+      {
+        "name": "dangling_symlink_exclusive_open",
+        "command": [
+          "/Users/zyp/miniforge3/bin/python",
+          "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_component_predictor.py",
+          "--model",
+          "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_components/original_source_blend.pkl",
+          "--inputs",
+          "/var/folders/8b/116y82xj3212b6drt22n906m0000gn/T/robust-predictor-cli-pxw1plk_/inputs.npy",
+          "--output",
+          "/var/folders/8b/116y82xj3212b6drt22n906m0000gn/T/robust-predictor-cli-pxw1plk_/dangling"
+        ],
+        "returncode": 1,
+        "input_sha256_unchanged": true,
+        "error": "FileExistsError: [Errno 17] File exists: '/var/folders/8b/116y82xj3212b6drt22n906m0000gn/T/robust-predictor-cli-pxw1plk_/dangling.npy'"
+      },
+      {
+        "name": "file_created_after_exists_check",
+        "command": [
+          "/Users/zyp/miniforge3/bin/python",
+          "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_component_predictor.py",
+          "--model",
+          "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_components/original_source_blend.pkl",
+          "--inputs",
+          "/var/folders/8b/116y82xj3212b6drt22n906m0000gn/T/robust-predictor-cli-pxw1plk_/inputs.npy",
+          "--output",
+          "/var/folders/8b/116y82xj3212b6drt22n906m0000gn/T/robust-predictor-cli-pxw1plk_/race"
+        ],
+        "returncode": 1,
+        "input_sha256_unchanged": true,
+        "error": "FileExistsError: [Errno 17] File exists: '/var/folders/8b/116y82xj3212b6drt22n906m0000gn/T/robust-predictor-cli-pxw1plk_/race.npy'"
+      }
+    ],
+    "cli_input_sha256": "c55fda1ebfc3ec01e6f4ed2258c76388f0a7ea2bcdfcf4921efceec65e949ec1",
+    "temporary_directory_removed": true,
+    "new_artifact_cli_checks": {
+      "balanced": {
+        "returncode": 0,
+        "stdout": {
+          "n": 76,
+          "finite": true
+        },
+        "exact_csv_parity": true,
+        "input_sha256_unchanged": true
+      },
+      "pooled": {
+        "returncode": 0,
+        "stdout": {
+          "n": 76,
+          "finite": true
+        },
+        "exact_csv_parity": true,
+        "input_sha256_unchanged": true
+      },
+      "teacher_residual_source_blend": {
+        "returncode": 0,
+        "stdout": {
+          "n": 76,
+          "finite": true
+        },
+        "exact_csv_parity": true,
+        "input_sha256_unchanged": true
+      },
+      "worst_curve": {
+        "returncode": 0,
+        "stdout": {
+          "n": 76,
+          "finite": true
+        },
+        "exact_csv_parity": true,
+        "input_sha256_unchanged": true
+      }
+    },
+    "new_blend_suffix_normalized_input_collision": {
+      "returncode": 1,
+      "error": "FileExistsError",
+      "input_sha256_unchanged": true,
+      "temporary_directory_removed": true
+    }
+  },
+  "row_ids": {
+    "convention": "Zero-based original row index in pinn_training_data.mat, pinn_data/X_matrix transposed to (228, 17); not an index within a source subset. Synthetic rows are separate.",
+    "exported_artifacts": 4,
+    "source_rows": 152,
+    "target_rows": 76,
+    "source_ranges_inclusive": [
+      [
+        0,
+        75
+      ],
+      [
+        152,
+        227
+      ]
+    ],
+    "full_source_folds": 5,
+    "sensitivity_records": 15,
+    "sensitivity_unique_subsets": 5,
+    "rows_per_sensitivity_subset": 112,
+    "sensitivity_folds_per_subset": 5,
+    "independently_rebuilt_fold_and_subset_artifacts": 35,
+    "all_mappings_verified": true
+  },
+  "recomputed": {
+    "n_specs": 234,
+    "n_candidate_records": 702,
+    "all_four_curve_count": 0,
+    "curve_win_count_distribution": {
+      "0": 34,
+      "1": 287,
+      "2": 335,
+      "3": 46
+    },
+    "max_metric_absolute_difference": 2.220446049250313e-16,
+    "v1_candidate_records_exactly_equal": true,
+    "v1_source_selection_exactly_equal": true,
+    "v1_sensitivity_scores_exactly_equal": true,
+    "v1_predictions_exactly_equal_under_explicit_names": true,
+    "blend_alpha": 0.91,
+    "blend_curves_better_than_matlab": 2,
+    "blend_formula_max_absolute_difference": 4.440892098500626e-16,
+    "historical_artifact_prediction_exact_parity": true,
+    "historical_vs_residual_refit_max_absolute_difference": 1.0964562591198046e-12
+  },
+  "sensitivity_summary": {
+    "pooled": {
+      "r2_each": [
+        0.4648757400158342,
+        0.42979472553866793,
+        0.45284284336260183,
+        0.3828271699058575,
+        0.4151842016529629
+      ],
+      "mean": 0.4291049360951849,
+      "sample_sd": 0.03232233343575029,
+      "min": 0.3828271699058575,
+      "max": 0.4648757400158342
+    },
+    "worst_curve": {
+      "r2_each": [
+        0.9315763386911297,
+        0.9110797528669164,
+        0.888180858730826,
+        0.9617115318250892,
+        0.9652862077361892
+      ],
+      "mean": 0.9315669379700301,
+      "sample_sd": 0.032968782225852596,
+      "min": 0.888180858730826,
+      "max": 0.9652862077361892
+    },
+    "balanced": {
+      "r2_each": [
+        0.4761068848697365,
+        0.47625405373854335,
+        0.48660977904218505,
+        0.4448969669853483,
+        0.4739336680142231
+      ],
+      "mean": 0.4715602705300073,
+      "sample_sd": 0.015698373966384096,
+      "min": 0.4448969669853483,
+      "max": 0.48660977904218505
+    }
+  },
+  "protected_files": {
+    "count": 28,
+    "sha256_unchanged": true,
+    "sha256": {
+      "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_components/balanced_standalone.npy": "5a5a6751fb90a6e7757467f536f15807a4e94d7e50f055c40479c9debdf3228d",
+      "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_components/pooled_standalone.npy": "23c6fca063045a2ebcaafa9118acd8f1b78dd38463c0064b50bf8b55f90a4262",
+      "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_components/target_inputs_only.npy": "c55fda1ebfc3ec01e6f4ed2258c76388f0a7ea2bcdfcf4921efceec65e949ec1",
+      "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_components/balanced.pkl": "8830d44169be5b6b446663e3ba447f563acd11da0132e33f0def2445b3de07e9",
+      "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_components/worst_curve.pkl": "e0455d1f05f7187d86211530a11dbf009d83eca4b82696bae0e500be802baa44",
+      "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_components/predictions.csv": "c27cd4d8ce4dbdc3726abc42babcbc598b33728a3b23f69cb92a3fdedc58b1ed",
+      "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_components/results.json": "386f30f06d70b8822d0e09e8958ab9a5fbf5e87e172bd927e0e0066b07b4339a",
+      "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_components/pooled.pkl": "729e67ca3833ec43a273382d4a3c9967055b6fcb75a490da576fa7858c3f22fb",
+      "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_components/selection.json": "4d8a1d5a2ca3aa9c70572f764b66f6862d88afe27d916c1e447855a8a1410349",
+      "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_components/protocol.json": "cd72550ee3456736f50beb386e12b0fac0502cba3367e92eb64def9066dc5dcd",
+      "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_components/original_source_blend.pkl": "3af39700b8b4043ba4fe12053fa61f607b97eccb2641ac25f899e9770a6f928f",
+      "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_components/worst_curve_standalone.npy": "93f1c880e1854acef8f55a3ec948da4e681c80ef9113b212657c5df43b2dca9b",
+      "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/modular_grouped_cv/target_inputs_only.npy": "c55fda1ebfc3ec01e6f4ed2258c76388f0a7ea2bcdfcf4921efceec65e949ec1",
+      "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/modular_grouped_cv/seed42.pkl": "5b81696692554df860c424b987abc7086094e36f5f32cc12b9d0f26160169c23",
+      "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/modular_grouped_cv/predictions.csv": "347de15957add8e07e7fbba87eb583efe33a5f1cfd063e73f1e060253c8d4c5e",
+      "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/modular_grouped_cv/results.json": "1cbb70e5248d979714ca46acede3fddd960c88604287278df863d30aba229dab",
+      "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/modular_grouped_cv/seed123.pkl": "b5cf19a91d472e4830eceb051b8ce0b7a6150e9d9f64bd167b6f915ef8d15fb1",
+      "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/modular_grouped_cv/standalone_predictions.npy": "6620a5070561beae77bca9dab8ec6effda22e0a2a920f7cd440bd126a0db3b1e",
+      "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/modular_grouped_cv/selection.json": "bf79297dec4929a20646dd965590b675b036c2660122a5f2108ef3e7f5389ba7",
+      "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/modular_grouped_cv/all_source152.pkl": "b203fd054d75b8cc7d3416b4f5fd5dd82ba5dd4923fb9bc1f9e74100e796fa52",
+      "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/modular_grouped_cv/seed200.pkl": "d63f174a3e94f9fa7e851fc2b4de296943ee295520d78c5c1c334b88023d1088",
+      "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/modular_grouped_cv/seed7.pkl": "084ecb33a1dd78f7a91c0a748fbe9000c4715c24d2a06087ff85b2e69c4cfdc3",
+      "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/modular_grouped_cv/seed1.pkl": "8979583459d11c779b444491229d48cc28a34539cd161e0b68b7204c2f95fee7",
+      "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/robust_component_predictor.py": "c4227172ccbc6daab04e2934bf45072feb6e00893d2f819d3093f69a696be937",
+      "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/data/pinn_training_data.mat": "79c55a367e4b9b54169ea11a425239ef437dd48d94113090ad1d3e38494aaff9",
+      "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/data/pinn_training_data_synth.mat": "605bfa7d081b87ffbdfee8f76cafcf0885432fc77b2e1914cb15f9c603b89f84",
+      "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/train_latent_physics_pinn.py": "42dbe70e41a37c9174f8ec65b418c143cf349d1a47a252df53db808a80bfa12a",
+      "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/matlab/calculate_drag_coefficient_v2.m": "35461c7642e0b67322e7de7b82297f4323d2a92ade54131672d2d45b576fcf8d"
+    },
+    "final_recheck_passed": true
+  },
+  "original_angles_unchanged": true,
+  "experiment_sha256": "8bb78c6db24f5f246e8478b33b151d5de44c27432e67b391a514ae1a4c611ee4",
+  "metrics": {
+    "pooled": {
+      "overall": {
+        "n": 76,
+        "r2": 0.4471121374571534,
+        "rmse": 0.46643510162642265,
+        "mae": 0.33978482928128784
+      },
+      "curves": {
+        "0": {
+          "n": 19,
+          "r2": 0.4476154554855156,
+          "rmse": 0.5164408180350362,
+          "mae": 0.41710182104772836
+        },
+        "1": {
+          "n": 19,
+          "r2": 0.3314260789223227,
+          "rmse": 0.6078894992021734,
+          "mae": 0.4518341094659541
+        },
+        "2": {
+          "n": 19,
+          "r2": 0.14081351954928556,
+          "rmse": 0.35384536905282826,
+          "mae": 0.2705914583781711
+        },
+        "3": {
+          "n": 19,
+          "r2": 0.4413015270794104,
+          "rmse": 0.3298477059855141,
+          "mae": 0.21961192823329773
+        }
+      }
+    },
+    "worst_curve": {
+      "overall": {
+        "n": 76,
+        "r2": 0.9410243155676433,
+        "rmse": 0.1523383308211429,
+        "mae": 0.1115543682773966
+      },
+      "curves": {
+        "0": {
+          "n": 19,
+          "r2": 0.8850314496328838,
+          "rmse": 0.23560761808141986,
+          "mae": 0.1929766289293642
+        },
+        "1": {
+          "n": 19,
+          "r2": 0.9830655695127805,
+          "rmse": 0.09674649123251411,
+          "mae": 0.07122887962173029
+        },
+        "2": {
+          "n": 19,
+          "r2": 0.865040501007547,
+          "rmse": 0.1402398787196961,
+          "mae": 0.11515525263420745
+        },
+        "3": {
+          "n": 19,
+          "r2": 0.9574308289451211,
+          "rmse": 0.0910484008776086,
+          "mae": 0.06685671192428443
+        }
+      }
+    },
+    "balanced": {
+      "overall": {
+        "n": 76,
+        "r2": 0.4812032417773726,
+        "rmse": 0.4518261104939669,
+        "mae": 0.32936537766663915
+      },
+      "curves": {
+        "0": {
+          "n": 19,
+          "r2": 0.4782148257969222,
+          "rmse": 0.501932906249622,
+          "mae": 0.4058239899262772
+        },
+        "1": {
+          "n": 19,
+          "r2": 0.3792059603250233,
+          "rmse": 0.5857653721800263,
+          "mae": 0.43473425927560355
+        },
+        "2": {
+          "n": 19,
+          "r2": 0.1826644864348741,
+          "rmse": 0.34511988546286854,
+          "mae": 0.26371922031554224
+        },
+        "3": {
+          "n": 19,
+          "r2": 0.4740513757032261,
+          "rmse": 0.32003419744321965,
+          "mae": 0.21318404114913336
+        }
+      }
+    },
+    "teacher": {
+      "overall": {
+        "n": 76,
+        "r2": 0.9716268589886661,
+        "rmse": 0.10566384400074241,
+        "mae": 0.07956808191131508
+      },
+      "curves": {
+        "0": {
+          "n": 19,
+          "r2": 0.9717492688483514,
+          "rmse": 0.1167924172503142,
+          "mae": 0.08388272091679963
+        },
+        "1": {
+          "n": 19,
+          "r2": 0.9680267994868799,
+          "rmse": 0.1329361144994791,
+          "mae": 0.1021828775103915
+        },
+        "2": {
+          "n": 19,
+          "r2": 0.9331565495734048,
+          "rmse": 0.09869592660417222,
+          "mae": 0.07968885730437468
+        },
+        "3": {
+          "n": 19,
+          "r2": 0.9814826231548988,
+          "rmse": 0.06005020001970569,
+          "mae": 0.05251787191369454
+        }
+      }
+    },
+    "historical_original_matlab_gain": {
+      "overall": {
+        "n": 76,
+        "r2": 0.9774222177965416,
+        "rmse": 0.09425694021035069,
+        "mae": 0.07137279794957933
+      },
+      "curves": {
+        "0": {
+          "n": 19,
+          "r2": 0.971716347511238,
+          "rmse": 0.11686044810963223,
+          "mae": 0.08393289685608228
+        },
+        "1": {
+          "n": 19,
+          "r2": 0.9896076697384711,
+          "rmse": 0.07578903811927756,
+          "mae": 0.06286737054295426
+        },
+        "2": {
+          "n": 19,
+          "r2": 0.9430770564319626,
+          "rmse": 0.0910779975949586,
+          "mae": 0.07155375989416952
+        },
+        "3": {
+          "n": 19,
+          "r2": 0.9597307075580597,
+          "rmse": 0.08855472225654525,
+          "mae": 0.06713716450511129
+        }
+      }
+    },
+    "teacher_residual_full_correction": {
+      "overall": {
+        "n": 76,
+        "r2": 0.9774222177965474,
+        "rmse": 0.0942569402103387,
+        "mae": 0.07137279794959996
+      },
+      "curves": {
+        "0": {
+          "n": 19,
+          "r2": 0.971716347511224,
+          "rmse": 0.11686044810966123,
+          "mae": 0.08393289685610361
+        },
+        "1": {
+          "n": 19,
+          "r2": 0.9896076697384366,
+          "rmse": 0.07578903811940331,
+          "mae": 0.06286737054310636
+        },
+        "2": {
+          "n": 19,
+          "r2": 0.9430770564319391,
+          "rmse": 0.0910779975949774,
+          "mae": 0.07155375989419151
+        },
+        "3": {
+          "n": 19,
+          "r2": 0.9597307075582564,
+          "rmse": 0.0885547222563289,
+          "mae": 0.06713716450499833
+        }
+      }
+    },
+    "teacher_residual_source_blend": {
+      "overall": {
+        "n": 76,
+        "r2": 0.9776093230674737,
+        "rmse": 0.0938655673928885,
+        "mae": 0.07150612422054403
+      },
+      "curves": {
+        "0": {
+          "n": 19,
+          "r2": 0.9717193153452056,
+          "rmse": 0.11685431680275646,
+          "mae": 0.08392838102156625
+        },
+        "1": {
+          "n": 19,
+          "r2": 0.9889974843830422,
+          "rmse": 0.0779822788220793,
+          "mae": 0.06497768102813159
+        },
+        "2": {
+          "n": 19,
+          "r2": 0.9422855919677017,
+          "rmse": 0.09170899233200633,
+          "mae": 0.07228591866110799
+        },
+        "3": {
+          "n": 19,
+          "r2": 0.9635597930924558,
+          "rmse": 0.084239376349069,
+          "mae": 0.06483251617137033
+        }
+      }
+    },
+    "matlab": {
+      "overall": {
+        "n": 76,
+        "r2": 0.9726962470629564,
+        "rmse": 0.10365347598256912,
+        "mae": 0.07863327755423277
+      },
+      "curves": {
+        "0": {
+          "n": 19,
+          "r2": 0.9744120756213895,
+          "rmse": 0.11115201248092323,
+          "mae": 0.08229553109783852
+        },
+        "1": {
+          "n": 19,
+          "r2": 0.9692459655094413,
+          "rmse": 0.13037699706192413,
+          "mae": 0.09881605484029181
+        },
+        "2": {
+          "n": 19,
+          "r2": 0.9313780230890234,
+          "rmse": 0.10000032501226443,
+          "mae": 0.0808281609117592
+        },
+        "3": {
+          "n": 19,
+          "r2": 0.9813945580819651,
+          "rmse": 0.06019282423240594,
+          "mae": 0.052593363367041575
+        }
+      }
+    }
+  }
+}

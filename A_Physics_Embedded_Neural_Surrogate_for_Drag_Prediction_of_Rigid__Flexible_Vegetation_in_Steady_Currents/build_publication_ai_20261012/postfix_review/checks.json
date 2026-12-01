@@ -1,0 +1,38 @@
+{
+  "pdf_sha256": "afc84206df9c6a99ff57c63560651071b4ef277e7539ffd8700851f1292b701d",
+  "tex_sha256": "bfa0cc3123e391113262611619a6ad2ef5b795db46ca2ef0fecb0f26a62137a8",
+  "pages": 15,
+  "page_pixels_unchanged": {
+    "page-01.png": true,
+    "page-02.png": false,
+    "page-03.png": false,
+    "page-04.png": true,
+    "page-05.png": true,
+    "page-06.png": true,
+    "page-07.png": true,
+    "page-08.png": true,
+    "page-09.png": true,
+    "page-10.png": true,
+    "page-11.png": true,
+    "page-12.png": true,
+    "page-13.png": true,
+    "page-14.png": true,
+    "page-15.png": true
+  },
+  "literal_textcolor_present": false,
+  "latex_package_warnings": [],
+  "overfull": 0,
+  "underfull_hboxes": 23,
+  "underfull_vboxes": 3,
+  "final_trace_hash_records_checked": 50,
+  "final_trace_uncited": [],
+  "scope": "Email placeholder moved into correspondence TODO; comments refreshed. All changed pages were inspected after comparing final renders to the independently reviewed PDF.",
+  "postfix_visual_review": {
+    "performed": true,
+    "method": "Opened page-02.png and page-03.png with the image Read tool; also inspected the unchanged principal-framework page-05.png.",
+    "changed_pages_inspected": [2, 3],
+    "unchanged_pages": 13,
+    "findings": "PASS: correspondence TODO renders as text without literal LaTeX commands; no observed clipping, text overlap or table collisions on either changed page. Principal framework is readable in the integrated page.",
+    "remaining_editorial_items": "Author metadata and declaration TODOs remain intentionally visible; this is not submission-readiness certification."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "protocol": "Experimental-only endpoint interpolation; all152 source experimental rows. Fixed logE weights. Nominal geometry only; first angle actually differs between endpoint material in zero-group configurations. Exploratory, not same114/38 split resource regime. No target labels in prediction.",
+  "target_logE_weight": 0.6138350514167943,
+  "linear_force": {
+    "r2": 0.8817041823651913,
+    "rmse": 0.21575327314189277
+  },
+  "log_force": {
+    "r2": 0.935265468744146,
+    "rmse": 0.1596028718441939
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "audit_utc": "2026-10-12T12:00:37.024830+00:00",
+  "status": "FAIL",
+  "scope": "Final numeric, hash, manuscript/asset trace and presentation consistency; no architecture science re-audit, model loading, fitting, retraining, inference or new experiments. Only this audit JSON is written.",
+  "manuscript": "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/manuscript.tex",
+  "manuscript_sha256": "bfa0cc3123e391113262611619a6ad2ef5b795db46ca2ef0fecb0f26a62137a8",
+  "trace": "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/build_publication_ai_20261012/figure_table_trace.json",
+  "trace_sha256": "e0a0cc53c82730fde9aceeeb12c04073d1454c37203dbad5928ded38e8804ca0",
+  "comparison_manifest": "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/COMPARISON_ARTIFACTS_SHA256.json",
+  "comparison_manifest_sha256": "447e5d43d61079c2266040fd7228e81a0318418d829588dacc5b4ba87b1334d0",
+  "findings": [
+    {
+      "severity": "medium",
+      "file": "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/build_publication_ai_20261012/figure_table_trace.json",
+      "line": 5,
+      "summary": "Trace retains a stale manuscript SHA-256 in six bindings.",
+      "recorded_manuscript_sha256": "428d9e42b5c9414ecb619429d2cfb3be302a2c4591d4e0ec720913e928ce7228",
+      "current_manuscript_sha256": "bfa0cc3123e391113262611619a6ad2ef5b795db46ca2ef0fecb0f26a62137a8",
+      "affected_bindings": "Top-level manuscript record and source_tex for all five figures.",
+      "impact": "Current TeX captions, all 13 citing-paragraph bindings for 12 entries, four included PDF hashes, native TikZ hash and seven included table hashes pass; only manuscript version binding fails.",
+      "required_follow_up": "Regenerate the trace against the current manuscript and recheck its six manuscript hash bindings. No source changes made by this audit."
+    }
+  ],
+  "counts": {
+    "experimental_rows": 228,
+    "prediction_csv_rows": 316,
+    "transfer_rows": 76,
+    "common_test_rows": 68,
+    "anchor_rows": 8,
+    "source_rows": 152,
+    "conventional_seeds": 5,
+    "train_rows_per_seed": 180,
+    "test_rows_per_seed": 48,
+    "test_appearances": 240,
+    "unique_test_rows": 155,
+    "pairwise_overlap_checks": 10,
+    "test_rows_per_material": 16,
+    "test_rows_per_material_width": 8,
+    "test_rows_per_orientation": 4,
+    "independent_csv_metric_estimates": 408,
+    "transfer_overall_metric_estimates": 15,
+    "transfer_curve_metric_estimates": 60,
+    "normal_test_metric_estimates": 120,
+    "six_group_metric_estimates": 180,
+    "ablation_metric_estimates": 24,
+    "robust_selected_metric_estimates": 9,
+    "independent_summary_scalars": 168,
+    "normal_test_mean_sd_scalars": 48,
+    "six_group_mean_sd_scalars": 72,
+    "training_mean_sd_scalars_from_saved_metrics": 48,
+    "figure_companion_rows": {
+      "target_curves": 76,
+      "test_errors": 15,
+      "six_group_seeds": 60,
+      "six_group_intervals": 24
+    },
+    "robust_candidate_rule_records": 702,
+    "ablation_candidate_records": 192,
+    "prose_numeric_claim_checks": 68,
+    "table_formatting": {
+      "result_rows": 40,
+      "displayed_metric_numbers": 205,
+      "metric_cells": 121,
+      "bold_metric_cells": 54,
+      "alpha_cells": 7
+    },
+    "trace": {
+      "citing_paragraph_bindings": 13,
+      "rendered_pdf_assets": 4,
+      "entries": 12,
+      "captions": 12,
+      "figures": 5,
+      "native_tikz_figures": 1,
+      "tables": 7
+    },
+    "compiled_asset_and_table_inputs": 11,
+    "hash_bindings": 146,
+    "unique_hashed_files": 82,
+    "unchanged_input_snapshots": 87,
+    "assertions": 6613,
+    "hash_bindings_matched": 140,
+    "hash_bindings_stale": 6,
+    "unique_issues": 1
+  },
+  "hash_checks_by_group": {
+    "comparison_manifest": 38,
+    "original_code": 5,
+    "original_data": 2,
+    "robust_original_inputs": 5,
+    "figure_sources": 4,
+    "figure_generated": 14,
+    "figure_script": 1,
+    "table_sources": 11,
+    "table_generated": 7,
+    "table_script": 1,
+    "framework_script": 1,
+    "framework_generated": 7,
+    "trace": 50
+  },
+  "absolute_tolerance": 2e-12,
+  "max_absolute_metric_difference": 4.440892098500626e-16,
+  "aggregation": "Arithmetic mean of five per-split metrics; sample SD recomputed with statistics.stdev (denominator 5-1). No repeated-row metric pooling.",
+  "anchor_separation": "68 common rows disjoint from eight anchors, two per geometry at U=0.475/0.500; target76 includes MATLAB and no-anchor only.",
+  "table_rules": "All 121 displayed metric cells (205 numbers), 54 bold cells and seven two-decimal alpha cells checked against independent unrounded scores; sample SD included in entire bold cells. Dataset/count cells verified.",
+  "rendered_legends": {
+    "test_errors": {
+      "contains_modular": true,
+      "contains_no_anchor_qualifier": false
+    },
+    "normal_six_groups": {
+      "contains_modular": true,
+      "contains_no_anchor_qualifier": false
+    },
+    "target_curves": {
+      "contains_modular": true,
+      "contains_no_anchor_qualifier": true
+    }
+  },
+  "principal_values": {
+    "common68_rmse_N": {
+      "matlab": 0.10265412970708683,
+      "no_anchor": 0.08895403688081492,
+      "few_anchor": 0.10067709839727455
+    },
+    "target76_rmse_N": {
+      "matlab": 0.1036534759825691,
+      "no_anchor": 0.0938655673928852
+    },
+    "normal_pooled": {
+      "matlab": {
+        "r2": {
+          "mean": 0.9662908982052723,
+          "sd": 0.0051212749572656915
+        },
+        "rmse": {
+          "mean": 0.1340182759317516,
+          "sd": 0.018357973249047376
+        },
+        "mae": {
+          "mean": 0.09685251387047518,
+          "sd": 0.009773542506632704
+        }
+      },
+      "modular": {
+        "r2": {
+          "mean": 0.973018791714283,
+          "sd": 0.002662718891642945
+        },
+        "rmse": {
+          "mean": 0.11996265107070068,
+          "sd": 0.013808987737592227
+        },
+        "mae": {
+          "mean": 0.08567269040821379,
+          "sd": 0.006444824045530138
+        }
+      }
+    },
+    "rmse_reduction_percent": 13.345875967546306,
+    "calibration_rmse_increase_percent": 13.178785277802252,
+    "robust_curve_improvement_histogram": [
+      34,
+      287,
+      335,
+      46,
+      0
+    ]
+  },
+  "boundaries": [
+    "Training pointwise predictions are absent; training summaries independently recomputed from five saved per-seed metric records, not from newly generated predictions.",
+    "All original data and model artifacts checked as bytes only; no deserialization.",
+    "Framework generation metadata retains its historical source-manuscript snapshot; current integration is bound by the current trace. Framework script and seven recorded generated assets checked.",
+    "Previously saved integration_checks.json used only to identify scope, not as numerical authority."
+  ],
+  "numeric_status": "PASS",
+  "provenance_status": "PASS",
+  "trace_content_and_asset_status": "PASS",
+  "trace_manuscript_binding_status": "FAIL",
+  "final_checked_utc": "2026-10-12T12:01:43.069257+00:00",
+  "metric_validation": {
+    "scalar_comparisons": 2151,
+    "max_absolute_difference": 4.440892098500626e-16,
+    "absolute_tolerance": 2e-12,
+    "includes": "CSV-to-source results, table companions, figure companions, independent mean/sample-SD summaries, source metadata, alphas and velocity grid."
+  }
+}

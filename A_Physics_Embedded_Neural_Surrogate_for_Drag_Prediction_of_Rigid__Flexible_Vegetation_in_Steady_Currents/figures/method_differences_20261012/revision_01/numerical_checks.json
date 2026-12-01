@@ -1,0 +1,126 @@
+{
+  "source_metric_scalar_checks": 282,
+  "maximum_absolute_metric_difference": 0.0,
+  "source_record_counts": {
+    "total": 316,
+    "transfer_excluded": 76,
+    "normal_test": 240,
+    "normal_unique": 155
+  },
+  "per_split_test_rows": 48,
+  "per_group_per_split": 8,
+  "per_orientation_per_split": 4,
+  "repeated_row_experiment_matlab_U_geometry_identical": true,
+  "unique_U_within_each_group_orientation_verified": true,
+  "all_five_seeds_used": true,
+  "sample_sd_ddof": 1,
+  "detail_force_marks": 92,
+  "detail_residual_marks": 66,
+  "detail_modular_marks_per_quantity": 40,
+  "detail_reference_marks_per_method": 26,
+  "axes_checks": {
+    "normal_group_gains": [
+      {
+        "panel": 0,
+        "metric": "delta_rmse_N",
+        "axis_limits": [
+          -0.03,
+          0.075
+        ],
+        "points_and_intervals_min": -0.02166920459848018,
+        "points_and_intervals_max": 0.0609632534538167,
+        "all_contained": true
+      },
+      {
+        "panel": 1,
+        "metric": "delta_r2",
+        "axis_limits": [
+          -0.065,
+          0.08
+        ],
+        "points_and_intervals_min": -0.050688618323704304,
+        "points_and_intervals_max": 0.06423523617590343,
+        "all_contained": true
+      }
+    ],
+    "normal_group_detail": [
+      {
+        "panel": "a",
+        "quantity": "force_N",
+        "orientation_label": 0,
+        "xlim": [
+          0.025,
+          0.525
+        ],
+        "ylim": [
+          0.0,
+          1.85
+        ],
+        "marks": 46,
+        "x_min": 0.05,
+        "x_max": 0.483,
+        "y_min": 0.032742837451039015,
+        "y_max": 1.2237397958616056,
+        "all_contained": true
+      },
+      {
+        "panel": "c",
+        "quantity": "residual_N",
+        "orientation_label": 0,
+        "xlim": [
+          0.025,
+          0.525
+        ],
+        "ylim": [
+          -0.3,
+          0.15
+        ],
+        "marks": 33,
+        "x_min": 0.05,
+        "x_max": 0.483,
+        "y_min": -0.12668955939962656,
+        "y_max": 0.09469249604127183,
+        "all_contained": true
+      },
+      {
+        "panel": "b",
+        "quantity": "force_N",
+        "orientation_label": 180,
+        "xlim": [
+          0.025,
+          0.525
+        ],
+        "ylim": [
+          0.0,
+          1.85
+        ],
+        "marks": 46,
+        "x_min": 0.05,
+        "x_max": 0.5,
+        "y_min": 0.04671520220693396,
+        "y_max": 1.7284348604344955,
+        "all_contained": true
+      },
+      {
+        "panel": "d",
+        "quantity": "residual_N",
+        "orientation_label": 180,
+        "xlim": [
+          0.025,
+          0.525
+        ],
+        "ylim": [
+          -0.3,
+          0.15
+        ],
+        "marks": 33,
+        "x_min": 0.05,
+        "x_max": 0.5,
+        "y_min": -0.27087338763836133,
+        "y_max": 0.0817979143812102,
+        "all_contained": true
+      }
+    ]
+  },
+  "source_bytes_unchanged": true
+}

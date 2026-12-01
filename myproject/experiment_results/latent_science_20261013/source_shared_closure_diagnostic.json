@@ -1,0 +1,83 @@
+{
+  "scope": "全部152源记录的描述性诊断，包含训练和验证；不属于留出分数，不用于调整本轮设置",
+  "physics_version": "geometrically_exact_normal_drag_jacobi_v1",
+  "multiplier_grid": [
+    0.5,
+    0.5946035575013605,
+    0.7071067811865476,
+    0.8408964152537145,
+    1.0,
+    1.189207115002721,
+    1.414213562373095,
+    1.681792830507429,
+    2.0
+  ],
+  "per_pair": [
+    {
+      "config_pair": [
+        0,
+        1
+      ],
+      "n_velocities": 19,
+      "identical_closure_features": true,
+      "observed_label180_minus_label0_mean_N": 0.3063597697018784,
+      "predicted_mean_contrast_range_over_grid_N": [
+        -1.123234558180213,
+        -0.39040209647313
+      ],
+      "opposite_contrast_for_every_sampled_multiplier_count": 18,
+      "observed_contrast_positive_count": 18
+    },
+    {
+      "config_pair": [
+        2,
+        3
+      ],
+      "n_velocities": 19,
+      "identical_closure_features": true,
+      "observed_label180_minus_label0_mean_N": 0.21781886448873367,
+      "predicted_mean_contrast_range_over_grid_N": [
+        -0.5616172790901064,
+        -0.195201048236565
+      ],
+      "opposite_contrast_for_every_sampled_multiplier_count": 17,
+      "observed_contrast_positive_count": 17
+    },
+    {
+      "config_pair": [
+        8,
+        9
+      ],
+      "n_velocities": 19,
+      "identical_closure_features": true,
+      "observed_label180_minus_label0_mean_N": 0.20380658194246126,
+      "predicted_mean_contrast_range_over_grid_N": [
+        -0.4202492628009276,
+        -0.1697097558214228
+      ],
+      "opposite_contrast_for_every_sampled_multiplier_count": 19,
+      "observed_contrast_positive_count": 19
+    },
+    {
+      "config_pair": [
+        10,
+        11
+      ],
+      "n_velocities": 19,
+      "identical_closure_features": true,
+      "observed_label180_minus_label0_mean_N": 0.08403148875379811,
+      "predicted_mean_contrast_range_over_grid_N": [
+        -0.21012463140046375,
+        -0.0848548779107114
+      ],
+      "opposite_contrast_for_every_sampled_multiplier_count": 15,
+      "observed_contrast_positive_count": 15
+    }
+  ],
+  "outside_sampled_force_envelope_count": 97,
+  "minimum_sampled_force_derivative_dF_dm": 0.002939867522051851,
+  "independent_per_pair_best_grid_rmse_N": 0.4662619277165866,
+  "interpretation": "每对配置共享同一网络输入。按每个流速对单独选择九点网格中最优乘子的RMSE是过于灵活的源数据拟合诊断，不是训练结果，也不是连续乘子空间的误差下界。网格上的同号导数不等于区间内单调性的数学证明。",
+  "elapsed_seconds": 17.619770708028227,
+  "script_sha256": "98f5d4876b5c87a8df88dc5d53a79de5ff8a24ba2853538f97ec0c678f215f9c"
+}

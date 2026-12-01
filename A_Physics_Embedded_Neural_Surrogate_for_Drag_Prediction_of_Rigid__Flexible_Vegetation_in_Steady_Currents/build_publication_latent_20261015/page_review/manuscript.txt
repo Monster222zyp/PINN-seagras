@@ -1,0 +1,1284 @@
+Highlights
+
+A Physics-Structured Modular Surrogate for Drag Prediction of Rigid–Flexible Vegetation in Steady Currents
+
+
+Yunpeng Zhu, Botao Chen, Xinhao Shao, Yuqi Yan, Ke Lin, Ruipeng Li, Dixia Fan
+
+
+
+
+  • RBFs learn solver-derived column responses for explicit
+    force assembly.
+
+
+
+
+  • No-anchor RMSE falls by 13.35% on the common 68-
+    point target subset.
+
+
+
+
+  • Eight high-velocity anchors worsen transfer under scalar
+    calibration.
+
+
+
+
+  • Five conventional splits improve pooled scores but share
+    component states.
+
+
+
+
+  • Representation ablations qualify the roles of scaling and
+    synthetic data.
+
+
+
+
+  • Angle-aware latent closure improves retrospective transfer
+    but remains below MATLAB.
+A Physics-Structured Modular Surrogate for Drag Prediction of Rigid–Flexible Vegetation
+                                 in Steady Currents
+
+                    Yunpeng Zhua,b,∗, Botao Chenb , Xinhao Shaob , Yuqi Yanb , Ke Linc,d , Ruipeng Lib,e , Dixia Fanb,e
+                             a College of Environmental and Resource Sciences, Zhejiang University, Hangzhou, Zhejiang, China
+                                               b School of Engineering, Westlake University, Hangzhou, China
+                      c Advanced Institute for Ocean Research, Southern University of Science and Technology, Shenzhen 518055, China
+                                  d Shenzhen Research Institute of Shanghai Jiao Tong University, Shenzhen 518063, China
+                                 e Institute of Advanced Technology, Westlake Institute for Advanced Study, Hangzhou, China
+
+
+
+
+Abstract
+Predicting drag on composite aquatic vegetation requires a representation of leaf reconfiguration and interactions among neighbor-
+ing leaves. Building on a 200-node finite-difference model, this study evaluates a physics-structured modular surrogate. Radial
+basis functions learn normalized unshielded leaf-column forces and tip angles from solver labels; fixed shielding and stem-drag
+relations assemble total force, followed by an experimental correction selected using source data. Evaluation uses 228 measure-
+ments across three materials and four geometries per material, together with 80 synthetic training samples. Cross-material transfer
+excludes target experimental and solver labels from the no-anchor fit. On the same 68 non-anchor target observations, the surro-
+gate attains R2 = 0.974759 and RMSE = 0.088954 N, compared with 0.966386 and 0.102654 N for MATLAB. Calibration with
+eight high-velocity measurements worsens the surrogate’s RMSE to 0.100677 N. On all 76 target observations, no-anchor R2 is
+0.977609, versus 0.972696 for MATLAB. Five conventional splits, each with 180 training and 48 test observations, yield pooled
+test R2 = 0.973019 ± 0.002663, compared with 0.966291 ± 0.005121 for MATLAB. These splits share normalized component
+states across configurations and do not test wholly unseen physical states. Source-selected representation comparisons favor the
+normalized modular model over the two tested alternatives; removing synthetic samples also changes which RBF candidates can
+be fitted. A separate three-seed latent-closure follow-up adds three angle invariants to a bounded solver-embedded multiplier: the
+frozen variant reaches retrospective target R2 = 0.774251 ± 0.034935, while the coupled variant reaches 0.729623 ± 0.008116, both
+below MATLAB. A neural surrogate is documented only as a historical comparator, with a disclosed beam-normalization error.
+All results remain exploratory because target performance was inspected during development. The evidence supports improved ag-
+gregate prediction in the evaluated regimes, but not uniform improvement across target curves, independent component validation,
+convergence of the latent follow-up, or measured acceleration over MATLAB.
+Keywords: aquatic vegetation, fluid–structure interaction, modular surrogate, radial basis functions, material transfer, drag
+prediction
+
+
+1. Introduction                                                                 velocity. The Cauchy number, which compares hydrodynamic
+                                                                                loading with elastic restoring forces, provides a useful nondi-
+   Aquatic vegetation alters momentum transport, turbulence,
+                                                                                mensional measure of this behavior (Vogel, 1984; Alben et al.,
+sediment mobility, and wave or current attenuation in coastal
+                                                                                2002; Gosselin et al., 2010; de Langre, 2008). Models based on
+and riverine environments. Predicting vegetation drag is there-
+                                                                                Euler–Bernoulli beams can resolve this coupling, but repeated
+fore important in flood-risk assessment, habitat restoration, and
+                                                                                nonlinear solution for many geometries and material proper-
+the design of nature-based coastal protection. The difficulty is
+                                                                                ties remains inconvenient in parameter estimation, uncertainty
+not simply the drag coefficient of an isolated element. Realistic
+                                                                                propagation, and large-scale environmental models.
+plants combine relatively rigid stems with flexible leaves, and
+the projected area, loading direction, and wake exposure of the                    Data-driven surrogates offer rapid evaluation but may violate
+leaves evolve with current velocity.                                            known force decomposition, scaling, or deformation physics
+   Classical drag closures generally express force as a quadratic               outside the training distribution. Physics-informed neural net-
+function of velocity, projected area, and an empirical drag co-                 works address this concern by penalizing differential-equation
+efficient. For flexible vegetation, however, reconfiguration re-                residuals (Raissi et al., 2019; Karniadakis et al., 2021). Physics-
+duces the area exposed to the flow and changes the local normal                 guided learning also permits known relations to structure a
+   ∗ Corresponding author. [TODO: Confirm corresponding-author e-mail, au-
+                                                                                prediction without a PDE-residual training objective (Karpatne
+thor list and correspondence.]
+                                                                                et al., 2017). Here, an RBF-based modular surrogate learns se-
+     Email addresses: liruipeng@westlake.edu.cn (Ruipeng Li),                   lected responses of an established solver and retains explicit
+fandixia@westlake.edu.cn (Dixia Fan)                                            force scaling, shielding, and stem–leaf assembly. This formu-
+lation separates approximation of the solver response from em-
+                                                                                 Table 1: Experimental matrix used in the present study.
+pirical adjustment to measured total force. A previously devel-
+oped neural model provides historical methodological context;         Quantity                            Values                             Count
+it is not part of the present matched numerical comparison.                                               PVC: 1.25 × 107
+    Our preceding study established the experimental platform         Material and
+                                                                      modulus E (Pa)                      Rguijiao: 3.55 × 106                     3
+and a stem–leaf decoupled finite-difference method (FDM)                                                  guijiao: 4.80 × 105
+for three-column rigid–flexible vegetation (Zhu et al., 2026).
+                                                                      Leaf width h (mm)                   10, 20                                  2
+The FDM represented each leaf with approximately 200 beam
+                                                                      Orientation label                   0, 180                                  2
+nodes, iterated the deformed geometry and hydrodynamic load,
+                                                                      Velocity U (m s−1 )                 0.05–0.50                              19
+and introduced shielding corrections between leaf columns.
+                                                                      Experimental records                3 × 4 × 19                            228
+The present study uses its stored total forces and component
+responses as a reference and as training labels. Whether ex-          Notes. Counts describe the recorded experimental matrix. Each material has
+plicit component assembly helps transfer, and whether a few           four width–orientation configurations and 19 velocities per configuration.
+                                                                      Orientation labels identify arrangements, not a common angle for all leaves;
+target measurements improve that transfer, are empirical ques-        original column angles are retained. Synthetic solver-labeled training samples
+tions rather than consequences of the physical structure alone.       are separate from these 228 records.
+    This study examines a physics-structured modular surrogate
+on the same experimental foundation. Its contributions are:
+                                                                      with fluid density ρ, free-stream velocity U, and effective stem
+ 1. learning normalized unshielded leaf-column force and tip          drag coefficient C D,s .
+    angle with RBFs while retaining fixed shielding and rigid-           A leaf has length L, width h, and thickness t. Its second
+    stem force assembly;                                              moment of area is
+ 2. separating solver-response approximation from a source-                                             ht3
+                                                                                                     I=     .                       (3)
+    fitted experimental correction, with source-only selection                                          12
+    and standalone input-only inference;                              The notation is important: h ∈ {0.01, 0.02} m is leaf width,
+ 3. comparing no-anchor, eight-anchor, and MATLAB predic-             whereas t = 0.002 m is the fixed thickness. The material stiff-
+    tions on the same 68 non-anchor target observations; and          ness is represented by Young’s modulus E. The three tested
+ 4. evaluating five conventional train/test splits and source-        materials have E = 1.25 × 107 , 3.55 × 106 , and 4.80 × 105 Pa
+    selected representation ablations, while documenting              for PVC, Rguijiao, and guijiao, respectively.
+    shared component states and limitations of the candidate             The Reynolds and Cauchy numbers supplied to the model
+    search; and                                                       follow the definitions used in the preceding work. In generic
+ 5. conducting a separately frozen latent-closure follow-up           form,
+    that tests angle-conditioned effective descriptors and ex-                                 Uℓc            ρU 2 hL3
+                                                                                       Re =        ,    Ca =           ,            (4)
+    plicitly compares frozen and coupled deformation paths.                                     ν               EI
+                                                                      where ℓc is the adopted hydrodynamic length scale and ν is
+    The central question is whether this modular representation
+                                                                      kinematic viscosity. Equation (4) emphasizes the competition
+predicts drag across materials and within the measured material
+                                                                      between hydrodynamic and elastic loading; the stored input
+range under explicitly separated data regimes. The evidence
+                                                                      convention is retained without modification.
+is exploratory because target performance has already been in-
+spected during development. Runtime acceleration is not quan-         2.2. Experimental matrix and synthetic training samples
+tified because a same-hardware wall-clock benchmark is un-
+                                                                         The dataset contains three materials, four geometries per ma-
+available.
+                                                                      terial, and 19 velocities per geometry, giving 228 measurements
+                                                                      (Table 1). Velocity ranges from 0.05 to 0.50 m s−1 in incre-
+2. Experimental basis and problem definition                          ments of 0.025 m s−1 . The four geometries combine h = 0.01
+                                                                      or 0.02 m with two leaf-orientation arrangements, denoted by
+2.1. Rigid–flexible vegetation model                                  the configuration labels “0” and “180”. These labels identify ar-
+   The experiments and geometric definitions follow the pre-          rangements rather than a common angle assigned to every leaf.
+ceding study (Zhu et al., 2026). Each specimen contains a rigid       The original column-angle inputs are preserved. The remain-
+cylindrical stem and flexible rectangular leaves distributed in       ing dimensions are D = 0.025 m, H = 0.23 m, L = 0.08 m,
+three columns. The total streamwise drag is decomposed as             flexible-region height Hsoft = 0.20 m, column spacing parame-
+                                                                      ter b = 0.0275 m, and five leaves per column.
+                      F = Fstem + Fleaf ,                   (1)          In addition, 80 synthetic samples generated by the preceding
+                                                                      MATLAB FDM supply solver labels for training. No synthetic
+where Fleaf includes all leaves and their column-wise shielding       sample has the target modulus E = 3.55 × 106 Pa, and the saved
+corrections. For a stem of diameter D and exposed height H,           audit finds no matching 17-dimensional input row between the
+the nominal rigid contribution is                                     synthetic and experimental datasets, using relative and absolute
+                              1                                       tolerances of 10−10 and 10−12 . Nevertheless, the synthetic sam-
+                    Fstem =     ρC D,s DHU 2 ,              (2)       ples cover intermediate stiffness values; the nearest synthetic
+                              2
+                                                                  2
+modulus is 3.5286 × 106 Pa, only about 0.60% below the target                     3.2. Source-fitted experimental correction
+modulus. No-anchor transfer therefore uses stiffness informa-                       For geometry g, the empirical gain interpolates between two
+tion beyond the two experimental source moduli. The same                          coefficients in logarithmic stiffness,
+80 samples are included in every augmented inner training fold
+and final fit; they are excluded from experimental training and                     Gg (E) = (1 − ξE )ag + ξE bg ,      bgain = Gg (E)F
+                                                                                                                        F             bassembly . (9)
+test metrics. The explicitly labeled no-synthetic ablation omits
+them.                                                                             The eight coefficients {ag , bg }3g=0 are fitted by unregularized lin-
+                                                                                  ear least squares on the permitted experimental training rows
+                                                                                  T,
+                                                                                                                                    exp 2
+                                                                                                     Xh                                i
+3. Physics-structured modular surrogate                                                         min       Ggi (Ei )FiMATLAB − Fi          .        (10)
+                                                                                                {ag ,bg }
+                                                                                                            i∈T
+
+3.1. Modular solver-response learning                                             Thus, the regression maps stored MATLAB total force to exper-
+                                                                                  imental force; it is not fitted directly against in-sample RBF to-
+   The principal candidate uses radial basis function interpola-                  tals. The implementation uses numpy.linalg.lstsq without
+tion. It learns two quantities for each represented initial leaf                  ridge regularization or positivity constraints on these eight co-
+angle: the unshielded force of a leaf column, normalized by a                     efficients. At inference the gain multiplies the assembled RBF
+dimensional force scale, and the tip angle. These labels come                     force, and a mixing coefficient controls the amount of correc-
+from MATLAB at permitted training inputs and are not inde-                        tion,
+                                                              0
+pendent measurements of leaf forces or deformation. With C D,l
+                                                                                       bmodular = (1 − α)F
+                                                                                       F                 bassembly + αF
+                                                                                                                      bgain ,     0 ≤ α ≤ 1.       (11)
+fixed, the column-force scale is
+
+                   1 0                                                            This empirical correction is separate from both target-anchor
+            Q=      ρC hLNc U 2 ,                rc = Fcol,c
+                                                       0
+                                                             /Q,        (5)       calibration and the historical neural residual.
+                   2 D,l
+
+where the superscript 0 denotes force before shielding and Nc                     3.3. Training-only model selection and inference
+is the number of leaves per column. For fixed thickness and                          The teacher search contains 48 specifications: two flow coor-
+length, normalization removes the explicit width factor from                      dinates, three RBF kernels (linear, thin-plate spline, and cubic),
+the loading-to-stiffness ratio. The RBF input consists of a flow                  four smoothing values (0, 0.001, 0.01, and 0.1), and two force-
+coordinate and normalized logarithmic stiffness,                                  response transforms (direct and logarithmic). Five inner folds
+                                                                                  group the sorted experimental training velocities: fold k holds
+                     log10 (E/Emin )
+            ξE =                       ,         z = (ξflow , ξE ),     (6)       out every fifth velocity starting at index k. All permitted exper-
+                   log10 (Emax /Emin )                                            imental rows at a held-out velocity are assigned to that fold’s
+                                                                                  validation set. This whole-velocity grouping applies to experi-
+with Emin = 4.80 × 105 Pa and Emax = 1.25 × 107 Pa. The flow-                     mental rows; the fixed synthetic training pool remains available
+coordinate candidates are log10 (U/0.05), with U in m s−1 , and                   in every fold.
+log10 (Ca)/3. For each initial angle, an interpolator predicts ei-                   Each candidate is fitted to inner-training solver column
+ther rc or log(max(rc , 10−12 )), together with tip angle divided by              forces and tip angles. The teacher specification minimizes the
+360◦ . Duplicate coordinates within an angle-specific training                    RMSE of out-of-fold assembled total force against the stored
+set are combined by averaging their transformed labels. At in-                    MATLAB total force on the permitted experimental training
+ference, direct force-ratio predictions are clipped below at zero,                rows. Separately, each fold’s eight gain coefficients are fitted
+and logarithmic predictions are exponentiated.                                    using that fold’s experimental training rows. For the selected
+                                                        col,c = Qb
+   Dimensional column forces are recovered as F        b0         rc .            teacher, α is chosen from {0, 0.01, . . . , 1} to minimize out-of-
+The fixed shielding rule for the second column is                                 fold mean squared error against experimental total force after
+                                                                                  the blend in Eq. (11). Teacher and blend selection reuse the
+                                   |θ
+                                       btip,2 − θ
+                                                                 
+                                                btip,1 |                          same inner folds; their selection scores are not unbiased test
+            S 2 = 0.4 + 0.6 clip                      , 0, 1 ,
+                                                                  
+                                                                        (7)
+                                            120 ◦                                 estimates. The selected teacher and gain coefficients are then
+                                                                                  refitted on all permitted training rows.
+with S 1 = S 3 = 1. The assembled prediction is                                      For transfer, this procedure selects a cubic RBF with zero
+                                                                                  smoothing, (log10 (Ca)/3, ξE ) coordinates, logarithmic force ra-
+                                          3                                       tios, and α = 0.91. Each conventional outer split repeats the
+            bassembly = 1 ρC D,s
+                                         X
+            F                0
+                                 DHU 2 +        b0 .
+                                             S cF col,c                 (8)       entire selection procedure within its own training set. All five
+                        2                c=1                                      splits select the same teacher specification; α is 0.93, 0.89, 0.90,
+                                                                                  0.89, and 0.89 for seeds 1, 7, 42, 123, and 200, respectively.
+The implementation uses ρ = 1000 kg m−3 , C D,l   0
+                                                      = 2.0, and                     The saved artifact contains the RBFs, gain coefficients, blend
+C D,s = 1.2. Initial-angle inputs and the solver’s tip-angle con-
+  0
+                                                                                  coefficient, and, when applicable, target-calibration scalars.
+vention are retained as supplied.                                                 The separate regime_predictor.py consumes this artifact
+                                                                              3
+and a matrix of 17 physical inputs. It does not import a training-             solver continued to consume the original 17-dimensional in-
+data loader or call MATLAB. Neither measured target force nor                  put and original angles. In angle_frozen, the learned cor-
+target solver output is an inference input. Figure 1 summarizes                rection changes the leaf loading while the shape remains at the
+the main prediction path and the separate anchor-calibration                   m = 1 equilibrium; this is deliberately not interpreted as a re-
+step.                                                                          equilibrated shape. In angle_coupled, the same correction
+                                                                               enters both leaf loading and the equilibrium feedback.
+3.4. Historical neural comparator                                                 All eight arms used CPU double precision, AdamW with
+   The previously developed latent physics-embedded neural                     learning rate 5 × 10−4 and weight decay 3 × 10−4 , a 300-
+surrogate is retained as a historical comparator method. Its en-               epoch upper bound, patience 250, and source-validation force-
+coder, effective-parameter network, five-mode beam operator,                   objective checkpoint selection with epoch 0 eligible. Initial-
+bounded residual, and training objective are documented in Ap-                 ization seeds were 7, 42 and 123. Candidate definitions, fea-
+pendix C. No neural experiment under the current matched row                   tures, optimization budget, seeds, and stopping rules were
+masks is claimed. Code inspection identifies an inconsistent                   fixed before target labels were read. A freeze manifest ver-
+length factor in the historical modal stiffness and a detached                 ified the source artifacts before a single unified evaluation
+diagnostic that measures modal load redistribution, rather than                of the 76 target rows. Because these target rows had been
+the standard Euler–Bernoulli equation residual. Historical neu-                viewed during earlier development, the follow-up is reported
+ral performance therefore cannot be interpreted as a validated                 as retrospective rather than blind validation. The full pro-
+implementation of the correctly normalized beam equations or                   tocol, hashes and all seed-wise predictions are archived in
+entered into the present modular comparison.                                   latent_science_20261013_followup.
+
+3.5. Independent latent-closure follow-up
+                                                                               4. Evaluation protocol
+   To distinguish a solver-embedded physical closure from the
+modular MATLAB-response surrogate, we conducted a sepa-                        4.1. Cross-material transfer and eight-anchor calibration
+rately frozen follow-up study in a sibling experiment bundle.
+                                                                                  PVC and guijiao provide 152 source experimental observa-
+The forward layer used a planar finite-rotation, inextensible
+                                                                               tions. Rguijiao, with E = 3.55 × 106 Pa, provides 76 target
+Euler–Bernoulli beam with nine modes and 64 Gauss points, lo-
+                                                                               observations. Its modulus lies between those of the source ma-
+cal normal drag, damped Newton continuation, and a first-order
+                                                                               terials, so the experiment concerns transfer within the stiffness
+implicit correction through the converged equilibrium. The
+                                                                               range, with additional coverage from synthetic training sam-
+physical coefficients, stem contribution, and shielding specifi-
+                                                                               ples. The no-anchor model excludes all target experimental and
+cation were fixed before training. A bounded global load mul-
+                                                                               solver labels from fitting and hyperparameter selection. Its full-
+tiplier was parameterized as
+                                                                               target result uses all 76 Rguijiao points.
+           m = exp log(2) tanh(g) ,
+                                
+                                         0.5 ≤ m ≤ 2,      (12)                   The few-anchor regime uses eight target force measure-
+                                                                               ments: two per geometry at zero-based velocity indices 17 and
+where g was the output of the learned closure. No independent                  18, corresponding to U = 0.475 and 0.500 m s−1 . The source-
+stem gain, material function, geometry gain, multiple drag co-                 selected no-anchor model remains fixed. For its predictions pi
+efficients, shielding correction, or arbitrary total-force residual            and measured anchor forces yi , a nonnegative scalar is fitted
+was added.                                                                     separately for each geometry,
+   The follow-up used only the 152 source experimental rows                                         P                 
+and their measured total force, with the historical 114/38 source                                    i∈Ag pi yi 
+                                                                                          γg = max P         2
+                                                                                                                  , 0 , bfew,i = γgi pi ,
+                                                                                                                           F                 (14)
+split fixed before model initialization. Six matched controls                                            i∈Ag pi
+were trained together with two angle-aware closures: fixed
+physics, output gain, scalar load, neural frozen, neural coupled,              where Ag contains that geometry’s two anchors.
+plain ANN, angle frozen, and angle coupled. The output-gain                    This step uses target experimental total forces only,
+control rescales the assembled total force and is treated only as              with no target solver labels.             The fitted gains are
+a calibration control; scalar load uses one shared multiplier in               0.985204, 0.962094, 0.859810, and 0.907977 for
+equilibrium, and the neural controls learn the multiplier with                 (h, label) = (0.02, 0), (0.02, 180), (0.01, 0), (0.01, 180), re-
+either fixed or coupled shapes. The two angle-aware networks                   spectively.
+received log10 Re, log10 Ca, h/L, t/L and b/L, as in the shared                    All eight anchors belong to calibration and are excluded from
+closure, plus three pre-registered descriptors,                                the primary test comparison for every method. No-anchor, few-
+                                                                               anchor, and MATLAB predictions are evaluated on the same 68
+        a1 = mean j sin2 θ j ,            a2 = std j (sin2 θ j ),              non-anchor rows, denoted common68; each curve contributes
+                                                                    (13)
+        a3 = meani< j sin2 (θi − θ j ).                                        17 rows. The additional target76 comparison contains MAT-
+                                                                               LAB and the no-anchor model only. The 68 test labels are not
+These descriptors are periodic and invariant to column permu-                  used to choose the calibration rule, refit the source model, or
+tation; they are effective configuration descriptors rather than               retune α in this rerun. The saved split manifest explicitly iden-
+identified drag coefficients, shielding factors, or shapes. The                tifies source, target, anchor, and test rows.
+                                                                           4
+                                    Source + synthetic solver labels                                       Source MATLAB totals + measurements
+                                   Fit responses; source OOF MATLAB                                            Fit 8 unconstrained gain coefficients
+                                            error selects teacher                                            Select α on source OOF experiment loss
+
+
+
+
+      Physical inputs                     Angle-specific RBFs                             Fixed physics                        Source correction
+
+   Flow, stiffness, geometry             z = (log10 Ca/3, ξE )                          Force scale · shielding               Stiffness-dependent gain
+       Initial leaf angles              Normalized force · tip angle                       Rigid-stem drag                           Total force
+
+       U, E, h, θc , …                                   ̂
+                                                 rĉ , θtip,                          A = Fstem + ∑Sc Qrĉ                   p = [1 − α + αGg ]A
+                                                             c                                         c
+                                                Scale and geometry                                                 ξE , g
+
+                                                                                                                                                           p
+   Optional target calibration                           8 target measurements                                      4 nonnegative gains
+                                                                                                                          ̂
+   Source model frozen                                           2 per geometry                                         F few = γg p
+
+
+Figure 1: Modular surrogate for drag prediction. Source and synthetic solver labels train angle-specific RBFs. Source data determine the gain, and out-of-fold
+(OOF) errors select the teacher and blend. Predicted force ratios and tip angles enter the fixed physical assembly to give A, followed by the corrected force p.
+Here Q is the column-force scale, S c is the shielding factor and Gg is the stiffness-dependent gain for geometry g. Eight target measurements optionally fit four
+nonnegative output scales after the source model is frozen. Solid arrows indicate inference; dashed arrows indicate fitting or selection. Target solver labels are
+excluded, and inference requires no MATLAB execution.
+
+   The target material and high-velocity anchor locations had                         withheld configuration records with substantial shared compo-
+already been examined during development. The anchor policy                           nent information.
+was carried forward from earlier exploratory scans. Excluding                            MATLAB is evaluated on the identical rows. Training fit is
+labels from the present fit does not undo that historical expo-                       reported separately from test performance. The five splits con-
+sure; neither transfer evaluation is a blind or prospective vali-                     tain 240 test-record appearances but only 155 unique experi-
+dation.                                                                               mental rows; pairs of test sets share 7–14 rows. Means and
+                                                                                      sample standard deviations summarize overlapping splits of the
+                                                                                      same dataset, not five independent experiments or confidence
+4.2. Conventional splits across all three materials                                   intervals for a new population.
+   A separate evaluation places all three materials in both train-
+ing and test sets. For each seed (1, 7, 42, 123, and 200), rows are                   4.3. Representation and synthetic-data ablations
+randomly permuted within each of the 12 material–geometry                                Four variants use the same 152 source observations, five
+configurations. Four of each configuration’s 19 observations                          whole-velocity folds, 48-specification budget, gain regression,
+are assigned to testing and 15 to training. Each outer split there-                   and 101-value source-only α selection: normalized components
+fore has 180 training and 48 test observations, with 60 training                      with synthetic data; dimensional column forces with synthetic
+and 16 test rows per material. The experimental test rows and                         data; a total-force RBF with synthetic data; and normalized
+all their output columns are excluded from surrogate fitting and                      components without synthetic data. Both component variants
+inner tuning. The selection and correction procedure in Sec-                          retain predicted tip angles and the fixed assembly rule. The
+tion 3.3 is repeated using only that outer training set and the                       dimensional-force variant adds h/0.01 to its RBF input. The
+fixed synthetic pool.                                                                 total-force variant fits four geometry-specific RBFs to solver
+   This record-level holdout does not create independent phys-                        totals assembled consistently from column and tip labels and
+ical component states. Because the normalized response uses                           divided by
+(E, U, θ) states shared across configurations, 31–38 of the 48                                                                           
+test rows in each split have all three component states already                                    Qtotal = 12 ρU 2 C D,s
+                                                                                                                      0
+                                                                                                                          DH + 3C D,l
+                                                                                                                                  0
+                                                                                                                                      hLNc .     (15)
+represented in other training configurations. In total, 104–126
+of the 144 test components per split share such a state with                          It thus has its own force scaling rather than being a com-
+training. This overlap differs from an exact 17-dimensional                           pletely unstructured regression. These comparisons assess im-
+input duplicate and is not excluded by the synthetic overlap                          plemented representations; the changed width input, partition-
+check. The conventional evaluation measures prediction of                             ing, and force scale prevent a strict single-factor interpretation.
+                                                                                  5
+    Numerically failed RBF candidates consume their original               The saved checks replace every target output with NaN and
+search slots and are recorded. Selection and final source re-           rerun the complete no-anchor fit and selection, obtaining un-
+fitting are frozen before target inference. Both the uncor-             changed selections and predictions. For few-anchor fitting, re-
+rected teacher and the source-corrected prediction are evaluated        placing all non-anchor outputs and all anchor solver outputs
+against experimental force on all 76 target rows. “Teacher” in          with NaN leaves the fitted gains unchanged. Each conven-
+this ablation denotes the surrogate before experimental correc-         tional split likewise reproduces its model after all outer-test
+tion, not the original MATLAB solver. No target-anchor cali-            outputs are replaced with NaN. Standalone no-anchor and few-
+bration is applied.                                                     anchor inference agrees with saved predictions to maximum
+                                                                        absolute differences below 3.2 × 10−13 N. The ablation audit
+4.4. Sensitivity to more flexible source corrections                    separately perturbs every target output column by +1000, re-
+   A separate exploratory search keeps the normalized compo-            runs selection and prediction, and obtains identical selections
+nent teacher and considers corrections fitted to experimental-          and all eight prediction columns. Its independent CSV-based
+minus-teacher total-force residuals on the source materials.            recomputation checks 120 metrics with maximum absolute dif-
+Candidate features use total force or selected stem/leaf compo-         ference 1.11 × 10−16 . These checks support the implemented
+nents, with shared, width-specific, or geometry-specific coeffi-        label boundaries; they do not establish independence from ear-
+cients and material or flow dependence. The search comprises            lier target inspection.
+234 configurations: 45 feature structures at five ridge settings
+and nine bounded-coefficient alternatives. Three source-only            5. Results
+rules choose the blend on the 101-value α grid: pooled mean
+squared error, the worst source-curve MSE ratio to MATLAB,              5.1. Cross-material transfer
+or the mean of those curve ratios (the balanced rule). Each rule           On the common 68 non-anchor target rows, the no-anchor
+also selects its best configuration using that source objective.        modular surrogate achieves R2 = 0.974759 and RMSE =
+Thus, 702 configuration–rule combinations receive target eval-          0.088954 N, compared with R2 = 0.966386 and RMSE =
+uation after their blend is selected on source data. The search         0.102654 N for MATLAB (Table 2). This is a 13.35% reduction
+does not evaluate every grid value of α against the target.             in RMSE on identical observations. The eight-anchor scalar
+   This residual-regression family differs from Eq. (10), which         calibration gives R2 = 0.967668 and RMSE = 0.100677 N.
+fits experimental force against MATLAB gain features. The               Its RMSE is 13.18% higher than the no-anchor value, although
+archived historical MATLAB-gain artifact is retained under its          slightly below MATLAB. The completed comparison therefore
+own definition, separate from newly fitted teacher-residual cor-        provides no calibration gain for this rule and anchor placement.
+rections. Their near-identical predictions on this dataset do not       The rule is reported as evaluated; the 68 test observations are
+make the regression definitions generally equivalent. The main          not used to revise it.
+regime comparisons use the MATLAB-gain definition. Cross-                  The separate evaluation on all 76 target observations gives
+material transfer uses the source-selected α = 0.91; conven-            no-anchor R2 = 0.977609 and RMSE = 0.093866 N, versus
+tional splits use the separately selected values reported in Sec-       R2 = 0.972696 and RMSE = 0.103653 N for MATLAB. This
+tion 3.3.                                                               76-row score is not ranked against the calibrated 68-row score.
+                                                                        Figure 2 shows the four target force–velocity curves and dis-
+4.5. Metrics, baseline, and implementation checks                       tinguishes the eight calibration observations from the common
+  For N measured forces Fi and predictions Fbi , the metrics are        test subset.
+                                                                           The aggregate improvement is not uniform across ge-
+                              P
+                                 (Fi − F bi )2                          ometries. On the 17 non-anchor observations per curve,
+                  R = 1 − Pi
+                      2
+                                             2
+                                                ,           (16)        no-anchor RMSE is lower than MATLAB for the 20-mm
+                                i (F i − F̄)
+                                               1/2                    label-180 and 10-mm label-0 configurations, but higher for
+                         1 X                                         the 20-mm label-0 and 10-mm label-180 configurations.
+                RMSE =          (Fi − Fi )  ,
+                                              2
+                                                
+                                        b                  (17)
+                            N    i                                      The corresponding MATLAB/no-anchor RMSE pairs are
+                           1 X                                          0.136722/0.076455, 0.077596/0.073874, 0.116934/0.122536,
+                 MAE =              bi .
+                               Fi − F                       (18)        and 0.061351/0.073031 N. The model thus improves two
+                           N i
+                                                                        curves and worsens two, also on the full 19-point curves. The
+The baseline is the iterative 200-node MATLAB FDM from the              pooled result does not establish improvement in every configu-
+preceding work, evaluated using its stored pointwise total-force        ration.
+predictions. The preliminary non-iterative MATLAB estimate
+is not used. MATLAB requires no measured target force at run-           5.2. Solver-embedded latent-closure follow-up
+time; the available records do not establish whether its histori-         The source-only follow-up completed all 24 pre-registered
+cal parameter calibration was independent of these target mea-          seed–arm runs and passed checkpoint round-trip checks. The
+surements. Consequently, the baseline’s historical calibration          angle-aware closures were selected at the 300-epoch upper
+provenance is not assumed to match the current source-only              bound for all three seeds, so the source scores are evi-
+surrogate fitting rule.                                                 dence of consistent optimization under the fixed budget rather
+                                                                    6
+                 Table 2: Exploratory cross-material transfer to Rguijiao on the common non-anchor target subset and the separate full target set.
+Method                                              n                               R2                            RMSE (N)                             MAE (N)
+Common target: all eight anchors excluded
+MATLAB                                             68                           0.9664                              0.1027                               0.0781
+Modular, no anchors                                68                           0.9748                              0.0890                               0.0666
+Modular, eight anchors                             68                           0.9677                              0.1007                               0.0755
+
+Full target: all observations
+MATLAB                                             76                           0.9727                              0.1037                               0.0786
+Modular, no anchors                                76                           0.9776                              0.0939                               0.0715
+Notes. n counts target experimental records. All methods use the same 68 test rows in the first block; the second uses 76 rows and contains no calibrated-model
+score. Eight-anchor calibration scales the frozen no-anchor output using two high-velocity measurements per geometry. Calibration worsens common-target
+RMSE. Bold marks the best metric within each block; it does not indicate significance. Prior target inspection makes these comparisons exploratory.
+
+                                                                                     shows mean predictions and seed dispersion without selecting
+Table 3: Source validation on the fixed 38-row subset. Entries are the mean
+± sample SD of three initialization-seed metrics; the SD is not a confidence         an initialization. The table averages seed-wise metrics, which
+interval.                                                                            differ from metrics evaluated on the mean curves.
+  Model                              R2          RMSE (N) Parameters
+  Fixed physics      0.5817 ± 0.0000      0.4554 ± 0.0000                0           5.3. Conventional training and test performance
+  Output gain        0.6037 ± 0.0000      0.4432 ± 0.0000                1
+  Scalar load        0.5817 ± 0.0000      0.4554 ± 0.0000                1               Across the five 180/48 splits, mean pooled test R2 is
+  Neural frozen      0.6165 ± 0.0002      0.4360 ± 0.0001              385           0.973019 ± 0.002663 for the modular surrogate and 0.966291 ±
+  Neural coupled     0.6086 ± 0.0028      0.4405 ± 0.0016              385           0.005121 for MATLAB. Mean RMSE is 0.119963 ± 0.013809
+  Plain ANN          0.4213 ± 0.1948      0.5307 ± 0.0881              481           N versus 0.134018±0.018358 N, and mean MAE is 0.085673±
+  Angle frozen       0.8233 ± 0.0009      0.2959 ± 0.0008              433           0.006445 N versus 0.096853±0.009774 N (Table 6). The surro-
+  Angle coupled      0.7123 ± 0.0008      0.3777 ± 0.0005              433           gate has lower pooled test RMSE in every seed. Figure 4 pairs
+                                                                                     each split’s MATLAB and modular errors so that split-to-split
+                                                                                     variation remains visible.
+than evidence of convergence. angle_frozen achieved                                      Material-wise mean test R2 is 0.967181, 0.972825, and
+source-validation R2 = 0.823324 ± 0.000946 and RMSE =                                0.956040 for PVC, Rguijiao, and guijiao, compared with
+0.295947 ± 0.000792 N, whereas angle_coupled achieved                                0.964789, 0.962775, and 0.926798 for MATLAB. The im-
+R2 = 0.712253 ± 0.000782 and RMSE = 0.377686 ± 0.000513                              provement is not universal at the material–seed level: PVC
+N. The matched shared-closure controls remained near the ear-                        RMSE increases for seeds 123 and 200. The six material–width
+lier source-validation range; the plain ANN showed substan-                          groups give a further qualification (Table 7): PVC at 20 mm has
+tially larger seed variation. Table 3 reports all source controls                    slightly lower mean R2 for the modular model (0.9633 versus
+and both angle-aware variants.                                                       0.9640) and slightly higher mean RMSE (0.2105 versus 0.2085
+   After source freezing, the 76 target rows were evaluated                          N), whereas the other five groups have higher mean R2 . Each
+once for every seed and arm. The target report is retrospec-                         group contains eight test records per split, four per orientation.
+tive. The mean over the three frozen angle_frozen seeds was                          Figure 5 shows paired RMSE reductions and R2 gains for all
+R2 = 0.774251 ± 0.034935 and RMSE = 0.297468 ± 0.022752                              six groups. Positive differences favor the modular model. In-
+N, compared with R2 = 0.729623 ± 0.008116 and RMSE =                                 dividual markers show the five split-wise differences; intervals
+0.326156 ± 0.004887 N for angle_coupled. The stored MAT-                             show their mean ± sample SD. These intervals describe par-
+LAB reference remains substantially stronger at R2 = 0.972696                        tition variation across overlapping splits, not uncertainty from
+and RMSE = 0.103653 N. The full arm matrix, including the                            independent experiments.
+weaker controls and all seed dispersion, is given in Table 4.                            The largest relative reduction in mean test RMSE occurs for
+   The configuration breakdown qualifies the pooled improve-                         guijiao at 20 mm: from 0.124415 N for MATLAB to 0.088537
+ment. angle_frozen gives mean RMSE values of 0.360724,                               N for the modular model, a reduction of 28.84%. RMSE is
+0.426539, 0.088938 and 0.178174 N for configs 4–7, respec-                           lower in all five splits. Figure 6 shows the predictions and
+tively, whereas angle_coupled gives 0.209979, 0.559633,                              signed residuals for both orientations, using all 40 test appear-
+0.099913 and 0.240169 N. Coupling improves config 4 relative                         ances of 26 distinct experimental rows in this group. This group
+to the frozen closure but worsens configs 5–7 and the pooled                         was selected after inspecting the six-group results as a descrip-
+score. MATLAB has lower RMSE in configs 4, 5 and 7; in con-                          tive example; the complete group comparison remains in Fig-
+fig 6, both angle-conditioned variants have lower mean RMSE                          ure 5 and Table 7.
+than MATLAB’s 0.100000 N, although the coupled difference                                Training fit remains distinct from these test scores. Mean
+is small. These numerical differences do not establish statisti-                     pooled training R2 is 0.980462 ± 0.000648 for the modular
+cal significance. Table 5 retains all four configurations; Figure 3                  model and 0.972225 ± 0.001544 for MATLAB, with RMSE
+                                                                                7
+                  (a)             20 mm; orientation label 0                         (b)                  20 mm; orientation label 180
+                      2.5
+
+                      2.0
+
+
+
+     Drag force (N)
+                      1.5
+
+                      1.0
+
+                      0.5
+
+                      0.0
+
+                      (c)         10 mm; orientation label 0                         (d)                  10 mm; orientation label 180
+
+                      1.6
+
+
+
+
+     Drag force (N)
+                      1.2
+
+
+                      0.8
+
+
+                      0.4
+
+
+                      0.0
+                            0.1     0.2           0.3           0.4            0.5             0.1           0.2            0.3           0.4           0.5
+
+                                                                      Current velocity, U (m s−1 )
+
+                                                   MATLAB                    Modular (no anchor)                   Eight-anchor
+
+                                                         Experiment (common test)                Calibration anchors
+
+
+Figure 2: Exploratory transfer to Rguijiao. Rows show widths of 20 and 10 mm; columns show orientation labels 0 and 180, which identify leaf arrangements
+rather than a common angle for every leaf. Lines connect only the 19 saved predictions per curve. Black circles mark 17 common test observations per curve; open
+diamonds mark two calibration anchors at U = 0.475 and 0.500 m s−1 , with their range shaded. Every method’s common68 score excludes all eight anchors. The
+separate target76 evaluation uses all observations for MATLAB and the no-anchor modular model only. Relative to MATLAB, the no-anchor model improves two
+curves and worsens two on both subsets. Its inference needs no MATLAB execution, although training uses source and synthetic solver labels.
+
+0.104448 ± 0.003452 N and 0.124514 ± 0.005121 N, respec-                             raises RMSE from 0.151071 to 0.157116 N. Of the 48 candi-
+tively. Appendix A gives the material-wise training metrics.                         date slots, 32 thin-plate-spline or cubic fits fail because some
+These fitted-set values are descriptive, and the outer-test scores                   angle-specific source subsets cover only one modulus, leav-
+remain conditional on the shared component states documented                         ing the two-dimensional polynomial matrix with rank 2 rather
+in Section 4.2.                                                                      than 3. Sixteen linear-kernel candidates remain valid; the se-
+                                                                                     lected model uses logarithmic velocity and force response, zero
+                                                                                     smoothing, and α = 0.90. Original angles are not changed.
+5.4. Representation and synthetic-data ablations
+                                                                                     The performance difference therefore combines reduced stiff-
+   Table 8 reports the completed source-selected comparisons                         ness coverage with a change in the feasible model family, de-
+on the same 76 target rows. With synthetic data, normalized                          spite equal nominal search budgets.
+components give teacher R2 = 0.971627 and corrected R2 =
+0.977609. The corresponding corrected scores are 0.972603 for                        5.5. More flexible source corrections
+dimensional components and 0.961841 for total-force regres-                             The completed correction search provides a negative trans-
+sion. Corrected RMSE is 0.093866, 0.103831, and 0.122538                             fer result (Table 9). The models selected by pooled, worst-
+N, respectively. The normalized model is more accurate in this                       curve, and balanced source objectives obtain target R2 =
+comparison, both before and after correction, but these three                        0.447112, 0.941024, and 0.481203, respectively, all below the
+implementations do not exhaust the possible representations or                       main no-anchor value of 0.977609. Pooled and balanced selec-
+establish superiority over neural models.                                            tion choose geometry-specific stem/leaf corrections with α =
+   Without synthetic samples, the normalized teacher gives                           0.95 and 0.92; worst-curve selection chooses a width-specific
+R2 = 0.942001; source correction reduces this to 0.937267 and                        stem/leaf correction with α = 0.38.
+                                                                               8
+                                               Experiment          MATLAB                Angle frozen            Angle coupled
+
+
+                                      config 4: 20 mm; label 0                                                  config 5: 20 mm; label 180
+                          3.0
+
+                          2.5
+
+
+
+
+   Total drag force (N)
+                          2.0
+
+                          1.5
+
+                          1.0
+
+                          0.5
+
+                          0.0
+
+
+                                      config 6: 10 mm; label 0                                                  config 7: 10 mm; label 180
+                          3.0
+
+                          2.5
+
+
+
+
+   Total drag force (N)
+                          2.0
+
+                          1.5
+
+                          1.0
+
+                          0.5
+
+                          0.0
+                                0.1    0.2         0.3           0.4            0.5                  0.1            0.2            0.3           0.4            0.5
+                                                         −1                                                                              −1
+                                        Velocity, U (m s )                                                           Velocity, U (m s )
+
+
+Figure 3: Retrospective target curves for the four Rguijiao configurations in the frozen latent follow-up. Crosses are the 76 experimental records; dashed blue curves
+are the stored MATLAB predictions. Orange squares and purple triangles show the mean predictions of angle_frozen and angle_coupled over seeds 7, 42 and
+123, with translucent bands denoting the sample SD across seeds. The target labels were read only after the source-only freeze and did not determine candidate,
+seed or checkpoint selection. The orientation labels identify arrangements rather than a common angle for every leaf.
+
+
+
+
+                                                                                  9
+Table 4: Source-only validation and retrospective target results for the frozen latent follow-up. Source validation uses the fixed 114/38 split and reports the mean ±
+sample SD over initialization seeds 7, 42 and 123. Target values likewise summarize all three frozen seeds over 76 previously viewed target records; MATLAB is
+the stored reference column and has no seed variation. The target rows were read only after freezing and were not used for candidate, seed or checkpoint selection.
+                Model                 Source val. RMSE (N) Selected epochs                     Target R2 Target RMSE (N) Target MAE (N)
+                Stored MATLAB                              –                      –             0.9727                0.1037                0.0786
+                Fixed physics                0.4554 ± 0.0000                  0 (3)    0.6007 ± 0.0000       0.3964 ± 0.0000       0.2851 ± 0.0000
+                Output gain                  0.4432 ± 0.0000                300 (3)    0.6247 ± 0.0000       0.3843 ± 0.0000       0.2945 ± 0.0000
+                Scalar load                  0.4554 ± 0.0000                  0 (3)    0.6007 ± 0.0000       0.3964 ± 0.0000       0.2851 ± 0.0000
+                Neural frozen                0.4360 ± 0.0001                300 (3)    0.5961 ± 0.0008       0.3987 ± 0.0004       0.2849 ± 0.0026
+                Neural coupled               0.4405 ± 0.0016                300 (3)    0.5974 ± 0.0008       0.3980 ± 0.0004       0.2829 ± 0.0012
+                Plain ANN                    0.5307 ± 0.0881                300 (3)    0.5318 ± 0.2319       0.4211 ± 0.1020       0.3202 ± 0.0588
+                Angle frozen                 0.2959 ± 0.0008                300 (3)    0.7743 ± 0.0349       0.2975 ± 0.0228       0.2202 ± 0.0149
+                Angle coupled                0.3777 ± 0.0005                300 (3)    0.7296 ± 0.0081       0.3262 ± 0.0049       0.2363 ± 0.0064
+
+
+Table 5: Retrospective target performance by configuration for the two angle-conditioned effective closures. Values for the learned models are means over seeds 7,
+42 and 123; the displayed R2 and RMSE remain based on all 19 records in each configuration. The two orientation labels identify arrangements and are not treated
+as common angles for every leaf.
+   Config.      Arrangement               MATLAB RMSE (N)                 Frozen R2        Frozen RMSE (N)            Coupled R2         Coupled RMSE (N)
+   4            20 mm; label 0                               0.1112           0.7230                     0.3607             0.9074                       0.2100
+   5            20 mm; label 180                             0.1304           0.6708                     0.4265             0.4334                       0.5596
+   6            10 mm; label 0                               0.1000           0.9457                     0.0889             0.9315                       0.0999
+   7            10 mm; label 180                             0.0602           0.8370                     0.1782             0.7038                       0.2402
+
+   Across all 702 evaluated configuration–rule combinations,                             Physical structure does not by itself establish that predicted
+34, 287, 335, 46, and 0 improve on MATLAB for zero, one,                              column forces, tip angles, or shielding factors are true experi-
+two, three, and four target curves, respectively. These are de-                       mental quantities. Their training labels originate from the ref-
+scriptive target comparisons of source-selected blends, not 702                       erence solver, and total-force agreement does not resolve com-
+independent experiments or a target sweep over all 101 blend                          ponent identifiability. Independent deformation or component-
+values. The finite search found no improvement on all four                            force measurements are needed for that purpose. The histor-
+curves; it does not establish that such an improvement is im-                         ical neural model has a different physical forward path and
+possible with other models or data.                                                   an implementation-specific beam normalization problem (Ap-
+                                                                                      pendix C); it does not supply a matched test of RBF versus
+                                                                                      neural learning.
+6. Discussion
+                                                                                      6.2. What the latent follow-up does and does not establish
+6.1. Interpretation of the modular representation                                        The preceding pilot exposed a configuration-dependent mis-
+                                                                                      match in the shared closure (Appendix B). Its closure inputs
+   The modular surrogate retains an explicit path from normal-                        were identical for each source orientation pair. Across nine
+ized column response and tip angle to shielding, dimensional                          log-spaced multipliers in [0.5, 2], 69 of the 76 source paired-
+leaf force, and rigid-stem drag. The representation makes its                         velocity comparisons had a predicted orientation contrast oppo-
+assembly assumptions inspectable and separates approximation                          site to the measured contrast at every sampled multiplier, and 97
+of the reference solver from adjustment to experimental total                         of 152 source force measurements lay outside the sampled force
+force. The completed ablations favor this normalized assembly                         envelope. These counts describe source training and validation
+over the tested dimensional-component and total-force alter-                          records together, not target observations or a held-out score.
+natives. However, the dimensional-component model requires                            They diagnose the tested representation but are not a rigorous
+a width coordinate and the total-force model uses geometry-                           error bound over continuous multipliers and do not uniquely
+specific interpolation and its own force scale. Their comparison                      identify a missing physical mechanism.
+supports the chosen implementation under the stated search,                              The latent follow-up provides a more controlled representa-
+rather than an isolated causal claim about normalization.                             tion diagnosis than the historical neural scores. The three angle
+   The synthetic-data ablation also shows why “no target an-                          descriptors improved source validation across all three initial-
+chors” is not equivalent to learning transfer from only two stiff-                    izations and increased retrospective target accuracy relative to
+ness values. Removing the synthetic samples reduces target ac-                        the shared closure, while remaining a single bounded global
+curacy and makes many angle-specific RBF fits singular. The                           multiplier. This supports the limited statement that configura-
+result depends on both training coverage and the feasible can-                        tion information omitted by the shared closure is useful to the
+didate family. It cannot quantify the contribution of synthetic                       effective force representation. It does not identify which phys-
+labels alone while holding the selected model fixed.                                  ical mechanism produces the discrepancy. The descriptors are
+                                                                                 10
+  Table 6: Conventional held-out test performance: mean ± sample SD across five overlapping splits. Each split has 48 pooled test records and 16 per material.
+Subset                   n/split                  Method                             R2                          RMSE (N)                            MAE (N)
+                                                  MATLAB                   0.9663 ± 0.0051                    0.1340 ± 0.0184                    0.0969 ± 0.0098
+Pooled                      48
+                                                  Modular                  0.9730 ± 0.0027                    0.1200 ± 0.0138                    0.0857 ± 0.0064
+                                                  MATLAB                   0.9648 ± 0.0094                    0.1787 ± 0.0472                    0.1327 ± 0.0322
+PVC                         16
+                                                  Modular                  0.9672 ± 0.0043                    0.1713 ± 0.0290                    0.1286 ± 0.0188
+                                                  MATLAB                   0.9628 ± 0.0141                    0.0975 ± 0.0170                    0.0760 ± 0.0162
+Rguijiao                    16
+                                                  Modular                  0.9728 ± 0.0105                    0.0828 ± 0.0108                    0.0637 ± 0.0114
+                                                  MATLAB                   0.9268 ± 0.0115                    0.1056 ± 0.0095                    0.0818 ± 0.0070
+guijiao                     16
+                                                  Modular                  0.9560 ± 0.0123                    0.0812 ± 0.0090                    0.0647 ± 0.0056
+Notes. Five overlapping splits (seeds 1, 7, 42, 123, 200); each uses 180 training and 48 test records. There are 240 test appearances but 155 unique rows, with 7–14
+shared rows between pairs of splits. ± is sample SD across the five per-split metrics (denominator 5 − 1), describing partition variation, not uncertainty from
+independent experiments. n/split counts experimental test records; synthetic rows are excluded. Bold compares MATLAB and modular mean metrics within each
+subset, without a significance claim. These exploratory holdouts share normalized component states with training; material-level improvement is not universal in
+individual splits.
+
+
+Table 7: Conventional held-out performance by material and leaf width: mean ± sample SD across five overlapping splits, each with 180 training and 48 test records.
+Every group has eight test records per split, four per orientation.
+                     Width
+Material             (mm)               n/split            Method                            R2                      RMSE (N)                        MAE (N)
+                                                           MATLAB                  0.9640 ± 0.0085                0.2085 ± 0.0494                0.1568 ± 0.0378
+                       20                  8
+                                                           Modular                 0.9633 ± 0.0054                0.2105 ± 0.0413                0.1638 ± 0.0327
+PVC
+                                                           MATLAB                  0.9546 ± 0.0152                0.1397 ± 0.0562                0.1086 ± 0.0389
+                       10                  8
+                                                           Modular                 0.9637 ± 0.0178                0.1167 ± 0.0301                0.0934 ± 0.0225
+                                                           MATLAB                  0.9593 ± 0.0184                0.1161 ± 0.0226                0.0890 ± 0.0282
+                       20                  8
+                                                           Modular                 0.9731 ± 0.0159                0.0917 ± 0.0150                0.0724 ± 0.0166
+Rguijiao
+                                                           MATLAB                  0.9568 ± 0.0104                0.0737 ± 0.0145                0.0630 ± 0.0112
+                       10                  8
+                                                           Modular                 0.9599 ± 0.0117                0.0713 ± 0.0172                0.0549 ± 0.0143
+                                                           MATLAB                  0.9135 ± 0.0384                0.1244 ± 0.0149                0.1050 ± 0.0108
+                       20                  8
+                                                           Modular                 0.9517 ± 0.0375                0.0885 ± 0.0195                0.0723 ± 0.0136
+guijiao
+                                                           MATLAB                  0.9104 ± 0.0369                0.0786 ± 0.0274                0.0587 ± 0.0200
+                       10                  8
+                                                           Modular                 0.9252 ± 0.0103                0.0706 ± 0.0150                0.0571 ± 0.0130
+Notes. Five overlapping splits (seeds 1, 7, 42, 123, 200); each uses 180 training and 48 test records. There are 240 test appearances but 155 unique rows, with 7–14
+shared rows between pairs of splits. ± is sample SD across the five per-split metrics (denominator 5 − 1), describing partition variation, not uncertainty from
+independent experiments. n/split counts test records in each material–width group. Bold compares the two methods’ means within each group. PVC at 20 mm is an
+exception: MATLAB/modular mean RMSE is 0.2085/0.2105 N and mean R2 is 0.9640/0.9633. No significance claim is made.
+
+compatible with normal projection and relative column direc-                         tion.
+tion, but they do not distinguish shielding, tangential loading,
+leaf–leaf interaction, boundary-condition error, material uncer-                     6.3. Transfer, calibration, and within-material prediction
+tainty, angle semantics, or measurement effects.
+                                                                                       The no-anchor model improves aggregate target accuracy,
+    The paired frozen/coupled comparison is also informative.                        while the four target curves divide into two improvements and
+angle_frozen outperformed angle_coupled on both the                                  two deteriorations. A descriptive check of the existing 76-
+pooled target score and several configurations. The result does                      row predictions, without refitting or model selection, shows
+not show that deformation feedback is absent in the experiment;                      that removing the 20-mm label-180 curve reverses the aggre-
+it shows that this feedback path did not improve pooled predic-                      gate advantage on the remaining 57 observations: no-anchor
+tion under the fixed source-only objective and budget, despite                       R2 = 0.967236 and RMSE = 0.098593 N, versus 0.970813
+its improvement for config 4. The frozen model does not rep-                         and 0.093056 N for MATLAB. Thus, the overall improvement
+resent a new equilibrium after its load correction, so its im-                       depends strongly on that configuration rather than resolving
+proved force score must be described as an effective closure                         every geometry-dependent discrepancy. The additional high-
+result rather than shape recovery. The coupled model’s lower                         velocity anchor gains are all below one and scale each entire
+score and the persistent config-5 error are retained as negative                     curve downward. A scalar calibrated at two neighboring high
+evidence against claiming a successful latent physical explana-                      velocities cannot adapt the velocity dependence of the discrep-
+                                                                                11
+           (a)                                                   (b)                                                         (c)
+                        Common target, n = 68                                 Full target, n = 76                                     Conventional, n = 48/split
+
+                                                                                                                          Seed 1
+     MATLAB                     0.1027                     MATLAB                    0.1037
+                                                                                                                          Seed 7
+
+       Modular           0.0890                              Modular           0.0939                                    Seed 42
+
+                                                                                                                      Seed 123
+  Eight-anchor               0.1007
+                                                                                                                      Seed 200
+
+                 0.08    0.10     0.12    0.14   0.16                  0.08   0.10    0.12     0.14   0.16                         0.08   0.10       0.12   0.14     0.16
+                           Test RMSE (N)                                        Test RMSE (N)                                              Test RMSE (N)
+
+                                                            MATLAB                   Modular                  Eight-anchor
+
+
+Figure 4: Exploratory test RMSE under distinct evaluation regimes on a common horizontal scale: (a) common68, with all eight anchors excluded for every method;
+(b) the separate target76 evaluation for MATLAB and the no-anchor modular surrogate; and (c) five conventional splits with 180 training and 48 test records, ordered
+by seeds 1, 7, 42, 123, and 200. Thin gray connectors in (c) pair MATLAB and modular errors on identical test rows. Eight-anchor calibration increases common68
+RMSE relative to the no-anchor model and has no target76 score. The conventional splits overlap and describe partition sensitivity, not independent experimental
+replications.
+
+
+Table 8: Source-selected representation ablations scored against experimental force on all target observations (n = 76). Teacher and corrected predictions share the
+same target records.
+                                         Synthetic       Valid/attempted
+                                            n             specifications                                       Teacher                                   Corrected
+Representation                                                                        α
+                                                                                                          2                                          2
+                                                                                                      R              RMSE (N)                    R             RMSE (N)
+Normalized components                            80           48/48                  0.91         0.9716               0.1057               0.9776                 0.0939
+Dimensional components                           80           48/48                  0.91         0.9671               0.1138               0.9726                 0.1038
+Total force                                      80           48/48                  0.91         0.9527               0.1364               0.9618                 0.1225
+
+Normalized, no synthetic                          0           16/48                  0.90         0.9420               0.1511               0.9373                 0.1571
+Notes. Teacher denotes the uncorrected surrogate, not MATLAB. Corrected predictions include the source-selected experimental gain blend α, without target
+anchors. Synthetic n counts solver-labeled training samples, excluded from target metrics. Each row attempts 48 specifications. With no synthetic samples, only
+16/48 are valid and 32 fail; correction worsens RMSE from 0.1511 to 0.1571 N. Bold marks the best metric among the three synthetic-augmented representations,
+separately for Teacher and Corrected. The no-synthetic row is separate because its feasible model family changes. These exploratory comparisons do not isolate a
+single causal factor.
+
+ancy. The observed increase in common-68 error is consistent                          states makes that task easier than withholding entire physical
+with this limitation: fitting the anchors more closely does not                       component states. A stronger future assessment should hold
+guarantee a better prediction of the remaining curve.                                 out complete velocity groups, geometries, or new materials in
+   This negative calibration result is retained without tuning                        its outer test design, in addition to the whole-velocity inner se-
+against the 68 target test observations. It concerns the imple-                       lection used here.
+mented nonnegative scalar rule and the historically chosen an-
+chor locations; it does not show that additional measurements                         6.4. Comparison with the finite-difference model
+are inherently unhelpful. More distributed anchor locations or                           MATLAB supplies both the reference prediction and the
+richer correction functions would need a separately specified                         component training labels. Fidelity to MATLAB and accuracy
+validation protocol. Because the target and anchor policy were                        against measured force are distinct objectives: teacher selec-
+inspected previously, the current label-isolation checks support                      tion uses the former, while gain fitting and blend selection use
+procedural reproducibility, not blind generalization.                                 the latter. An empirical correction can improve measurement
+   Conventional splits address prediction when all materials and                      agreement without improving the underlying physical compo-
+geometries are represented in training. Their better pooled                           nents. The source-selected correction improves the normalized
+scores across five seeds are evidence about withheld records                          model here but worsens the no-synthetic variant, further limit-
+within this setting. Extensive sharing of normalized (E, U, θ)                        ing a general claim of guaranteed correction benefit. The more
+                                                                                12
+                                                Conventional evaluation: all six material–width groups
+                                               Five overlapping test splits; positive differences favor Modular
+                            (a) RMSE gain                                                          (b) R 2 gain
+
+             PVC, 20 mm
+
+             PVC, 10 mm
+
+
+         Rguijiao, 20 mm
+
+         Rguijiao, 10 mm
+
+
+          guijiao, 20 mm
+
+          guijiao, 10 mm
+
+                               −0.02        0.00         0.02      0.04       0.06                    −0.05                0.00                 0.05
+                                                    ΔRMSE (N)                                                                 ΔR 2
+
+                                                            Five paired split differences            Mean ± sample SD of differences
+                                         8 test rows per group per split; 240 test appearances of 155 unique rows in total
+
+
+Figure 5: Paired differences between the modular surrogate and MATLAB in conventional testing: (a) RMSE reduction, RMSEMATLAB − RMSEmodular , and (b) R2
+gain, R2modular − R2MATLAB . Positive values favor the modular model. Small markers show the five split-wise differences, ordered from top to bottom by seeds 1, 7,
+42, 123 and 200; large markers and intervals show their mean ± sample SD. Each group has eight test records per split, four per orientation. SD is computed from
+the paired differences and describes variation across overlapping splits, not a confidence interval. All six groups are shown, including the slightly unfavorable mean
+result for PVC at 20 mm.
+
+                                                                                       able, so no speedup is claimed. A runtime study would need to
+Table 9: Flexible source-residual corrections evaluated on the full target set
+(n = 76). All three source-selected rules are retained.                                control hardware, software stack, batch size, data transfer, and
+                                                                                       warm-up.
+Source selection rule              α                R2              RMSE (N)
+Pooled                            0.95             0.4471              0.4664
+                                                                                       6.5. Limitations
+Worst curve                       0.38             0.9410              0.1523
+Balanced                          0.92             0.4812              0.4518             Only one material is held out in the transfer study, and its
+Notes. α is selected using source data only. Bold compares the three rules, not        modulus lies inside the source-material range. Synthetic train-
+the main reference (R2 = 0.9776, RMSE = 0.0939 N); every rule performs                 ing supplies intermediate stiffness information even though it
+worse than that reference. Among 702 configuration–rule combinations, 34,              contains neither the exact target modulus nor any matching
+287, 335, 46, 0 improve on MATLAB for zero through four target curves,
+                                                                                       17-dimensional experimental input. Historical target exposure
+respectively. These are descriptive counts, not independent experiments or
+target-based model selection. The residual regressions differ from the main            makes all reported analyses exploratory. The five conventional
+MATLAB-gain correction; all results are exploratory.                                   seeds quantify partition sensitivity in the same dataset and share
+                                                                                       component states; they do not reproduce the experiment on in-
+                                                                                       dependent specimens or campaigns.
+flexible component-residual search also produces worse source-                            The representation search is limited to the specified RBF
+selected transfer models and no candidate improving all four                           families. Equal nominal budgets do not imply equal feasible
+target curves. Source cross-validation at the endpoint moduli                          spaces when candidates fail, and using the same inner folds for
+does not guarantee that compensating stem and leaf corrections                         teacher and blend selection makes the inner scores unsuitable
+interpolate accurately to an intermediate material.                                    as test estimates. The present results do not establish uniform
+   The aggregate comparisons use identical observations and                            per-curve superiority, independently identified physical compo-
+unmodified input-angle conventions. MATLAB uses no mea-                                nents, or general superiority over neural surrogates. Additional
+sured target force during runtime evaluation, but its historical                       limitations include steady currents, a fixed three-column topol-
+parameter-calibration provenance is unknown. The compar-                               ogy, two leaf widths and two orientation labels, and the linear-
+isons therefore establish numerical differences for these saved                        elastic beam assumptions inherited from the teacher. Waves,
+predictions, not a fully matched historical calibration budget.                        turbulence-resolving inflow, contact, and viscoelastic materials
+No same-hardware MATLAB wall-clock measurement is avail-                               require additional physics and data.
+                                                                                  13
+                                                                          Conventional evaluation detail: guijiao, 20 mm
+                                                            Group mean RMSE: MATLAB 0.1244 N; Modular 0.0885 N; reduction 28.8%
+                                                                         Experiment             MATLAB                Modular (all test predictions)
+
+                                        (a) Orientation label 0                                                (b) Orientation label 180
+                                         20 test appearances; 13 unique rows                                     20 test appearances; 13 unique rows
+                                  1.5
+
+
+
+
+              Drag force (N)
+                                  1.0
+
+
+                                  0.5
+
+
+                                  0.0
+                                               0.1            0.2         0.3          0.4          0.5                0.1           0.2         0.3        0.4   0.5
+                                        (c) Signed residual                                                    (d) Signed residual
+
+                                  0.1
+
+
+
+
+   Prediction − experiment (N)
+                                  0.0
+
+
+                                 −0.1
+
+
+                                 −0.2
+
+
+                                 −0.3
+                                               0.1            0.2         0.3          0.4          0.5                0.1           0.2         0.3        0.4   0.5
+                                                                                             Current velocity, U (m s−1 )
+
+                                                      Largest relative group RMSE reduction among six groups; selected after inspecting test results.
+                                                     Modular markers offset by seed by up to ±0.008 m/s for visibility; true velocities retained in data.
+
+
+Figure 6: Conventional-test predictions for guijiao, 20 mm, selected after inspecting the six groups for the largest relative reduction in mean RMSE. Columns show
+orientation labels 0 and 180; (a,b) show drag force and (c,d) signed residuals, prediction minus experiment. Crosses denote measurements, open circles MATLAB
+and squares all eligible modular test predictions. Measurements and MATLAB are drawn once per distinct input; modular markers use fixed seed offsets of up to
+±0.008 m s−1 horizontally for visibility only. Both orientations use the same force and residual scales. All 40 test appearances from five overlapping splits are
+included, representing 26 unique rows: 20 appearances of 13 rows per orientation. The annotated RMSEs are means of five group-level test metrics; the percentage
+reduction is computed from these means. No curve is fitted through the displayed points.
+
+
+
+
+                                                                                                     14
+   The latent follow-up has its own limits. It tests one 9-               CRediT authorship contribution statement
+mode/64-point solver, one bounded multiplier parameteriza-
+tion, three initialization seeds, and a fixed 300-epoch upper
+                                                                           [TODO: Confirm author contributions and update the
+bound. All angle-aware runs reached that bound, and target
+                                                                          CRediT statement before submission.]
+curves were previously viewed; consequently, the retrospective
+target scores are neither blind validation nor evidence of conver-
+gence. The descriptors are computed from the supplied angles;
+without independent shape or component-force measurements,                Declaration of competing interest
+their use does not identify a unique internal physical closure. In
+particular, the improved frozen force prediction cannot be in-              The authors declare that they have no known competing fi-
+terpreted as recovery of a physical shape because its corrected           nancial interests or personal relationships that could have ap-
+loading is not re-equilibrated. The lower coupled score is a re-          peared to influence the work reported in this paper. [TODO:
+sult for this feedback path, not proof that deformation feedback          Confirm declaration.]
+is unimportant in the experiment.
+
+7. Conclusions                                                            Data availability
+
+   A physics-structured modular surrogate predicts drag by
+learning normalized unshielded column forces and tip an-                     The local reproducibility bundle contains the 228 exper-
+gles with RBFs, assembling them through fixed shielding and               imental observations, 80 synthetic training samples, stored
+cylindrical-stem relations, and applying a source-fitted exper-           MATLAB predictions, and the modular artifacts. The authori-
+imental correction. Its standalone predictor requires physical            tative main results are in regime_comparison_v2, including
+inputs and a fitted artifact, without target solver calls.                results.json, tables.tex, split_manifest.json,
+   On 68 common non-anchor target observations, the no-                   protocol.json, selection records, pointwise predic-
+anchor surrogate reaches R2 = 0.974759 and RMSE =                         tions, and fitted artifacts.     The protocol records code
+0.088954 N, compared with 0.966386 and 0.102654 N for                     and data hashes. Standalone inference is implemented in
+MATLAB. Eight high-velocity anchors worsen RMSE to                        regime_predictor.py; representation_ablation_v2
+0.100677 N under geometry-specific scalar calibration. The                contains the ablation results, selections, predictions, and
+separate 76-point no-anchor result is R2 = 0.977609, versus               verification record. The six-group test summary and the
+0.972696 for MATLAB. Improvement is aggregate: two target                 diagnostic omitting each target curve are stored with the main
+curves improve and two worsen.                                            regime results.      The separate robust_components_v2
+   Five conventional 180/48 splits yield mean pooled test R2 =            bundle records the flexible-correction search, original
+0.973019 ± 0.002663, versus 0.966291 ± 0.005121 for MAT-                  experimental row identifiers, predictions, and verifica-
+LAB, with lower pooled RMSE in every split. These results                 tion.    The solver-embedded latent follow-up is archived
+concern withheld configuration records with substantial shared            in latent_science_20261013_followup, including its
+component states. Source-selected ablations favor the normal-             pre-registered manifest, source-only checkpoints, freeze
+ized modular representation over the two tested alternatives,             manifest, 24 target prediction CSVs, independent summary,
+while the no-synthetic comparison is affected by both reduced             report, generated tables and target-curve figure. Historical
+stiffness coverage and failed RBF candidates. Historical tar-             neural membership flags are not used to define the current
+get exposure, uncertain historical MATLAB calibration, and                test sets. [TODO: Confirm release permissions and supply a
+the absence of independent component measurements limit the               public repository DOI or final data-availability statement at
+conclusions to the evaluated exploratory comparisons. No mea-             submission.]
+sured acceleration or matched neural superiority is claimed.
+   The independent latent follow-up provides a complemen-
+tary scientific diagnosis. Three pre-registered angle invariants          Acknowledgements
+improved source validation consistently, and angle_frozen
+reached retrospective target R2 = 0.774251 ± 0.034935 with                  [TODO: Insert funding agencies, grant numbers, facility ac-
+RMSE = 0.297468 ± 0.022752 N, while angle_coupled                         knowledgements, and contributor acknowledgements.]
+reached R2 = 0.729623 ± 0.008116 with RMSE = 0.326156 ±
+0.004887 N. Both remain below MATLAB in pooled accuracy.
+Coupling provides no additional benefit in the pooled target
+                                                                          Appendix A. Conventional training-set metrics
+metrics under this objective and budget, although it improves
+config 4 relative to the frozen closure. These scores describe an
+angle-conditioned effective closure, not recovery of true drag              Table A.10 separates fitted-set metrics from the test results in
+coefficients, shielding, or shape; the target evaluation is retro-        Table 6. The statistics are computed from the five saved training
+spective and requires independent deformation and component-              partitions, with sample standard deviation across seeds. Syn-
+force observations for stronger physical claims.                          thetic rows are not included.
+                                                                     15
+Table A.10: Conventional training-set performance: mean ± sample SD across five overlapping splits. Each split has 180 pooled training records and 60 per material;
+these are fitted-set scores.
+Subset                   n/split                Method                               R2                           RMSE (N)                           MAE (N)
+                                                MATLAB                     0.9722 ± 0.0015                    0.1245 ± 0.0051                    0.0909 ± 0.0026
+Pooled                    180
+                                                Modular                    0.9805 ± 0.0006                    0.1044 ± 0.0035                    0.0781 ± 0.0021
+                                                MATLAB                     0.9746 ± 0.0031                    0.1547 ± 0.0141                    0.1129 ± 0.0086
+PVC                        60
+                                                Modular                    0.9810 ± 0.0012                    0.1339 ± 0.0074                    0.0997 ± 0.0056
+                                                MATLAB                     0.9731 ± 0.0015                    0.1049 ± 0.0042                    0.0793 ± 0.0043
+Rguijiao                   60
+                                                Modular                    0.9808 ± 0.0009                    0.0886 ± 0.0011                    0.0692 ± 0.0018
+                                                MATLAB                     0.9165 ± 0.0040                    0.1071 ± 0.0026                    0.0806 ± 0.0019
+guijiao                    60
+                                                Modular                    0.9494 ± 0.0041                    0.0833 ± 0.0020                    0.0654 ± 0.0018
+Notes. Five overlapping splits (seeds 1, 7, 42, 123, 200); each uses 180 training and 48 test records. There are 240 test appearances but 155 unique rows, with 7–14
+shared rows between pairs of splits. ± is sample SD across the five per-split metrics (denominator 5 − 1), describing partition variation, not uncertainty from
+independent experiments. n/split counts experimental training records; synthetic rows are excluded. Bold compares MATLAB and modular mean metrics within
+each subset, without a significance claim. Training statistics use the saved per-split training metrics and are not test estimates.
+
+Appendix B. Initial solver-embedded latent pilot                                     the associated training-membership flags are contaminated, so
+                                                                                     removing eight rows labeled as anchors does not establish ex-
+   Before the angle-conditioned follow-up, a separate pilot used                     clusion of the other rows from fitting or model selection. The
+the same nine-mode/64-point finite-rotation solver and 114/38                        earlier 15.6% RMSE-reduction claim based on those flags is
+source split, with seed 7 and a 100-epoch upper bound. Its                           likewise not retained as current evidence.
+shared closure received log10 Re, log10 Ca, h/L, t/L and b/L
+but no angle descriptors. Only source experimental total force                       Appendix C.1. Architecture and feature representation
+supervised training; source validation selected each checkpoint,                       The raw input contains 17 quantities,
+including epoch 0, before the unified retrospective evaluation.
+This pilot differs from the older neural implementation in Ap-                                xraw = [U, Re, Ca, E, h, t, θ1 , θ2 , θ3 , D, H, L,
+pendix C.                                                                                                                                                    (C.1)
+                                                                                                        Hsoft , b, Nc , C D,l
+                                                                                                                          0
+                                                                                                                              , C D,s
+                                                                                                                                  0
+                                                                                                                                      ].
+   Table B.11 retains all six controls and MATLAB. The cou-
+pled model selected epoch 0, giving target R2 = 0.600669 and                         Deterministic transformations expand them to 23 engineered
+RMSE = 0.396405 N, identical to fixed physics. The out-                              features, including normalized dimensional variables, logarith-
+put gain reached R2 = 0.613724 but rescales total force with-                        mic stiffness/scaling variables, and periodic angle representa-
+out demonstrating deformation feedback. The plain ANN re-                            tions. The encoder has five hidden layers of width 256 and a 10-
+sult is a single-seed, limited-budget observation, not a gen-                        dimensional latent head. A separate parameter network receives
+eral ranking of neural networks. Figure B.7 preserves all four                       material and geometry variables (log10 E, h, θ) and predicts six
+coupled-model curves and signed residuals; its config-5 RMSE                         bounded effective parameters: stem and leaf drag coefficients,
+of 0.687416 N is the largest discrepancy.                                            a shielding coefficient, and three column corrections. In the
+   Numerical checks supported the discrete solver and its first-                     historical configuration described here, the physical parameters
+order gradients: the maximum source strong-form relative                             come from this network; the tenth latent coordinate supplies the
+residual was 1.5765% at nine modes/64 points, whereas the                            bounded discrepancy correction. Figure C.8 records this archi-
+initial five-mode/32-point and seven-mode/64-point configura-                        tecture.
+tions gave 14.918% and 7.602%, respectively. Passing the nu-
+merical checks does not validate the local-normal-drag law,                          Appendix C.2. Beam relations and historical normalization
+fixed shielding, or other experimental physical assumptions.                           For each leaf, transverse displacement along x ∈ [0, L] can
+The source grid diagnosis discussed in Section 6 motivated the                       be represented by five clamped-free Euler–Bernoulli modes,
+restricted angle-input follow-up; the unsuccessful pilot remains
+                                                                                                                           5
+part of the evidence.                                                                                                      X
+                                                                                                                w(x) =           an ϕn (x).                  (C.2)
+                                                                                                                           n=1
+Appendix C. Historical latent physics-embedded neural
+                                                                                     The mode functions are
+            comparator
+                                                                                                     ϕn (x) = cosh(βn x) − cos(βn x)
+  This appendix preserves the neural architecture and useful
+                                                                                                              − σn sinh(βn x) − sin(βn x) ,
+                                                                                                                                        
+beam relations as historical methodological context. It does                                                                                                 (C.3)
+not describe a new experiment under the current modular pro-
+                                                                                     where
+tocols. In particular, the previously reported neural few-shot                                                     cosh(βn L) + cos(βn L)
+R2 = 0.976043 on 68 rows is excluded from the main tables:                                                σn =                            ,                  (C.4)
+                                                                                                                   sinh(βn L) + sin(βn L)
+                                                                                16
+Table B.11: Initial latent pilot with seed 7 and a 100-epoch budget. All six controls are retained. Checkpoints use source validation only; target metrics describe 76
+previously viewed records and are retrospective.
+                                                                         Model                          Source val. RMSE (N) Epoch Target R2 RMSE (N) MAE (N)
+                                                                         Stored MATLAB                                                 –                 –       0.9727                0.1037           0.0786
+                                                                         Fixed physics                                            0.4554                 0       0.6007                0.3964           0.2851
+                                                                         Output gain                                              0.4492               100       0.6137                0.3899           0.2880
+                                                                         Scalar load                                              0.4554                 0       0.6007                0.3964           0.2851
+                                                                         Neural frozen                                            0.4513               100       0.6067                0.3934           0.2902
+                                                                         Neural coupled                                           0.4554                 0       0.6007                0.3964           0.2851
+                                                                         Plain ann                                                0.7302               100      -0.2094                0.6899           0.5179
+
+
+
+                                                                                                              Experiment                 MATLAB                 Coupled latent pilot
+
+                                            (a) 20 mm; label 0                                     (b) 20 mm; label 180                                    (c) 10 mm; label 0                               (d) 10 mm; label 180
+
+
+                                      2.0
+
+
+
+
+                 Drag force (N)
+                                      1.5
+
+                                      1.0
+
+                                      0.5
+
+                                      0.0
+
+
+                                      1.0
+
+
+
+
+   Prediction minus experiment (N)
+                                      0.5
+
+
+                                      0.0
+
+
+                                     −0.5
+
+
+                                     −1.0
+                                               0.1       0.2       0.3        0.4      0.5             0.1       0.2        0.3       0.4        0.5          0.1      0.2      0.3        0.4    0.5            0.1    0.2      0.3         0.4     0.5
+                                                        Velocity U (m s−1 )                                     Velocity U (m s−1 )                                  Velocity U (m s−1 )                               Velocity U (m s−1 )
+                                            Rguijiao: all 76 retrospective target records. Source-only checkpoint selection; 100-epoch budget.
+                                            The coupled model selected epoch 0. Lines connect predictions at measured velocities only.
+
+
+
+Figure B.7: Archived 100-epoch latent pilot: total force and signed prediction-minus-experiment residuals for all four Rguijiao configurations and all 76 retrospective
+target records. MATLAB is the stored reference; the coupled prediction uses the source-selected epoch-0 checkpoint. No target labels determined the checkpoint.
+Curves connect the saved measured velocities, and arrangement labels retain the original input-angle conventions.
+
+and the first five positive roots satisfy                                                                                                              then Kn an = fn requires
+
+                                                           cosh(βn L) cos(βn L) = −1.                                             (C.5)
+                                                                                                                                                                                                   EIλ4n Mn
+                                                                                                                                                                                           Kn =             .                                      (C.9)
+The orientation-dependent distributed normal load has the form                                                                                                                                       L3
+
+                                                                   1
+                                                     q(x) =          ρC D,l h [U sin θeff (x)]2 .                                 (C.6)                The historical code instead combined this fn with Knhist =
+                                                                   2                                                                                   EIλ4n Mn /L4 , then computed the slope as L−1 n an φ′n . The
+                                                                                                                                                                                                         P
+For the linear beam equation, correctly normalized Galerkin                                                                                            missing length factor in the stiffness is not absorbed by modal
+projection gives                                                                                                                                       normalization and makes the implemented response inconsis-
+                           RL                                                                                                                          tent with Eq. (C.7). Historical neural scores belong to that
+                              q(x)ϕn (x) dx                                                                                                            implementation; they do not establish performance of the cor-
+                 EIβn an = 0 R L
+                    4
+                                            .         (C.7)                                                                                            rected operator. Correcting the equation in this appendix is not
+                              0
+                                 ϕ 2 (x) dx
+                                   n                                                                                                                   a claim that historical models were retrained.
+To relate this identity to the implementation, let ξ = x/L, λn =                                                                                          The historical forward path uses ten under-relaxed load up-
+                                    R1
+βn L, φn (ξ) = ϕn (Lξ), and Mn = 0 φ2n dξ. If the dimensional                                                                                          dates with relaxation factor 0.25 and 32-point Gauss–Legendre
+modal load is                                                                                                                                          quadrature. It saturates the modal slope through a hyperbolic
+                            Z                                                 1                                                                        tangent before updating the local angle, rather than solving a
+                                                           fn = L                 q(Lξ)φn (ξ) dξ,                                 (C.8)                general geometrically exact beam problem. With q0 the load at
+                                                                          0
+                                                                                                                                             17
+                                      23 engineered                       Encoder                               Bounded residual
+   17 raw variables                                                                                              Fr /F p ≤ 0.13
+                                         features                      256 × 5 → 10
+
+
+                                                                                                                           detached scale
+
+
+                                          Parameter network                     Five-mode beam                       Fphysics                         Fpred
+                                         6 effective parameters                 10 FSI iterations                 stem + leaves
+
+
+
+
+ Historical comparator; the detached scale carries no force-error gradient into the physical branch.
+
+Figure C.8: Historical neural architecture. The bounded neural residual uses a detached physical-force scale, shown by the dashed connection. The beam block in
+the historical implementation has the length-normalization inconsistency described in Appendix C.2; this diagram is not evidence of a corrected or protocol-matched
+neural experiment. The main RBF method is defined in Section 3.1.
+
+the initial angle, it computes a scalar reconfiguration factor                          The detached multiplier prevents residual-force error from
+                               R1                                                     changing the physical branch through the scale factor.
+                                   q(Lξ) dξ                                         The composite objective combines force errors, weak priors,
+                rrec = clip    0
+                                                   , 0.01, 1    .      (C.10)        auxiliary terms, and a detached diagnostic,
+                                  max(q0 , 10−20 )               
+                                                                                         L = LMSE + 0.35Lrel + 0.20Llog F + 0.02LCD + 0.05Lr
+The general streamwise force relation for leaf j in column c is
+                                                                                               + 0.002Lreconf + 0.02Lleaf + 0.01Lcolumn + 0.005Lshield
+                                                                                               + 0.05L
+                                                                                                     eload .
+                                 Z L
+                                                                                                                                                (C.17)
+                      Fl,c j =         qc j (x) Γ x,c j (x) dx,           (C.11)
+                                  0
+                                                                                        Here Lr penalizes residual magnitude, and auxiliary terms use
+where Γ x denotes a projection factor. The historical im-                               decomposition quantities from the existing model/data pipeline.
+plementation approximates column force by the initial-angle                             The code variable named pde_residual is actually a modal
+force scale multiplied by rrec , rather than evaluating a separate                      projection of normalized load redistribution,
+deformed-angle projection Γ x at every quadrature point. Its col-                                       Z 1           "
+                                                                                                                                 q(Lξ)
+                                                                                                                                               #
+umn and total assembly retain the form                                                         Rn =
+                                                                                                 load
+                                                                                                               φn (ξ) 1 −                        dξ, (C.18)
+                                                                                                            0                 max(q0 , 10−20 )
+                                  3               N                                                                     2 1/2
+                                                                                                                         
+                                  X               X c                                                   X (Rloadn ) 
+                        Fleaf =          κc S c         Fl,c j ,          (C.12)               Dload =                  .                      (C.19)
+                                                                                                             n
+                                                                                                                   M n
+                                                                                                                            
+                                   c=1            j=1
+
+                                                                                        It is averaged across columns, detached, and included in the
+                         Fphysics = Fstem + Fleaf ,                       (C.13)
+                                                                                        logged scalar objective as L eload . It contributes no optimization
+where S c and κc are learned shielding and column corrections.                          gradient and is not the standard EIw′′′′ −q beam-equation resid-
+Force-error gradients propagate through this approximate FSI                            ual or an active PINN collocation constraint.
+forward path to the effective parameters; differentiability does                           The documented historical training settings use AdamW with
+not remove the normalization error.                                                     learning rate 5 × 10−4 , weight decay 3 × 10−4 , batch size 128,
+                                                                                        gradient-norm clipping at 5.0, and 2000 epochs. A ReduceL-
+Appendix C.3. Bounded residual and training objective                                   ROnPlateau scheduler uses factor 0.5 and patience 150 epochs.
+                                                                                        These settings and equations are retained for historical trace-
+   The historical discrepancy correction is                                             ability, not as an additional matched experiment.
+ Fresidual = sr max(Fphysics , 10−6 )detach tanh z10 + bE (log10 E) ,
+                                                                  
+                                                                (C.14)                  References
+where z10 is the tenth latent coordinate, bE is a zero-initialized
+                                                                                        Alben, S., Shelley, M., Zhang, J., 2002. Drag reduction through
+two-layer stiffness-bias network, and sr = 0.13 for the configu-
+                                                                                          self-similar bending of a flexible body. Nature 420, 479–481.
+ration documented here. Consequently,
+                                                                                        de Langre, E., 2008. Effects of wind on plants. Annual Review
+                         |Fresidual | ≤ 0.13Fphysics ,                    (C.15)          of Fluid Mechanics 40, 141–168.
+
+up to the numerical floor, and                                                          Gosselin, F., de Langre, E., Machado-Almeida, B.A., 2010.
+                                                                                          Drag reduction of flexible plates by reconfiguration. Journal
+                       Fpred = Fphysics + Fresidual .                     (C.16)          of Fluid Mechanics 650, 319–341.
+                                                                                   18
+Karniadakis, G.E., Kevrekidis, I.G., Lu, L., Perdikaris, P.,
+  Wang, S., Yang, L., 2021. Physics-informed machine learn-
+  ing. Nature Reviews Physics 3, 422–440.
+Karpatne, A., Atluri, G., Faghmous, J.H., Steinbach, M., Baner-
+  jee, A., Ganguly, A., Shekhar, S., Samatova, N., Kumar, V.,
+  2017. Theory-guided data science: A new paradigm for sci-
+  entific discovery from data. IEEE Transactions on Knowl-
+  edge and Data Engineering 29, 2318–2331.
+Raissi, M., Perdikaris, P., Karniadakis, G.E., 2019. Physics-
+  informed neural networks: A deep learning framework for
+  solving forward and inverse problems involving nonlin-
+  ear partial differential equations. Journal of Computational
+  Physics 378, 686–707.
+Vogel, S., 1984. Drag and flexibility in sessile organisms.
+  American Zoologist 24, 37–44.
+Zhu, Y., Chen, B., Shao, X., Yan, Y., Lin, K., Li, R., Fan, D.,
+  2026. Drag modeling of rigid-flexible biological structures in
+  steady currents. [TODO: Replace with final journal, volume,
+  pages, year, and DOI, or mark as submitted manuscript.]
+
+
+
+
+                                                                   19
+

@@ -1,0 +1,240 @@
+Manuscript No.: OE-D-26-09026R1
+Title: Drag Modeling of Rigid-Flexible Biological Structures in Steady Currents.
+Article Type: Full length article
+Corresponding Author: Dr Dixia Fan
+All Authors: Yunpeng Zhu; Botao Chen; Xinhao Shao; Yuqi Yan; Ke Lin; Ruipeng Li; Dixia Fan
+Submit Date: Jul 27, 2026
+
+Dear Dr Fan,
+
+The reviewers have commented on your above paper submitted to Ocean Engineering.  I would be grateful if you could address the comments by the reviewers given below and resubmit your revised manuscript by Sep 17, 2026.
+Please carefully address the issues raised in the comments. If a reviewer indicates that comments were uploaded in a separate file, this can be found by clicking "View Reviewer Attachments" under "Action Links" on your Author Main Page.
+
+When you are submitting a revised manuscript, please also:
+
+a) outline each change made (point by point) as raised in the reviewer comments
+
+ AND/OR
+
+b) provide a suitable rebuttal to each reviewer comment not addressed
+
+
+To submit your revision, please do the following:
+
+1. Go to: https://www.editorialmanager.com/oe/
+
+2. Enter your login details
+
+3. Click [Author Login]
+This takes you to the Author Main Menu.
+
+4. Click [Submissions Needing Revision]
+
+When submitting your revised manuscript, please ensure that you upload the source files (e.g. Word). Uploading only a PDF file at this stage will create delays should your manuscript be finally accepted for publication. 
+
+If your revised submission does not include the source files, we will contact you to request them.
+
+Please note that this journal offers a new, free service called AudioSlides: brief, webcast-style presentations that are shown next to published articles on ScienceDirect (see also http://www.elsevier.com/audioslides). If your paper is accepted for publication, you will automatically receive an invitation to create an AudioSlides presentation.
+
+PLEASE NOTE: Ocean Engineering would like to enrich online articles by displaying interactive figures that help the reader to visualize and explore your research results. For this purpose, we would like to invite you to upload figures in the MATLAB .FIG file format as supplementary material to our online submission system. Elsevier will generate interactive figures from these files and include them with the online article on SciVerse ScienceDirect. If you wish, you can submit .FIG files along with your revised submission.
+
+Ocean Engineering features the Interactive Plot Viewer, see: http://www.elsevier.com/interactiveplots. Interactive Plots provide easy access to the data behind plots. To include one with your article, please prepare a .csv file with your plot data and test it online at http://authortools.elsevier.com/interactiveplots/verification before submission as supplementary material.
+
+Include interactive data visualizations in your publication and let your readers interact and engage more closely with your research. Follow the instructions here: https://www.elsevier.com/researcher/author/tools-and-resources/data-visualization to find out about available data visualization options and how to include them with your article.
+
+Research Elements (optional)
+This journal encourages you to share research objects - including your raw data, methods, protocols, software, hardware and more – which support your original research article in a Research Elements journal. Research Elements are open access, multidisciplinary, peer-reviewed journals which make the objects associated with your research more discoverable, trustworthy and promote replicability and reproducibility. As open access journals, there may be an Article Publishing Charge if your paper is accepted for publication. Find out more about the Research Elements journals at https://www.elsevier.com/authors/tools-and-resources/research-elements-journals?dgcid=ec_em_research_elements_email.
+
+
+I look forward to receiving your revised manuscript.
+
+Yours sincerely,
+
+Professor Jueyi Sui
+Deputy Editor
+Ocean Engineering
+
+Additional comments from the Editors and Reviewers (if any):
+
+
+
+Reviewer's Responses to Questions
+
+Paper title, abstract and highlights
+
+1. Does the title need improving? Please provide suggestions to the author(s) on how to improve the title.
+
+Reviewer #2: No
+
+Reviewer #3: No
+
+Reviewer #4: No
+
+2. Does the abstract capture the main research findings or need improving? Please provide suggestions to the author(s) on how to improve the abstract.
+
+Reviewer #2: Yes
+
+Reviewer #3: Yes
+
+Reviewer #4: Yes
+
+3. Does the highlights section capture the main research finding or need improving? Please provide suggestions to authors on how to better capture the main research findings.
+
+Reviewer #2: Yes
+
+Reviewer #3: Yes
+
+Reviewer #4: Yes
+
+Introduction
+
+1. Is the background and literature section up to date and appropriate for the topic?
+
+Reviewer #2: Yes
+
+Reviewer #3: Yes
+
+Reviewer #4: Yes
+
+2. Are the primary (and secondary) objectives clearly stated at the end of the introduction?
+
+Reviewer #2: Yes
+
+Reviewer #3: Yes
+
+Reviewer #4: Yes
+
+3. Have the authors emphasized the novelty and/or originality of the study? Please provide suggestions to the author(s) on how to better emphasize the novelty.
+
+Reviewer #2: Yes
+
+Reviewer #3: Yes
+
+Reviewer #4: Yes
+
+Methods
+
+1. Are the study methods (including theory/applicability/modelling) reported in sufficient detail to allow for their replicability or reproducibility?
+
+Reviewer #2: Yes
+
+Reviewer #3: Yes
+
+Reviewer #4: No: 1. Mechanical consistency of the blade-force formulation: Equations (3)–(7) require a more rigorous derivation. For an inclined flexible blade, the local normal velocity, distributed normal force, streamwise force component, and projected area generally introduce distinct angular factors. Equation (6) employs a sin²θ loading term together with an additional geometric factor, whereas Eqs. (3)–(5) calculate drag using an integrated projected area and a drag coefficient scaled by the maximum tip angle. It is not sufficiently clear that these expressions describe the same distributed hydrodynamic loading without omitting or double-counting orientation effects. In particular, using the maximum tip angle to define a single drag coefficient for an entire blade whose local orientation varies along its length needs physical justification. The authors should derive the streamwise blade force from a consistent distributed-load expression and demonstrate how Eqs. (3)–(6) follow from it. At minimum, a limiting-case check for a straight blade at a uniform inclination should be provided.
+2. Shielding formulation and parameter identification: Equation (8) is semi-empirical. The values χ = 0.6, Cs,min = 0.4, and θref = 120° appear to be prescribed using literature interpretation and the geometry of the present experiments. However, the cited canopy study does not by itself establish that these values apply to the present three-column, reconfiguring leaf arrangement. The manuscript should explain precisely how each parameter was selected and whether any experimental observations from the current dataset informed that selection. If the same 12 configurations were used both to choose the functional form or parameters and to evaluate performance, the results represent goodness of fit rather than fully independent validation. A calibration–validation split, leave-one-configuration-out evaluation, or independent dataset is needed to support claims of predictive performance.
+3. Numerical reproducibility: The finite-difference discretization, grid size, load stepping, relaxation scheme, convergence behavior, and sensitivity to spatial resolution should be reported systematically. Appendix A contains useful information, but Algorithm 1 does not appear to represent the full dual-loop procedure described in the appendix. The algorithm, governing equations, and implementation description should be reconciled. Sharing the model code and input parameters would substantially improve reproducibility.
+4. Experimental signal processing: The manuscript states that a low-pass filter was applied but does not report the filter type, cutoff frequency, order, treatment of endpoints, or justification relative to the physical frequencies of interest. The duration of the averaging window also changes with towing velocity because the steady segment has a fixed length. These details should be reported.
+5. Measurement uncertainty: The force-sensor resolution is 0.028 N, which may be appreciable relative to the measured forces at the lowest velocities. The manuscript should report calibration uncertainty, repeatability, zero drift, uncertainty in towing velocity, blade geometry, flexural rigidity, and image-derived angles. A propagated uncertainty estimate is particularly important for the low-velocity blade-contribution ratios.
+6. Flexural rigidity: The procedure used to determine EI for each blade material should be described fully, including the test method, number of specimens, fitted relationship, variability, and whether material nonlinearity or viscoelasticity was assessed. These properties are central model inputs.
+
+2. Are statistical analyses, controls, sampling mechanism, and statistical reporting (e.g., P-values, CIs, effect sizes) appropriate and well described?
+
+Reviewer #2: Yes
+
+Reviewer #3: Yes
+
+Reviewer #4: No: Three replicates are reported, but the figures generally do not show replicate variability or confidence intervals, and the manuscript does not explain whether plotted values are individual observations or replicate means. NSE and KGE alone are insufficient for model evaluation, especially with only ten velocities per configuration and potentially non-independent observations along each force–velocity curve. The authors should report direct error measures such as RMSE, normalized RMSE, MAE, and mean bias, together with uncertainty or confidence intervals where feasible. Model performance should also be evaluated against a clearly defined calibration–validation strategy. The percentage “improvement” in Eq. (16) should not be described simply as percentage error reduction without careful qualification.
+
+Results
+
+1. Is the results presentation, including the number of tables and figures, appropriate to best present the study findings?
+
+Reviewer #2: Yes
+
+Reviewer #3: Yes
+
+Reviewer #4: No: Not fully. The manuscript contains a substantial amount of useful information, but the Results and Discussion section is overly long and repetitive. Several passages restate trends already evident in the figures, while strong interpretive claims interrupt the presentation of results. Figures 8–10 are central and have improved, but uncertainty bars should be included. The authors should consider consolidating secondary deformation comparisons and detailed parameter sensitivity results in the appendices. Table 2 presents irregular blade-contribution ratios at low velocities, including a decrease from 94.8% at 0.05 m/s to 39.3% at 0.10 m/s for the realistic plant. Given the sensor resolution and small forces involved, these values require uncertainty estimates and a cautious interpretation.
+
+2. Are additional sub-analyses or statistical measures needed (e.g., reporting of CIs, effect sizes, sensitivity analyses)?
+
+Reviewer #2: No
+
+Reviewer #3: No
+
+Reviewer #4: Yes: The following additions are recommended: 1. Uncertainty bars for measured force, drag coefficient, and deformation angles. 2. RMSE, normalized RMSE, MAE, and bias for each configuration. 3. Residual plots against velocity, Ca, stiffness, coverage, and orientation. 4. A calibration–validation or cross-validation analysis for the shielding model.
+5. Sensitivity analysis for χ, Cs,min, θref, Cd,leaf,max, Cd,stem, EI, and measurement uncertainty. 6. Grid-convergence and numerical-parameter sensitivity tests. 7. Model performance with and without the shielding term using independently evaluated configurations. 8. If possible, an information-criterion or out-of-sample comparison that accounts for the additional empirical structure of the proposed model relative to the benchmark.
+
+Discussion and conclusions
+
+1. Is the interpretation of results and study conclusions supported by the data and the study design?
+
+Reviewer #2: Yes
+
+Reviewer #3: Yes
+
+Reviewer #4: No: Not fully. The data support the conclusion that blades can contribute substantially to drag in the tested models and that component-resolved modeling can improve agreement with these experiments. However, several broader conclusions extend beyond the evidence. The experiments involve a single idealized plant geometry, two initial orientations, two coverage densities, three stiffness groups, steady currents, and no neighboring-plant interactions. They do not yet demonstrate reliable application to natural vegetation canopies, nature-based coastal design, shallow-water model parameterization, biofouled offshore infrastructure, waves, combined wave–current flow, turbulence, or field-scale conditions. Statements such as “necessary paradigm shift,” “proves its reliability,” “complete validation loop,” “empowers coastal engineers,” and “accurately assess flow resistance” should be moderated. The results demonstrate agreement under the tested laboratory conditions; they do not establish general predictive validity. The Conclusion also refers to “velocity-invariant form drag of the rigid stem.” The stem geometry and assigned drag coefficient may be invariant, but the drag force in Eq. (2) varies with U². This wording should be corrected.
+
+2. Have the authors clearly emphasized the limitations of their study/theory/methods/argument?
+
+Reviewer #2: Yes
+
+Reviewer #3: Yes
+
+Reviewer #4: No: The revised manuscript acknowledges rigid-stem behavior, steady currents, single-plant scope, and simplified vertical interactions. The limitations discussion should additionally address: 1. empirical specification of the shielding coefficient; 2. possible calibration and validation using the same dataset; 3. use of a single tip-based coefficient for a continuously curved blade; 4. restricted plant geometry and three-column arrangement; 5. uncertainty at low measured forces; 6. constant drag coefficients over the tested Reynolds-number range; 7. exclusion of unsteady reconfiguration, vortex-induced motion, waves, turbulence, buoyancy, contact, torsion, and material viscoelasticity;
+absence of independent validation using different geometries, species analogues, or facilities; and 8. limitations of extrapolating from an isolated element to a vegetation patch or canopy.
+
+Outline and language
+
+1. Does the manuscript structure, flow, or writing need improving (e.g., addition of subheadings, shortening of text, reorganization)?
+
+Reviewer #2: No
+
+Reviewer #3: No
+
+Reviewer #4: Yes: The overall organization is logical, but the manuscript is considerably longer than necessary. The Results and Discussion section repeatedly characterizes observations as “fundamental,” “critical,” “robust,” or “high-fidelity.” Condensing repetitive explanation and separating observations from broader implications would improve clarity. Some appendix material could be shortened or reorganized to avoid duplication with the main text.
+
+2. Could the manuscript benefit from language editing?
+
+Reviewer #2: No
+
+Reviewer #3: No
+
+Reviewer #4: Yes: A careful technical language edit is recommended. Examples include awkward or incorrect expressions such as “their immense morphological diversity,” “relies on its relative rigidity to undergo massive reconfiguration,” “for each down-stream columns,” and “preliminary verification show.” The manuscript also inconsistently uses “leaf,” “blade,” “leaf cylinder,” “column,” and “canopy.” These terms should be defined and applied consistently. Compound terms such as “stem–blade,” “fluid–structure,” and “nature-based” should also be standardized.
+
+Additional structured comments and feedback by the reviewer
+
+Reviewer #2: No
+
+Reviewer #3: no
+
+Reviewer #4: Promising component-resolved drag model, but force consistency, shielding calibration, uncertainty, independent validation, and claim moderation require further revision.
+
+ 
+
+
+Reviewer #2: Accepted
+
+
+Reviewer #3: The authors addressed my concerns raised up in the first round of this review process. I thus recommend the publication of this manuscript in its present form.
+
+
+Reviewer #4: The manuscript presents a potentially valuable framework for estimating drag on composite biological structures consisting of a relatively rigid stem and flexible blades. The component-wise treatment is physically motivated, and the towing-tank dataset spanning multiple stiffnesses, orientations, and coverage densities is a strength. The revision has also improved the explanation of the single-plant scope, three-column configuration, blockage, and blade contact.
+
+Nevertheless, I do not believe the manuscript is ready for publication in its present form. My principal concern is not the general concept, but whether the specific mathematical formulation and validation procedure support the stated predictive claims.
+
+Most importantly, the relationship among the distributed hydrodynamic loading in Eq. (6), the orientation-dependent coefficient in Eq. (4), the projected-area integration in Eq. (5), and the total blade force in Eq. (3) requires a rigorous and mechanically consistent derivation. The use of the maximum tip angle to represent the drag coefficient of an entire curved blade is not sufficiently justified. A limiting-case analysis for a straight blade at constant inclination would help demonstrate whether the formulation gives the expected angular dependence.
+
+The shielding model also contains empirically prescribed choices, including χ, the lower bound of Cs, and θref. The manuscript should state transparently whether the present measurements influenced these choices. If the shielding relation was selected and evaluated using the same configurations, the reported NSE and KGE values demonstrate in-sample agreement rather than independent validation. An out-of-sample analysis or independent validation dataset is needed before the framework can be described as broadly predictive.
+
+The experimental uncertainty and statistical reporting also need strengthening. Although each test was repeated three times, variability is not adequately shown. The load-cell resolution may be important at low velocities, and the filtering procedure is insufficiently documented. Please provide uncertainty estimates, error bars, direct error measures, residual analyses, and full signal-processing details.
+
+Finally, the manuscript continues to use claims that are stronger than supported by a single-plant, steady-current laboratory study. The proposed framework may provide a useful basis for future canopy-scale and engineering applications, but those applications have not yet been validated. Claims of a "paradigm shift," a "complete validation loop," and reliable application to coastal design or biofouled infrastructure should therefore be replaced with measured statements tied explicitly to the tested conditions.
+
+Addressing these issues would materially improve the mechanical transparency, reproducibility, and credibility of the study.
+
+
+*****
+
+Reviewers' comments:
+(Please note that some reviewers may upload attachments into the system. Please see the following for instructions on how to access these comments: http://help.elsevier.com/app/answers/detail/p/7923/a_id/531/c/6261/kw/reviewer%20attachments)
+
+
+******************************************
+
+For further assistance, please visit our customer support site at http://help.elsevier.com/app/answers/list/p/7923. Here you can search for solutions on a range of topics, find answers to frequently asked questions and learn more about EM via interactive tutorials. You will also find our 24/7 support contact details should you need any further assistance from one of our customer support representatives.
+
+At Elsevier, we want to help all our authors to stay safe when publishing. Please be aware of fraudulent messages requesting money in return for the publication of your paper. If you are publishing open access with Elsevier, bear in mind that we will never request payment before the paper has been accepted. We have prepared some guidelines (https://www.elsevier.com/connect/authors-update/seven-top-tips-on-stopping-apc-scams ) that you may find helpful, including a short video on Identifying fake acceptance letters (https://www.youtube.com/watch?v=o5l8thD9XtE ). Please remember that you can contact Elsevier s Researcher Support team (https://service.elsevier.com/app/home/supporthub/publishing/) at any time if you have questions about your manuscript, and you can log into Editorial Manager to check the status of your manuscript (https://service.elsevier.com/app/answers/detail/a_id/29155/c/10530/supporthub/publishing/kw/status/).
+
+#AU_OE#
+
+To ensure this email reaches the intended recipient, please do not delete the above code

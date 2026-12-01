@@ -1,0 +1,44 @@
+% Principal modular figure replacement only; retain the existing figure label.
+% Native artwork: 183.462 x 124 mm. Include at text width, never shrink below it.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/ai_framework_20261012/revision_01/principal_modular_ai_framework.pdf}
+\caption{Principal modular RBF surrogate, shown schematically in three stages.
+(A) Source and synthetic solver labels train angle-specific SciPy
+\texttt{RBFInterpolator} models. The selected cubic basis is $\phi(d)=d^3$;
+the basis centres and stacked sheets are illustrative, not fitted states or
+neural layers. Teacher selection compares source out-of-fold (OOF) assembled
+forces with stored MATLAB totals. Eight source gain coefficients map MATLAB
+total forces to measured total forces by
+$\min_{\{a_g,b_g\}}\sum_{i\in\mathcal T}
+[G_{g_i}(E_i)F_i^{\mathrm{MATLAB}}-F_i^{\mathrm{exp}}]^2$,
+without regularization or nonnegativity constraints.
+The blend $\alpha$ is selected on source OOF experimental loss.
+(B) The frozen runtime path uses physical inputs and the fitted artifact.
+The selected interpolators learn logarithmic unshielded column-force ratios
+and tip angles divided by $360^\circ$; the displayed channels are decoded
+$\widehat r_c$ and $\widehat\theta_{\mathrm{tip},c}$.
+Here $\xi_E=\log_{10}(E/E_{\min})/\log_{10}(E_{\max}/E_{\min})$,
+$Q=\tfrac12\rho C_{D,l}^{0}hLN_cU^2$,
+$F_{\mathrm{stem}}=\tfrac12\rho C_{D,s}^{0}DHU^2$,
+$S_1=S_3=1$, and
+$S_2=0.4+0.6\,\operatorname{clip}
+(|\widehat\theta_{\mathrm{tip},2}-\widehat\theta_{\mathrm{tip},1}|/120^\circ,0,1)$.
+Thus $A=\widehat F_{\mathrm{assembly}}$ and
+$p=\widehat F_{\mathrm{modular}}=[1-\alpha+\alpha G_g]A$,
+where $G_g=(1-\xi_E)a_g+\xi_Eb_g$.
+The original initial- and tip-angle conventions are retained.
+The parameter bypass supplies dimensional and geometry quantities directly
+to the fixed physics and $(\xi_E,g)$ to the correction.
+The annotation $\alpha=0.91$ is the no-anchor transfer setting; conventional
+splits select their own $\alpha$.
+(C) After freezing the source model, eight experimental target anchors,
+two per geometry, optionally determine four output scales,
+$\gamma_g=\max(\sum_{i\in\mathcal A_g}p_i y_i/
+\sum_{i\in\mathcal A_g}p_i^2,0)$, and
+$\widehat F_{\mathrm{few}}=\gamma_g p$.
+This step neither refits the source model nor uses target solver labels.
+Solid arrows indicate inference; dashed arrows indicate fitting or selection.
+The diagram presents an algorithm, not new empirical results.}
+\label{fig:modular_architecture}
+\end{figure*}

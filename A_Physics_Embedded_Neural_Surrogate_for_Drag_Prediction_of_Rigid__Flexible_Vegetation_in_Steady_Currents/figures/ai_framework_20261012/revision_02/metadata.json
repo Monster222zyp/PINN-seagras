@@ -1,0 +1,128 @@
+{
+  "created_utc": "2026-10-12T11:43:56.943235+00:00",
+  "title": "Principal modular RBF surrogate",
+  "type": "scientific algorithm schematic; no numerical experiment",
+  "width_mm": 183.462,
+  "height_mm": 124.0,
+  "dpi_png": 600,
+  "font_family": "DejaVu Sans",
+  "minimum_base_font_pt": 8.0,
+  "minimum_math_character_font_pt": 8.0,
+  "math_subscript_scale": 0.95,
+  "accent_outline_minimum_pt": 5.25,
+  "font_note": "All text and mathematical characters, including subscripts, are at least 8 pt. Fitted combining hat outlines are decorations, not text; their font scaling is excluded.",
+  "vector_formats": [
+    "pdf",
+    "svg"
+  ],
+  "pdf_fonttype": 42,
+  "background": "white",
+  "palette": {
+    "role": "directly labelled process stages, not competing quantitative series",
+    "accent_checks": {
+      "#2a78d6": {
+        "oklch_L": 0.5752732131769993,
+        "oklch_C": 0.16256657339991157,
+        "contrast_on_white": 4.41543400702652
+      },
+      "#4a3aa7": {
+        "oklch_L": 0.43314505639771855,
+        "oklch_C": 0.16713562163892257,
+        "contrast_on_white": 8.556077578023872
+      },
+      "#1baf7a": {
+        "oklch_L": 0.6690477470232619,
+        "oklch_C": 0.14083153879905647,
+        "contrast_on_white": 2.815157056917197
+      }
+    },
+    "minimum_all_pairs_deltaE_oklab_x100": {
+      "normal": 16.316682579095687,
+      "protan": 15.977276080458685,
+      "deutan": 13.046453025292463,
+      "tritan": 9.619760504666676
+    },
+    "minimum_text_contrast": 6.578896528276243,
+    "dark_teal_outline_contrast_on_white": 6.629984533110229,
+    "contrast_warning": "Teal accent on white is below 3:1; never used for text. Physics has dark labels, dark outlines, plus/square/diamond icons, and explicit stage numbering. Tinted surfaces are not quantitative marks.",
+    "surface": "#ffffff",
+    "dark_mode": "not applicable to the white publication page"
+  },
+  "matplotlib_version": "3.11.1",
+  "numpy_version": "2.5.1",
+  "python": "/Users/zyp/miniforge3/bin/python",
+  "script_path": "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/scripts/plot_ai_framework.py",
+  "script_sha256": "0ef8c460e68cb2407d0ac5b28461e0b51580983b40d2ddba6d94faa38a7b6de7",
+  "output_directory": "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/ai_framework_20261012/revision_02",
+  "source_definitions": [
+    {
+      "path": "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/manuscript.tex",
+      "sha256": "e62a8ca0aeb863d664abf3a3a85ce79f1928e66132548a1ced73f338a8752f69"
+    },
+    {
+      "path": "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/PUBLICATION_REVIEW_CRITERIA.md",
+      "sha256": "80ead4bb8e920fc7582973f2e71cabc1d37cb2648228494b14229462328a44a1"
+    },
+    {
+      "path": "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/PUBLICATION_STYLE.md",
+      "sha256": "9cfd1ddf891c3a9ff25d0c31d75ef47046d81a1bed01f9ba2bd2849de98564bd"
+    }
+  ],
+  "manuscript_scope": "Principal method sections and fig:modular_architecture only; no manuscript edits.",
+  "scientific_fidelity": [
+    "Angle-specific SciPy RBFInterpolator; selected cubic radial basis, not a neural network.",
+    "Selected inputs are log10(Ca)/3 and normalized log stiffness xi_E.",
+    "Force and angle channels display decoded values, after log-force and normalized-angle learning.",
+    "Fixed dimensional force scale, fixed column shielding, and stem force assembly.",
+    "Eight unconstrained unregularized source gain coefficients map MATLAB totals to measurements.",
+    "Teacher uses source OOF MATLAB loss; alpha uses source OOF experimental loss.",
+    "Alpha=.91 is specifically the no-anchor transfer setting.",
+    "Eight target experimental anchors calibrate four nonnegative output scales after freezing.",
+    "No target solver labels; original angle conventions retained."
+  ],
+  "schematic_limitations": [
+    "Basis-centre positions and symbolic plant geometry are illustrative and are not observations.",
+    "The cubic response is an analytic basis icon, not a measured or fitted response curve.",
+    "Offset flat sheets denote angle-specific interpolators, not neural layers or a quantitative 3D surface.",
+    "Accent hues encode labelled stages; numerical-paper method-series colors are not reassigned.",
+    "No model artifact was loaded, and no training, fitting, inference, or scientific result was produced."
+  ],
+  "layout_warnings": [],
+  "external_pdf_checks": {
+    "pdffonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nEEXSDK+DejaVuSans-Bold               CID TrueType      Identity-H       yes yes yes     15  0\nECSWBS+DejaVuSans-Bold               CID TrueType      Identity-H       yes yes yes     22  0\nGWGSST+DejaVuSans-Oblique            CID TrueType      Identity-H       yes yes yes     29  0\nZCEBSB+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     36  0\nEXCFHM+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     43  0\nFGOXIY+DejaVuSansDisplay             CID TrueType      Identity-H       yes yes yes     50  0\nGZOOPJ+STIXSizeOneSym-Regular        CID TrueType      Identity-H       yes yes yes     57  0\nGZOOPJ+STIXSizeTwoSym-Regular        CID TrueType      Identity-H       yes yes yes     64  0\n",
+    "pdfinfo": "Title:           Principal modular RBF surrogate\nSubject:         Honest schematic of source learning, frozen inference, and optional target calibration\nCreator:         plot_ai_framework.py; matplotlib\nProducer:        Matplotlib pdf backend v3.11.1\nCreationDate:    Mon Oct 12 19:43:56 2026 CST\nCustom Metadata: no\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           1\nEncrypted:       no\nPage size:       520.05 x 351.496 pts\nPage rot:        0\nFile size:       61802 bytes\nOptimized:       no\nPDF version:     1.4\n",
+    "pdftotext": "A Source learning                                                                    Principal modular surrogate · schematic\n\n\n      Source + synthetic solver labels                                 Source MATLAB totals → measurements\n      Column forces + tip angles                                       Fit 8 gain coefficients\n      Teacher: source OOF vs MATLAB totals                             Select α on source OOF experimental loss\n\n\nB Frozen inference\n\n\n 01 Physical            02 Angle-specific RBFs                     03 Fixed physics                  04 Source\n    inputs                  z = (log10 Ca/3, ξE)                                                         correction\n                                                                                                    Stiffness-dependent gain\n U, E, h, θ, …           Force ratio                 r ĉ            Restore force scale\n                                                 ̂\n                                                                                                    Gg = (1 − ξE)ag + ξEbg\n                         Tip angle             θtip, c               Column shielding\n                                                                                                      p = [1 − α + αGg]A\n                                              ϕ(d) = d 3             Add stem drag\n\n                                                                               3                       Total drag p\n                                d\n  Geometry                              …                          A = Fstem + ∑ ScQr ĉ\n  17 inputs                                                                   c=1                      Transfer: α = 0.91\n\n                                Scale + geometry                                            ξE, g\n\nC Optional target calibration\n\n       8 target force measurements                                 Optional calibration · frozen model\n       2 anchors per geometry                                      4 nonnegative output scales                 ̂\n                                                                                                              Ffew = γgp\n\n     Solid: inference                Dashed: fitting / selection                                       No target solver labels\n\f"
+  },
+  "human_visual_inspection": "Pending actual image opening after generation; recorded separately by the calling agent.",
+  "reproduction_command": "/Users/zyp/miniforge3/bin/python /Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/scripts/plot_ai_framework.py --output /Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/ai_framework_20261012/fresh_revision",
+  "assets": {
+    "insertion_snippet.tex": {
+      "sha256": "0996ada8f480b01db1f1fe921a5f00aadac48396ea26d1b345459f5bb685bf13",
+      "bytes": 2537
+    },
+    "layout_audit.json": {
+      "sha256": "bde3a3fe2df0952d481887c1ac84c8b5b2d00deb48d56ab592b405f16b3df467",
+      "bytes": 12512
+    },
+    "plot_ai_framework.py": {
+      "sha256": "0ef8c460e68cb2407d0ac5b28461e0b51580983b40d2ddba6d94faa38a7b6de7",
+      "bytes": 29314
+    },
+    "principal_modular_ai_framework.pdf": {
+      "sha256": "7e85e9dc26a01128aa18012bc69b874e45a0f70ed2d82db101fde4b3c4f48d83",
+      "bytes": 61802
+    },
+    "principal_modular_ai_framework.png": {
+      "sha256": "32cb7560cdbe8240f6e1c099cc40c2bf002a3a38dfd382e26c62eb872552452e",
+      "bytes": 710313
+    },
+    "principal_modular_ai_framework.svg": {
+      "sha256": "2f4a2ed3361edbad3cd1b70b1ecbf95da7054b68b3d313b026388192fdec1f87",
+      "bytes": 69553
+    },
+    "principal_modular_ai_framework_preview.png": {
+      "sha256": "81917387cbe5f06a80dd47ec2e1de9fdb27927290b1cbbfe28f43deb2e7398c8",
+      "bytes": 235693
+    }
+  }
+}

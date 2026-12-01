@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "source_rows": 152,
+  "train_rows": 114,
+  "val_rows": 38,
+  "angle_features": [
+    "mean_sin2_theta",
+    "std_sin2_theta",
+    "mean_pair_sin2_delta"
+  ],
+  "angle_periodicity": true,
+  "angle_permutation_invariance": true,
+  "max_equilibrium_residual": 4.440892098500626e-15,
+  "physics_version": "geometrically_exact_normal_drag_jacobi_v1",
+  "physics_config": {
+    "n_modes": 9,
+    "n_quad": 64,
+    "tolerance": 1e-09,
+    "max_newton": 40,
+    "rho": 1000.0,
+    "continuation_ratio": 1.6,
+    "initial_load": 0.25
+  },
+  "data_sha256": "79c55a367e4b9b54169ea11a425239ef437dd48d94113090ad1d3e38494aaff9",
+  "old_physics_sha256": "87be8ab93de5dee4bd5b796b9c9bc6bc7b566e1f1e5782a86eaaee69eab8fe79"
+}

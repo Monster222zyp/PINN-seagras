@@ -1,0 +1,13 @@
+{
+  "residual_N": "prediction - F_exp",
+  "rmse": "sqrt(sum((prediction_i - F_exp_i)^2) / n)",
+  "r2": "1 - sum((prediction_i - F_exp_i)^2) / sum((F_exp_i - mean(F_exp))^2)",
+  "mae": "sum(abs(prediction_i - F_exp_i)) / n",
+  "delta_rmse_N": "RMSE_MATLAB(seed, group) - RMSE_Modular(seed, group)",
+  "delta_r2": "R2_Modular(seed, group) - R2_MATLAB(seed, group)",
+  "mean_delta": "sum(delta_s for s in [1,7,42,123,200]) / 5",
+  "sample_sd_of_differences": "sqrt(sum((delta_s - mean_delta)^2) / (5 - 1)); numpy.std(ddof=1)",
+  "interval": "mean_delta +/- sample_sd_of_differences; not a confidence interval",
+  "ratio_of_means_reduction_pct": "100 * (mean_s(RMSE_MATLAB_s) - mean_s(RMSE_Modular_s)) / mean_s(RMSE_MATLAB_s)",
+  "U_plot": "U + U_OFFSET[seed] for Modular; U for experiment and MATLAB; display only"
+}

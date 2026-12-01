@@ -1,0 +1,59 @@
+{
+  "status": "production_complete",
+  "recommended_revision": "revision_02",
+  "inspection_date": "2026-10-12",
+  "generation_metadata": "metadata.json records the generation snapshot; this file supplies the subsequent actual visual and integration checks.",
+  "visual_inspection": {
+    "performed": true,
+    "opened_with_image_read_tool": [
+      "principal_modular_ai_framework_preview.png",
+      "pdf_render_220dpi.png",
+      "integration_check_preview.png"
+    ],
+    "pdf_independent_renderer": "pdftoppm at 220 dpi",
+    "standalone_page_renderer": "pdftoppm at 140 dpi",
+    "findings": "Clear three-stage hierarchy, distinct source-supervision branches, aligned force and tip-angle channels, unobstructed parameter bypass, visible freeze icon, no arrow crossings, no clipped text, no overlapping labels. The standalone insertion and full caption fit on one page."
+  },
+  "physical_dimensions_mm": [183.462, 124.0],
+  "png_dimensions_px": [4333, 2929],
+  "png_dpi_metadata": [599.9988, 599.9988],
+  "minimum_text_size_pt": 8.0,
+  "minimum_math_character_size_pt": 8.0,
+  "font_scope": "Includes subscript and superscript characters. Combining hat outlines are scaled decorations and excluded from the readable-character minimum.",
+  "fonts": "All PDF font subsets embedded as CID TrueType; pdffonts reports emb=yes, sub=yes, uni=yes for every font.",
+  "pure_vector_pdf": true,
+  "pdfimages_check": "No raster image objects reported.",
+  "layout_audit": "No text overlaps, outside-canvas text, card-padding violations, or undersized mathematical characters.",
+  "palette_validation": {
+    "tool": "/private/tmp/claude-501/bundled-skills/2.1.258/9abc34eb3f58e3d3b9e7f1bf41017c01/dataviz/scripts/validate_palette.py",
+    "note": "The provided Python twin was used because Node is unavailable. Equivalent Machado-2009/OKLab calculations are preserved in the reproducible plotting script.",
+    "mode": "light",
+    "surface": "#ffffff",
+    "pair_scope": "all",
+    "cvd_minimum_deltaE": 9.6198,
+    "cvd_minimum_by_simulation": {"protan": 15.9773, "deutan": 13.0465, "tritan": 9.6198},
+    "review_correction": "Independent review corrected the overall minimum to include tritanopia; artwork unchanged.",
+    "normal_minimum_deltaE": 16.3,
+    "minimum_text_contrast": 6.578896528276243,
+    "warning": "Teal accent #1baf7a contrasts with white at 2.82:1. This is an acknowledged mark-contrast warning, not an unconditional pass.",
+    "mitigation": "Teal never carries text. The physics stage is directly labelled, numbered, and uses dark outlines and square, diamond, and plus symbols. Its dark teal outline contrast is 6.63:1. Stage identity never relies on color alone."
+  },
+  "standalone_insertion_compile": {
+    "engine": "/Users/zyp/texlive/2026/bin/universal-darwin/pdflatex",
+    "passes": 2,
+    "pages": 1,
+    "textwidth_mm": 183.462,
+    "final_warnings": [],
+    "overfull_or_underfull_boxes": [],
+    "scope": "Standalone figure and caption syntax/layout check only; the shared manuscript was not modified or rebuilt by this subagent."
+  },
+  "reproducibility": {
+    "required_python": "/Users/zyp/miniforge3/bin/python",
+    "rendered_successfully": true,
+    "script_snapshot_matches_current_source": true,
+    "fresh_output_guard": true,
+    "preview_and_editable_svg_included": true
+  },
+  "fidelity": "Angle-specific RBFInterpolator, cubic basis, logCa/logE coordinates, decoded force ratio and tip angle, fixed scale/shielding/stem assembly, unconstrained eight-coefficient source gain, source OOF experimental alpha selection, transfer alpha=0.91, and optional four nonnegative target scales from eight experimental anchors after freezing. The schematic contains no neural network, target solver labels, modified angle convention, or invented result.",
+  "scope": "Only scripts/plot_ai_framework.py and fresh assets under figures/ai_framework_20261012 were authored. No model training, fitting, scientific inference, shared manuscript editing, existing figure replacement, agents, or workflows were performed."
+}

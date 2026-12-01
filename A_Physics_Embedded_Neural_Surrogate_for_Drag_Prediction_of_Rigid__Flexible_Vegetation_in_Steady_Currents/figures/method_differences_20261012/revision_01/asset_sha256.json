@@ -1,0 +1,28 @@
+{
+  "hash_algorithm": "SHA-256",
+  "scope": "All files in this revision before manifest creation; manifest excludes itself. Source and script hashes are in figure_metadata.json.",
+  "files": {
+    "analysis.json": "3785deb4c8d9c455658d8337fcb3aa67a1a08e966ae6363d0a02b03a76db67b3",
+    "figure_metadata.json": "4c3e0360909f3db61bd9ab3afc76f2c49ff3ea1149150c07c5a3a220ec02991e",
+    "formulas.json": "9c3f9b9621df57b3f464335fdcae31001d14f7a2dad9c5b5660ad5206f803938",
+    "independent_checks.json": "fd918e7da0c6ee99e9b240056614de52254d8d2db5075aeb24140f7c081b19a2",
+    "layout_checks.json": "58f889754c2d5711d23d5406ab7ac77f97ec4a15d9ce9ab6db69edc4c7590032",
+    "normal_group_detail.pdf": "a7dc91f3db65e52f383c90a938ba0b2c3dedc13339593d6b1d4034a30db6c4ff",
+    "normal_group_detail.png": "16510bd6e14535fb9dc0ad689328199a6ded79e51778208bc3c9853007400327",
+    "normal_group_detail.svg": "c82bf365844e0011f73f5e0543ec0ebd4163584d72dcab74028963ee4b12ed89",
+    "normal_group_detail_pdf_render.png": "6905f5375669b13173f19c83517413795ce14facf608521c102c40c2e3a0c6b7",
+    "normal_group_detail_points.csv": "12aa02cd1338b531e984d846cb1cb38aa3b075be5e6e719eff020e79ce816cfe",
+    "normal_group_detail_preview.png": "7f69ac125f28e4a02bb4a3673e0ae7a0eb37245d7391ea26647846219a99b46c",
+    "normal_group_detail_test_appearances.csv": "91f97a631a9be8fde422b50667a7d8e322604c274671cbd5230ab233d845ce33",
+    "normal_group_gains.pdf": "80fad10c133ace1ea9970f08ca9ce374f3f2f743e31a032703280726447c6502",
+    "normal_group_gains.png": "c432e75375a6c9d84aeb1e6965f92030e7123c9941c1b649807e3141f356fed9",
+    "normal_group_gains.svg": "33e4dc1a9b8b5b407b5b1a9cc4617c69aba2f6a8f768242c87601ddab2f3aaed",
+    "normal_group_gains_intervals.csv": "d5dbe6c499bab64582dab895a35bf8721fc99e10b93285b28771ece3b144fb86",
+    "normal_group_gains_pdf_render.png": "7864b7508d0a25ba6dc5ebe8af6e77d6ab1c5c0a14e3d7c79eae716d1a4cfe51",
+    "normal_group_gains_per_seed.csv": "920a7fd4e7b7c92a4b604e6dfbebc47e8f53650115b283e4c8005881428cd744",
+    "normal_group_gains_preview.png": "0e5e9472a927a8dd43e9fcd3388eb307eca6cfba65b7520e356cea013c6e02ea",
+    "numerical_checks.json": "8fde09fecf27a2976d6218ae4f0010256b47ca2938eeb49df5ce1a9f28f973b6",
+    "palette_validation.json": "f27f6270876fbb63eaa1b64002f6873115ef13edb63d7db250938013ef5de9c9",
+    "proposed_captions.json": "755aa1c17ed4140b0abed284f056d5b2610515beb873ad60aa4a6700567d7fb3"
+  }
+}

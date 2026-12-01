@@ -1,0 +1,56 @@
+Run directory: /Users/zyp/Documents/GitHub/PINN-seagras/myproject/runs/pinn_drag/20260923-194854__latent_physics
+Data file: myproject/data/pinn_training_data.mat
+Synthetic data file: myproject/data/pinn_training_data_synth.mat
+Excluding configs [4, 5, 6, 7]: keeping 152/228 experimental samples
+Device: mps
+Split: experimental random shuffle with val_ratio=0.250; synthetic samples stay in train only
+Device: mps
+Beam physics enabled: True  (λ_pde=0.05)
+E-param embedding enabled: base Cd/shield/col_corr from smooth logE+θ (n=64). Encoder residual ON (f_physics.detach())
+[0001/2000] train_force=0.2032 val_force=0.4336
+[0100/2000] train_force=0.02142 val_force=0.04652
+[0200/2000] train_force=0.02008 val_force=0.04224
+[0300/2000] train_force=0.01956 val_force=0.04369
+[0400/2000] train_force=0.01902 val_force=0.04231
+[0500/2000] train_force=0.01864 val_force=0.04199
+[0600/2000] train_force=0.01848 val_force=0.04108
+[0700/2000] train_force=0.01822 val_force=0.0403
+[0800/2000] train_force=0.01771 val_force=0.04071
+[0900/2000] train_force=0.01752 val_force=0.0405
+[1000/2000] train_force=0.01738 val_force=0.04042
+[1100/2000] train_force=0.01726 val_force=0.04034
+[1200/2000] train_force=0.01685 val_force=0.03911
+[1300/2000] train_force=0.01679 val_force=0.03901
+[1400/2000] train_force=0.01675 val_force=0.0376
+[1500/2000] train_force=0.01656 val_force=0.03654
+[1600/2000] train_force=0.01652 val_force=0.03639
+[1700/2000] train_force=0.01643 val_force=0.03632
+[1800/2000] train_force=0.01643 val_force=0.03631
+[1900/2000] train_force=0.01636 val_force=0.03623
+[2000/2000] train_force=0.01633 val_force=0.03615
+Saved latent CSV: /Users/zyp/Documents/GitHub/PINN-seagras/myproject/runs/pinn_drag/20260923-194854__latent_physics/latent_predictions.csv
+Metrics: {'all': {'rmse': 0.07192382216453552, 'mae': 0.05243895575404167, 'r2': 0.9919003844261169}, 'train': {'rmse': 0.06836806982755661, 'mae': 0.04819001629948616, 'r2': 0.9931215047836304}, 'val': {'rmse': 0.08166740089654922, 'mae': 0.06518577039241791, 'r2': 0.9865462183952332}, 'synthetic': {'rmse': 0.09338326007127762, 'mae': 0.05949295684695244, 'r2': 0.9859883785247803}, 'experimental_sample_count': 152, 'synthetic_sample_count': 80, 'mean_residual_ratio': 0.081200247532443, 'best_epoch': 1992, 'best_val_force': 0.03597274050116539}
+
+Per-material breakdown (all 228 experimental samples):
+  Group                              RMSE       R2      MAE     n
+  ────────────────────────────── ──────── ──────── ──────── ─────
+  hard  (PVC,     E=1.25e7)        0.0682   0.9951   0.0472    76
+  med   (Rguijiao,E=3.55e6)        0.2790   0.8022   0.1807    76
+  soft  (guijiao,E=4.80e5)         0.0755   0.9608   0.0577    76
+  ────────────────────────────── ──────── ──────── ──────── ─────
+  Weighted RMSE                    0.1714
+
+Per-config breakdown (Rguijiao configs 5-8, 1-indexed):
+  Config                   RMSE       R2      MAE     n
+  ──────────────────── ──────── ──────── ──────── ─────
+  Rguijiao_20_0          0.2815   0.8358   0.2062    19
+  Rguijiao_20_180        0.3692   0.7533   0.2294    19
+  Rguijiao_10_0          0.1238   0.8949   0.0913    19
+  Rguijiao_10_180        0.2835   0.5873   0.1960    19
+
+Honest holdout split (excluded material only):
+  Subset                       RMSE       R2      MAE     n
+  ──────────────────────── ──────── ──────── ──────── ─────
+  TRUE holdout (unseen)      0.2790   0.8022   0.1807    76
+  (Saved Rgui holdout comparison plots)
+Training complete.

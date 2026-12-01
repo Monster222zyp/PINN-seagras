@@ -1,0 +1,25 @@
+{
+  "source_rows": 316,
+  "transfer_rows_excluded": 76,
+  "normal_appearances": 240,
+  "unique_normal_rows": 155,
+  "all_seeds": [
+    1,
+    7,
+    42,
+    123,
+    200
+  ],
+  "rows_per_seed": 48,
+  "rows_per_group_per_seed": 8,
+  "rows_per_configuration_per_seed": 4,
+  "saved_metric_checks": 252,
+  "maximum_saved_metric_difference": 0.0,
+  "identical_repeated_baselines": true,
+  "source_bytes_unchanged": true,
+  "read_only_reference_hashes_unchanged": true,
+  "pvc_unique_rows": 51,
+  "pvc_appearances": 80,
+  "force_marks": 182,
+  "residual_marks": 131
+}

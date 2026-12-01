@@ -1,0 +1,39 @@
+{
+  "pinn_training_data.mat": {
+    "force_reconstruction_rmse": 1.134020153519927e-16,
+    "stored_leaf_zero_count": 0,
+    "theta_triples": [
+      [
+        20.0,
+        120.0,
+        240.0
+      ],
+      [
+        60.0,
+        120.0,
+        240.0
+      ],
+      [
+        60.0,
+        180.0,
+        300.0
+      ]
+    ]
+  },
+  "pinn_training_data_synth.mat": {
+    "force_reconstruction_rmse": 0.13994999505733258,
+    "stored_leaf_zero_count": 80,
+    "theta_triples": [
+      [
+        20.0,
+        120.0,
+        240.0
+      ],
+      [
+        60.0,
+        180.0,
+        300.0
+      ]
+    ]
+  }
+}

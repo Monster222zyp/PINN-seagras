@@ -1,0 +1,36 @@
+\begin{table*}[htbp]
+\centering
+\caption{Cross-material transfer on identical target observations. Eight anchors are excluded from every row of the primary comparison.}
+\label{tab:transfer_matched}
+\begin{tabular}{llrrrr}
+\toprule
+Test subset & Method & $n$ & $R^2$ & RMSE (N) & MAE (N)\\
+\midrule
+common68 & MATLAB & 68 & 0.966386 & 0.102654 & 0.078128 \\
+common68 & No anchor & 68 & 0.974759 & 0.088954 & 0.066601 \\
+common68 & Eight anchors & 68 & 0.967668 & 0.100677 & 0.075524 \\
+target76 & MATLAB & 76 & 0.972696 & 0.103653 & 0.078633 \\
+target76 & No anchor & 76 & 0.977609 & 0.093866 & 0.071506 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering
+\caption{Conventional held-out test performance, mean $\pm$ sample standard deviation across five overlapping stratified splits. Each split has 180 training and 48 test observations.}
+\label{tab:normal_test}
+\begin{tabular}{llrrr}
+\toprule
+Test subset & Method & $R^2$ & RMSE (N) & MAE (N)\\
+\midrule
+pooled & MATLAB & $0.96629 \pm 0.00512$ & $0.13402 \pm 0.01836$ & $0.09685 \pm 0.00977$\\
+pooled & Modular & $0.97302 \pm 0.00266$ & $0.11996 \pm 0.01381$ & $0.08567 \pm 0.00644$\\
+PVC & MATLAB & $0.96479 \pm 0.00943$ & $0.17874 \pm 0.04721$ & $0.13271 \pm 0.03219$\\
+PVC & Modular & $0.96718 \pm 0.00434$ & $0.17132 \pm 0.02897$ & $0.12864 \pm 0.01880$\\
+Rguijiao & MATLAB & $0.96278 \pm 0.01406$ & $0.09751 \pm 0.01704$ & $0.07601 \pm 0.01621$\\
+Rguijiao & Modular & $0.97282 \pm 0.01046$ & $0.08284 \pm 0.01079$ & $0.06367 \pm 0.01137$\\
+guijiao & MATLAB & $0.92680 \pm 0.01151$ & $0.10558 \pm 0.00947$ & $0.08185 \pm 0.00696$\\
+guijiao & Modular & $0.95604 \pm 0.01235$ & $0.08118 \pm 0.00905$ & $0.06470 \pm 0.00562$\\
+\bottomrule
+\end{tabular}
+\end{table*}

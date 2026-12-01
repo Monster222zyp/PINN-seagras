@@ -1,0 +1,872 @@
+\documentclass[final,5p,times,twocolumn,authoryear]{elsarticle}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[switch]{lineno}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage[utf8]{inputenc}
+\usepackage{CJKutf8}
+\usepackage{textcomp}
+\usepackage{natbib}
+\usepackage{multirow}
+\usepackage{cuted}
+\usepackage{caption}
+
+% 在文档导言区添加TikZ库和样式定义
+% 在文档导言区添加
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows}
+
+% 定义流程图样式
+\tikzstyle{startstop} = [rectangle, rounded corners, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=red!30]
+\tikzstyle{process} = [rectangle, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=orange!30]
+\tikzstyle{decision} = [diamond, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=green!30]
+\tikzstyle{arrow} = [thick,->,>=stealth]
+
+\usepackage{algorithm}
+\usepackage{algorithmic}
+
+\journal{Ocean Engineering}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Drag Modeling of Rigid-Flexible Biological Structures in Steady Currents}
+
+\author[affil1,affil2]{Yunpeng Zhu(\begin{CJK*}{UTF8}{bsmi}朱雲\end{CJK*}\begin{CJK*}{UTF8}{gbsn}鹏\end{CJK*})}
+\address[affil1]{College of Environmental and Resource Sciences, Zhejiang University, Hangzhou, Zhejiang, China}
+\address[affil2]{School of Engineering, Westlake University, Hangzhou, China}
+
+\author[affil2]{Botao Chen(\begin{CJK*}{UTF8}{gbsn}陈博涛\end{CJK*})}
+
+\author[affil2]{Xinhao Shao(\begin{CJK*}{UTF8}{gbsn}邵鑫浩\end{CJK*})}
+
+\author[affil2]{Yuqi Yan(\begin{CJK*}{UTF8}{gbsn}严雨绮\end{CJK*})}
+
+\author[affil3,affil4]{Ke Lin(\begin{CJK*}{UTF8}{gbsn}林柯\end{CJK*})}
+
+\address[affil3]{Advanced Institute for Ocean Research, Southern University of Science and Technology, Shenzhen, 518055, China}
+
+\address[affil4]{Shenzhen Research Institute of Shanghai Jiao Tong University, Shenzhen, 518063, China}
+
+\author[affil2,affil5]{Ruipeng Li(\begin{CJK*}{UTF8}{gbsn}李瑞鹏\end{CJK*})}
+\address[affil5]{Institute of Advanced Technology, Westlake Institute for Advanced Study, Hangzhou, China}
+\ead{liruipeng@westlake.edu.cn}
+
+\author[affil2,affil5]{Dixia Fan(\begin{CJK*}{UTF8}{gbsn}范迪夏\end{CJK*})}
+\ead{fandixia@westlake.edu.cn}
+
+
+\begin{abstract}
+\textcolor{blue}{
+Reliable prediction of hydrodynamic drag on coastal aquatic vegetation is essential for evaluating its role in coastal protection and for designing nature-based engineering interventions. Most existing models idealize composite plants as either rigid cylinders or fully flexible beams, despite the markedly different hydrodynamic responses of rigid stems and flexible leaves. To address this limitation, this study develops a stem-blade decoupled framework in which the total drag is evaluated as the combined contribution of form drag on the rigid stem and deformation-dependent drag on the flexible leaves. Large leaf deflections are determined through an iterative fluid-structure interaction procedure based on Euler-Bernoulli beam theory, while wake interference among neighboring leaves is represented by a geometric shielding coefficient. The model is validated against towing-tank measurements spanning four orders of magnitude in the Cauchy number, from 0.015 to 400. Across this range, it achieves a Nash-Sutcliffe efficiency greater than 0.86 and reduces prediction errors by 13.5$\%$-88.1$\%$ relative to conventional Cauchy number scaling. By explicitly accounting for the contrasting mechanical behavior of stems and leaves, the proposed framework offers a more physically grounded approach to predict vegetation drag and can support the assessment and design of nature-based coastal protection systems under steady-current conditions.}
+\end{abstract}
+
+\begin{keyword}
+Drag model \sep blade reconfiguration \sep submerged vegetation  \sep coastal engineering
+\end{keyword}
+
+\end{frontmatter}
+\linenumbers
+
+\section{Introduction}
+\textcolor{blue}{
+Aquatic vegetation occupies a dynamic interface between the biosphere and hydrosphere, where it functions as an ecosystem engineer in marine, estuarine, and nearshore environments. Vegetated habitats, including seagrass meadows, kelp forests and mangroves, provide ecological and physical services that underpin coastal resilience and have therefore become important components of nature-based coastal protection. From a biogeochemical perspective, these habitats contribute to blue-carbon sequestration and regulate nutrient cycling through the assimilation of nitrogen and phosphorus \citep{DELOSSANTOS2020735502,WAYCOTT2005343,Matsumoto2024}. Their structurally complex canopies also provide refuge, nursery areas, and spawning grounds for marine organisms, thereby supporting biodiversity across multiple trophic levels \citep{Whitfield2017}, often accompanied by coupled processes such as local scour and sediment transport \citep{QI2026104906,yang2026explainable}. In hydrodynamically energetic nearshore environments, vegetation interacts directly with currents, extracting momentum from the flow and dissipating kinetic energy, which can reduce local flow velocities and attenuate tidal forcing \citep{he2019surface}. This coupling between biological structure and fluid motion is central to the capacity of vegetated habitats to moderate hydrodynamic loads and improve the resilience of nearshore infrastructure exposed to strong tidal currents and storm-driven surges \citep{2021JHyDy,YANG2024100429,chen2022green,Arkema2017}.
+}
+
+\begin{figure*}[h]
+\centering
+\includegraphics[width=0.95\linewidth]{revision/main_figure.png}
+\caption{Conceptual diagram illustrating the modeling framework for coastal vegetation with composite biomechanical architecture: from real coastal vegetation featuring a rigid stem and flexible leaves fully submerged under steady currents, to a simplified physical model, and the corresponding hydro-elastic experimental setup in a towing tank.}
+\label{fig:1}
+\end{figure*}
+
+From a generalized fluid dynamics perspective, the hydro-mechanical interaction between these marine macrophytes and the flow field represents a fundamental and highly complex class of problems involving structures with heterogeneous rigid-flexible composite mechanics. The physical presence of such a multi-element system imposes a heavy hydrodynamic load, manifested as drag, on the surrounding flow, altering local velocity profiles, wake trajectories, and turbulence structures \citep{nepf2012flow,Meng2024,Zhang_Zhao_Nepf_2024}. As the fluid current flows past the structure, the coupling between the structural bending of the compliant elements and the localized flow separation gives rise to a classic non-linear fluid-structure interaction (FSI) and hydro-elasticity problem. Within this regime, the effective frontal projected area and the instantaneous steady drag coefficient ($C_d$) become tightly interdependent and continuously evolve with the velocity-dependent structural reconfiguration. Consequently, a sound mechanical description of the transitional drag under steady currents is critical to macroscopic numerical modeling, nature-based shoreline defense optimization, and the nonlinear drag parameterization in the Morison equation for slender offshore structures. This physics-based treatment of rigid-flexible FSI is broadly relevant to engineering problems involving transport and structural response across coupled natural systems \citep{LIU2025104838,ELRAHI2023115227}.
+
+Despite its centrality to coastal engineering, predicting the drag of natural vegetation remains a formidable challenge due to their immense morphological diversity and mechanical plasticity. Although classical hydraulics often treats roughness obstacles as static, natural vegetation interacts dynamically with incoming currents \citep{HU201828,ZHANG2022104124}. A particularly ubiquitous but poorly understood configuration is the composite biomechanical architecture, characterized by a heterogeneous distribution of stiffness: a relatively rigid, non-deformable support stem coupled with highly flexible and reconfiguring leaves \citep{ZHANG2021103192,ZHANG2021}. Under intense currents during seasonal tidal surges, the physical response of the plant is inherently decoupled: the lignified stem functions as a rigid bluff body that firmly resists bending to maintain the plant's posture, whereas the highly pliable foliage relies on its relative rigidity to undergo massive hydro-elastic reconfiguration, acting as streamlined appendages to alleviate excessive drag burdens.
+
+\textcolor{blue}{Existing approaches to modelling vegetative drag generally rely on one of two idealizations, neither of which adequately represents the mechanics of plants with composite architectures. In the classical rigid-cylinder approach, the entire plant is represented as an array of stationary obstacles. Although this simplification is computationally efficient, it excludes the hydro-elastic reconfiguration of flexible plant elements and can consequently overestimate hydrodynamic resistance \citep{Caroppi2021,LUHAR20112003,LUHAR201620}. At the other extreme, models based on modified Cauchy-number scaling typically represent the plant as a single flexible cantilever or an equivalent homogeneous strip \citep{Chapman2015,LEI2019138}. These models can reproduce the overall bending response of the primary supporting structure, but they do not explicitly account for the distinct hydrodynamic contribution of the leaves. This limitation is particularly important for plants composed of relatively rigid stems and highly flexible blades. In such plants, the leaves may contribute more than 60\% of the total drag, while exhibiting reconfiguration patterns that differ markedly from those of the stem. Consequently, the substantial skin-friction and pressure-drag forces acting on the blade elements cannot be inferred reliably from the bulk deformation of the supporting structure alone. A physically representative model must therefore distinguish between stem and blade responses when determining the total drag on composite aquatic vegetation.}
+
+\textcolor{blue}{
+Beyond distinguishing the drag contributions of stems and leaves, a further unresolved issue concerns hydrodynamic interactions among elements within an individual plant. Previous studies have largely examined shielding at the vegetation-patch scale or blockage effects at the canopy scale, typically representing collective flow resistance through a bulk drag coefficient \citep{nepf2012flow,Tanino200834,kim2011closure}. Such bulk formulations, however, do not fully resolve the hydrodynamic self-shielding that develops among the multiple elements of a composite plant  \citep{Zhang2020,Zhang2020103192,kim2024steady}. Because leaves occupy different positions relative to the incident flow, upstream leaves alter the local velocity field and generate wakes that interact with downstream leaves attached to the same stem. The hydrodynamic loading on each leaf therefore depends not only on its geometry and flexibility but also on its position within the plant and its exposure to the wakes of neighboring elements. Existing semi-empirical models generally lack the spatial resolution required to capture these fine-scale interactions and consequently cannot distinguish between the drag acting on an isolated leaf and that acting on the same leaf within a cluster. As a result, they often fail to represent the strongly nonlinear relationship between structural packing density and collective drag in dense, multi-leaf plant morphologies.
+}
+
+Crucially, the mechanistic insights gained from resolving the hydro-elasticity of these biological systems extend far beyond coastal engineering. The rigid core with flexible appendages topology investigated here represents a universal physical problem in marine hydrodynamics, serving as a direct mechanical analog for marine growth (biofouling) on submarine pipelines, risers, and fixed or floating offshore platforms, where rigid structural cylinders are densely enveloped by flexible, flowing biological canopies.
+
+\textcolor{blue}{In order to meet these multi-scale challenges, a generalized stem leaf decoupling mechanical framework with composite stiffness for underwater vegetation is proposed in this study. Different from the rigid cylinder analogy, the rigid cylinder analogy represents the whole plant as a series of fixed bluff bodies, so the drag reduction effect of blade reconstruction is ignored. The proposed framework distinguishes the mechanical and hydrodynamic effects of rigid stems and flexible blades. Unlike the homogenized flexible beam model, which represents plants as a single deformable body and cannot solve the contribution of leaves alone, this formula calculates the blade force according to the deformation configuration obtained by the iterative FSI solver based on Euler Bernoulli beam theory. In addition, the geometric shielding function is introduced to explain the change of local flow exposure caused by the upstream blade column, so that the model can describe the difference between the response of isolated leaves and the collective response of interacting blade columns in the same plant. Therefore, the frame not only provides the total hydrodynamic force, but also provides the corresponding stem and blade force components under different combinations of velocity, blade stiffness and blade arrangement. A systematic towing tank experiment was also conducted to evaluate the framework in a wide parameter space spanning four orders of magnitude Cauchy numbers. By combining the stem leaf force decomposition, deformation related blade load and plant internal shielding in a formula, the model provides a more mechanical resolution alternative for the description of bulk vegetation resistance, and provides a basis for evaluating how vegetation changes local flow resistance. Potential applications include vegetation resistance assessment under specific flow conditions, parameterization of vegetation induced resistance and flow regulation in large-scale coastal and eco hydraulic models, and design and performance evaluation of coastal protection systems based on nature.}
+
+\section{Theoretical Model}
+\label{sec:theory}
+
+\textcolor{blue}{
+This study develops a framework for predicting hydrodynamic drag on aquatic vegetation with composite biomechanical properties. Rather than representing the entire plant as a single rigid or flexible cylinder, or considering stem reconfiguration while neglecting leaf contributions, this study treats the stem and leaves as mechanically distinct components. The stem is assumed to be relatively rigid and to remain upright with negligible deformation, whereas the leaves are arranged in multiple columns and undergo substantial flow-induced reconfiguration. Their deformation modifies the area exposed to the flow and, consequently, the drag generated by the leaf assembly. By resolving the hydrodynamic responses of these components separately, the framework determines the total vegetation drag from the combined contributions of the rigid stem and flexible leaves.
+}
+
+\subsection{Physical Model and Decoupled Force Superposition}\label{subsec:superposition}
+
+We define a generic vegetation element consisting of a rigid vertical stem supporting $N$ columns of flexible leaves, as illustrated in Figure~\ref{fig:modelleaf}, and we set $N=3$ in this study to capture the spatial complexity of natural phyllotaxis while maintaining geometric controllability. \textcolor{blue}{This choice is consistent with the morphology of representative coastal vegetation: dominant salt-marsh species such as \textit{Spartina alterniflora} exhibit multiple leaves distributed circumferentially around a central stem, a configuration that has similarly been represented using multi-leaf mimics in previous hydrodynamic studies of marsh plants \citep{zhang2022reconfiguration}. A single leaf column would fail to capture the inter-leaf sheltering effect that meaningfully reduces total drag relative to isolated leaves, whereas increasing the column count beyond three rapidly compounds the geometric and combinatorial complexity of leaf-column interactions without altering the underlying mechanism. The three-column arrangement therefore represents the minimal configuration that retains genuine multi-column sheltering while remaining experimentally and analytically tractable. It should be emphasized that the formulation developed here describes the hydrodynamic response of an individual leaf-bearing plant under steady currents, and interactions among multiple neighboring plants at the patch or canopy scale are beyond its present scope.} 
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{model-leaf.jpg}
+\caption{Geometric parameter definitions of the vegetation model: (a) side view illustrating the rigid central stem with total height $H_s$ and the height $h$ of the flexible blade; (b) top view detailing the three-column radial arrangement, highlighting the stem diameter $D_s$, leaf length $L$, leaf thickness $t$, and the initial orientation angle $\theta$ measured relative to the flow reference axis.}
+\label{fig:modelleaf}
+\end{figure}
+
+The core premise of the model is the decoupled superposition principle, assuming that the total time-averaged hydrodynamic resistance $F_{\mathrm{total}}$ can be expressed as the sum of the invariant stem drag and the configuration-dependent leaf drag~:
+\begin{equation}\label{eq:total_drag}
+F_{\mathrm{total}} = F_{\mathrm{stem}} + \sum_{j=1}^{N} F_{\mathrm{leaf},j}.
+\end{equation}
+This assumption is physically justified since the multi-column leaves predominantly extend outward, interacting directly with the free-stream velocity profile rather than being entirely enveloped by the narrow boundary layer or immediate wake shadow of the slender main stem. The stem is idealized as a rigid cylinder of height $H_s$ and diameter $D_s$. Given its sufficiently high flexural rigidity ($EI_{\mathrm{stem}}$) that prevents measurable bending under tested hydrodynamic loads, the stem is treated as structurally invariant ($EI_{\mathrm{stem}} \to \infty$). The drag contribution is therefore modeled using the classical quadratic bluff-body equation~:
+\begin{equation}\label{eq:stem_drag}
+F_{\mathrm{stem}} = \frac{1}{2} \rho C_{d,\mathrm{stem}} A_{\mathrm{proj,stem}} U^2,
+\end{equation}
+where $\rho$ denotes the fluid density, $U$ is the free-stream velocity, $A_{\mathrm{proj,stem}} = D_s H_s$ is the constant frontal projected area of the vertical cylinder, and $C_{d,\mathrm{stem}} = 1.2$ is the drag coefficient for a circular cylinder in the sub-critical Reynolds regime \citep{beattie1971lift}. This component provides a static baseline resistance that exists independently of canopy deformation.
+
+\textcolor{blue}{While the present model treats the stem as effectively rigid, it is worth noting that stems and sheaths in nature retain some degree of flexibility, and their flexural rigidity can, for certain species, be comparable to that of the leaf blades \citep{albayrak2014flow}. In the present configuration, the ratio of stem height to blade length is set smaller than typically observed in natural vegetation and the stems are fabricated from rigid 3D-printed polylactic acid (PLA), so that stem deflection remains negligible over the tested velocity range, supporting the rigid-stem idealization adopted here. This assumption is expected to hold particularly well for marine engineering applications where the supporting structure, such as an offshore platform or a rigid substrate, can reasonably be treated as effectively infinitely stiff.}
+
+\subsection{Leaf Mechanics: Hydro-elastic Reconfiguration and Drag}\label{subsec:leaf_mechanics}
+
+In contrast to the stem, each leaf column functions as a flexible cantilever that undergoes significant deflection or rather reconfiguration under flow. For the $j$-th leaf column ($j = 1, \dots, N$), the drag force is governed by the interaction between geometric projection and wake shielding. The force equation is formulated as~:
+\begin{equation}\label{eq:leaf_drag}
+F_{\mathrm{leaf},j} = N_j \cdot \frac{1}{2} \rho C_{d,\mathrm{leaf},j} A_{\mathrm{proj},j}(U) U^2 \cdot C_{s,j},
+\end{equation}
+where $N_j$ is the number of leaves in the $j$-th column, $C_{d,\mathrm{leaf},j}$ is the leaf drag coefficient that varies with the orientation of the blade, $A_{\mathrm{proj},j}(U)$ is the flow-dependent projected area, and $C_{s,j}$ is the shielding coefficient that accounts for the intra-column velocity deficits induced by the upstream elements (detailed in Section~\ref{subsec:shielding}).
+
+The drag coefficient $C_{d,\mathrm{leaf},j}$ adapts to the leaf's orientation following a sine-law reduction (\citep{lee2014flexibility}) to account for streamlining effects at high velocities~:
+\begin{equation}\label{eq:cd_leaf}
+C_{d,\mathrm{leaf},j} = C_{d,\mathrm{leaf}}^{\max} \cdot \left|\sin(\theta_{\max,j})\right|,
+\end{equation}
+where $C_{d,\mathrm{leaf}}^{\max}$ denotes the reference drag coefficient for a vertically oriented leaf, taken as 2.0 ($\theta_{\max,j}=90^\circ$), and $\theta_{\max,j}$ represents the maximum tip deflection angle measured from the horizontal reference. The absolute value ensures $C_{d,\mathrm{leaf},j} \ge 0$ for all orientations, accurately reflecting the continued streamlining and drag-reduction effects when highly flexible leaves over-curl beyond the horizontal plane ($\theta > 180^\circ$).
+
+Moreover, the effective projected area $A_{\mathrm{proj},j}$ depends on the leaf's deflection profile $\theta_j(s;U)$ and is obtained by integrating the absolute sine of the local angle relative to the flow direction~:
+\begin{equation}\label{eq:proj_area}
+A_{\mathrm{proj},j}(U) = \int_0^L h \cdot \left|\sin\left[\theta_j(s;U)\right]\right| \, \mathrm{d}s,
+\end{equation}
+where $h$ represents the constant transverse width of the blade along the arc length $s \in [0, L]$, with $L$ being the total length of the leaf. The absolute value ensures physical consistency when leaves deflect beyond the vertical plane.
+
+Critically, the above-mentioned force formulation explicitly distinguishes between two coupled physical mechanisms that jointly govern the overall reduction in drag: the geometric decrease in the frontal projected area (captured by the integration of the local $\sin\theta$) and the hydrodynamic streamlining of the leaf (characterized by the reduction of the drag coefficient through the extreme tip orientation $\sin\theta_{\max}$). Since both mechanisms are fundamentally driven by the leaf's spatial configuration, the next essential step is to mathematically resolve the deflection profile $\theta_j(s;U)$.
+
+To determine the deflection profile $\theta_j(s)$, we employ the Euler-Bernoulli beam theory under static equilibrium conditions. The dimensionless governing equation balances the internal restoring moment due to flexural rigidity ($EI_j$) against the external hydrodynamic moment~:
+\begin{equation}\label{eq:beam_eq}
+\frac{\mathrm{d}^2\theta_j}{\mathrm{d}\hat{s}^2} = 
+-Ca_j \sin\theta_j(\hat{s}) \int_{\hat{s}}^1 \sin^2\!\theta_j(\xi) \, \mathrm{d}\xi,
+\end{equation}
+where $\hat{s} = s/L \in [0,1]$ is the dimensionless arc length measured from the leaf base, $\xi$ is a dummy integration variable, and the Cauchy number for leaf reconfiguration is defined using the reference drag coefficient~:
+\begin{equation}\label{eq:cauchy}
+Ca_j = \frac{1}{2} \rho C_{d,\mathrm{leaf}}^{\max} \frac{h L^3 U^2}{EI_j},
+\end{equation}
+which follows the conceptual framework of the modified Cauchy number in \citet{Zhang2020}. The integrand term $\sin^2\theta_j$ originates from the normal flow velocity component $U_n = U\sin\theta_j$, which governs the hydrodynamic load on thin flexible blades. In this formulation, we model the primary bending mechanism by assuming that the hydrodynamic load predominantly acts as a horizontal push against the vertical projection of the blade. Consequently, the geometric multiplier $\sin\theta_j(\hat{s})$ outside the integral emerges naturally, representing the derivative of the vertical moment arm with respect to the length of the arc.
+
+Equation~(\ref{eq:beam_eq}) is solved iteratively with the boundary conditions $\theta_j(0)=\theta_j^*$ (clamped base, where $\theta_j^*$ is the initial undeformed mounting angle) and $\mathrm{d}\theta_j/\mathrm{d}\hat{s}|_{\hat{s}=1}=0$ (free tip). For large deformations where the spatial slope $\mathrm{d}w/\mathrm{d}x$ becomes substantial, a geometric correction based on inverse hyperbolic sine mapping is applied directly during the numerical implementation to extend the Euler-Bernoulli theory, maintaining angle boundedness and ensuring convergence for large-amplitude curling (see \ref{app:numerical_method} for implementation details). The complete numerical procedure for decoupled drag computation of the stem-blade, integrating the iterative FSI solver and the shielding correction, is summarized in Algorithm~\ref{alg:solver}.
+
+\begin{algorithm}[!htbp]
+\caption{Stem-blade decoupled drag computation algorithm}
+\label{alg:solver}
+\begin{algorithmic}[1]
+\REQUIRE Free-stream velocity $U$, fluid density $\rho$, model parameters $\{EI_j, N_j\}$, geometry parameters $L, h$, initial undeformed orientation angle $\theta_j^*$, $N=3$
+\ENSURE Total drag $F_{\mathrm{total}}$
+\STATE \textbf{Initialization:} Set $\theta_j^{(0)} \gets \theta_j^*$ for all columns $j=1,\dots,N$; $k \gets 0$
+\STATE Compute stem drag $F_{\mathrm{stem}} \gets \frac{1}{2} \rho C_{d,\mathrm{stem}} A_{\mathrm{proj,stem}} U^2$
+\REPEAT
+    \FOR{$j = 1$ \TO $N$}
+        \STATE Solve Eq.~(\ref{eq:beam_eq}) via finite differences to obtain $\theta_j^{(k+1)}(\hat{s})$
+        \STATE Compute $A_{\mathrm{proj},j}^{(k+1)}$ via Eq.~(\ref{eq:proj_area}) and $C_{d,\mathrm{leaf},j}^{(k+1)}$ via Eq.~(\ref{eq:cd_leaf})
+        \IF{$j = 1$}
+            \STATE $C_{s,1}^{(k+1)} \gets 1.0$
+        \ELSE
+            \STATE Compute $\Delta\theta_j^{(k+1)} = |\theta_{\max,1}^{(k+1)} - \theta_{\max,j}^{(k+1)}|$
+            \STATE Evaluate $C_{s,j}^{(k+1)}$ via Eq.~(\ref{eq:shielding})
+        \ENDIF
+        \STATE Compute $F_{\mathrm{leaf},j}^{(k+1)}$ via Eq.~(\ref{eq:leaf_drag})
+    \ENDFOR
+    \STATE $F_{\mathrm{leaf,total}}^{(k+1)} \gets \sum_{j=1}^{N} F_{\mathrm{leaf},j}^{(k+1)}$
+    \STATE $\Delta F \gets |F_{\mathrm{leaf,total}}^{(k+1)} - F_{\mathrm{leaf,total}}^{(k)}| / F_{\mathrm{leaf,total}}^{(k+1)}$
+    \STATE $k \gets k + 1$
+\UNTIL{$\Delta F < \epsilon$ with $\epsilon = 10^{-4}$}
+\RETURN $F_{\mathrm{total}} = F_{\mathrm{stem}} + F_{\mathrm{leaf,total}}^{(k)}$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Leaf Interaction and Shielding Model}\label{subsec:shielding}
+
+\textcolor{blue}{To represent hydrodynamic interactions among leaves, the framework introduces a shielding coefficient $C_{s,j}$ that quantifies the reduction in drag on downstream leaves caused by the wake-induced velocity deficit generated by upstream blade columns. In a multicolumn configuration, the extent of shielding depends on the spatial arrangement of the leaves and the orientation of the blade columns relative to the incident flow. Changes in flow direction therefore alter the wake exposure of individual columns, producing an anisotropic drag response at the plant scale.}
+
+\textcolor{blue}{The geometric shielding model relates the drag reduction of each leaf column to the angular alignment of the deformed columns. The leading column ($j=1$) is directly exposed to the incident flow and is therefore assigned $C_{s,1} = 1.0$. For each down-stream columns ($j \ge 2$), the shielding intensity is determined from the relative angular offset $\Delta\theta_j = |\theta_{\max,1} - \theta_{\max,j}|$, where $\Delta\theta_j$ measures the departure of the downstream column’s maximum angular deflection from the wake trajectory established by the leading column. Several candidate functions including linear, quadratic, exponential, cubic, and square-root relationships are determined to describe the dependence of  $C_{s,1}$ on $\Delta\theta_j$. An upper-bounded linear relationship is ultimately selected since it provides a clear physical interpretation while maintaining robust predictive performance~:}
+\begin{equation}\label{eq:shielding}
+C_{s,j} = \max\left[0.4,\; \min\left(1.0,\; 1.0 - \chi \left(1 - \frac{\Delta\theta_j}{\theta_{\mathrm{ref}}}\right)\right)\right],
+\end{equation}
+where $\chi \approx 0.6$ reflects the typical magnitude of the momentum deficit observed in wake-interference studies of flexible canopies \citep{barsu2016drag}, and $\theta_{\mathrm{ref}} = 120^\circ$ corresponds to the initial maximum angular spacing of the three uniformly distributed leaf columns. The bounded formulation ensures that $C_{s,j}$ remains within physically admissible limits ($0.4 \le C_{s,j} \le 1.0$), preventing unphysical drag predictions under extreme alignment conditions. Detailed comparisons of different formulations are presented in \ref{sec:appendix_d}.
+
+\textcolor{blue}{The formulation distinguishes three regimes according to the position of a downstream column relative to the wake generated by the leading column~:}
+\begin{enumerate}
+    \item Complete Separation ($\Delta\theta_j \ge \theta_{\mathrm{ref}}$): \textcolor{blue}{The angular separation is sufficiently large for the downstream column to remain outside the upstream wake. Under this condition, $C_{s,j}$ approaches 1.0, and the drag contribution of the downstream column approaches that of an isolated, unshielded column.}
+    \item Maximum Shielding ($\Delta\theta_j = 0^\circ$): 
+    \textcolor{blue}{The downstream column is fully aligned with the wake trajectory of the leading column and is therefore exposed to the greatest velocity deficit. The shielding coefficient reaches its prescribed minimum value, $C_{s,j} = 0.4$, representing the maximum reduction in drag.}
+    \item Transitional Shielding ($0^\circ < \Delta\theta_j < \theta_{\mathrm{ref}}$): 
+    \textcolor{blue}{The downstream column partially overlaps the upstream wake and experiences an intermediate velocity deficit. Within this range, the bounded linear relationship interpolates between the maximum-shielding and complete-separation limits, providing a first-order approximation of the spatially averaged drag reduction across the wake boundary.}
+\end{enumerate}
+
+
+\section{Experimental Methodology}
+
+\subsection{Towing Tank Facility and Experimental Setup}
+\label{subsec:towing_tank}
+
+\textcolor{blue}{The experiment is conducted in a towing tank designed for large-scale hydrodynamic research on aquatic vegetation. The towing tank measures 5.2~m in length, 1.5~m in width, and 1.2~m in depth. Throughout the experiments, the water depth is maintained at 0.4~m, resulting in an effective cross-sectional area of $0.6~\mathrm{m}^2$. For a 200~mm-high plant, the relative submergence ratio defined as the water depth divided by the canopy height is 2.0. This ratio ensures that the vegetation remains fully submerged under all test conditions and minimized potential effects of free-surface waves on the hydrodynamic measurements. Based on the model geometry, the maximum projected lateral width is approximately 163.6~mm, corresponding to the most extended $60^\circ$ blade configuration. Consequently, even when conservatively estimated based on the maximum projected envelope, the solid blockage ratio of the model is approximately 5.5\%. This value is comparable to the low-blockage levels reported in previous towing-tank studies, where blockage effects are generally considered minor and empirical corrections are not routinely applied \citep{West_Apelt_1982,Hong_Xia_Shi_Xiao_Chen_2014}. The resulting wall-induced blockage effect is expected to be negligible compared with the changes in hydrodynamic force caused by blade stiffness, coverage density, and flow-induced reconfiguration. The towing carriage is driven along guideways by a high-precision servo motor system. To avoid impulsive waves during startup and transient sloshing, the carriage uses a trapezoidal velocity profile with gradual acceleration and deceleration phases; the details of each motion phase and operating protocols are detailed in Section~\ref{subsec:protocol}. During the steady-state measurement window, the carriage travels smoothly with negligible vibration and maintains the prescribed velocity within $\pm 0.01$~m/s throughout the tested range of 0.05$\sim$0.50~m/s.}
+
+\textcolor{blue}{The vegetation models are supported by a custom-designed rigid frame suspended from the towing carriage and positioned along the centerline of the tank. Before data acquisition, the vertical alignment of each stem is verified employing a multi-axis laser alignment system to maintain a nominally orthogonal orientation between the model and the incident flow. The frame is fabricated from heavy-duty structural sections to provide sufficient stiffness and to maintain its natural frequency well above the highest vortex-shedding frequency expected over the tested flow range. This separation of frequencies minimizes dynamic coupling between the mounting system and the wake-induced loading, thereby preventing structural resonance from contaminating the measured force signals.}
+
+\textcolor{blue}{
+To maintain consistent fluid properties across the experimental series, the water temperature is continuously monitored and controlled at $20 \pm 1^\circ\mathrm{C}$. At this temperature, the water density and kinematic viscosity are taken as $998.2~\mathrm{kg/m^3}$ and $1.002 \times 10^{-6}~\mathrm{m^2/s}$ , respectively. A continuous filtration system is operated outside the testing periods to preserve the optical clarity required for image analysis and to limit microbial accumulation. A minimum settling interval of three minutes is imposed between consecutive towing runs. Preliminary verification show that this interval is sufficient for the residual turbulence and free-surface disturbances generated by the preceding run to decay to negligible levels, allowing each test to begin under repeatable, near-quiescent conditions.
+}
+
+\begin{figure*}[h]
+\centering
+\includegraphics[width=0.95\linewidth]{exp.jpg}
+\caption{Schematic diagram of the towing tank experimental apparatus and model configuration: (a) side-view illustration of the experimental setup, featuring the surrogate vegetation model submerged in the tank, the ATI-Gamma six-axis force sensor mounted on the carriage, and the screw motor driving the motion system; (b) top-view definition of the three-column leaf arrangement (columns \textit{I}, \textit{II}, and \textit{III}) with the initial orientation angle $\theta$ measured relative to the oncoming flow direction U and the motion direction indicated by the arrow.}
+\label{fig:conceptual}
+\end{figure*}
+
+\subsection{Parameter Matrix}
+\label{subsec:parameter_matrix}
+
+The experimental parameter matrix shown in Table~\ref{tab:params} is designed to encompass the biologically relevant hydrodynamic conditions observed in natural aquatic vegetation systems (e.g., fully submerged macrophytes or submerged portions of emergent vegetation). Fixed geometric parameters, including a $D_s$ of 0.025~m, a $H_s$ of 0.20~m, and a $L$ of 0.08~m, are selected to represent typical macroscopic plant architectures. To investigate the hydro-elastic response, the flexural rigidity ($EI$) varies across a broad spectrum ($3.2 \times 10^{-6}$ to $1.67 \times 10^{-4}~\mathrm{N\cdot m^2}$), capturing materials ranging from highly compliant to nearly rigid. 
+
+\begin{table}[!htbp]
+\centering
+\caption{Experimental parameter matrix defining the stem-blade geometric configurations and hydrodynamic conditions.}\label{tab:params}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Parameter & Symbol & Values & Units \\
+\midrule
+Stem diameter & $D_s$ & 0.025 & m \\
+Stem height & $H_s$ & 0.20 & m \\
+Blade length & $L$ & 0.08 & m \\
+Blade height & $h$ & 0.01, 0.02 & m \\
+Blade thickness & $t$ & 0.004 & m \\
+Flexural rigidity & $EI$ & \begin{tabular}[c]{@{}c@{}}$3.2\times 10^{-6} \sim$ \\[-0.5ex] $1.67\times 10^{-4}$\end{tabular} & N$\cdot$m$^2$ \\
+Orientation angle & $\theta$ & 60$^\circ$, 120$^\circ$ & degrees \\
+Flow velocity & $U$ & 0.05 - 0.50 & m/s \\
+Coverage density & $\Lambda$ & 25\%, 50\% & - \\
+Reynolds number & $\mathrm{Re}$ & 1250 - 12500 & - \\
+Cauchy number & $\mathrm{Ca}$ & 0.01536 - 400 & - \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To ensure rigorous dynamic scaling, the key dimensionless parameters within the matrix are explicitly defined. The Reynolds number ($\mathrm{Re}$) characterizes the flow regime around the main stem, defined as $\mathrm{Re} = U D_s / \nu$, where $\nu$ is the kinematic viscosity of water, and $D_s$ serves as the characteristic length scale. The Cauchy number ($\mathrm{Ca}$) quantifies the ratio of macroscopic hydrodynamic drag to the flexural restoring force of the blades. Aligning consistently with the theoretical framework established for individual blades ($\mathrm{Ca}_j$ in Eq.~\ref{eq:cauchy}), the system-level Cauchy number here is formulated as $\mathrm{Ca} = \rho C_{d,\mathrm{leaf}}^{\max} h L^3 U^2 / (2EI)$. Serving as the primary similarity criterion governing hydro-elastic reconfiguration, this formulation accurately represents the effective drag-driven deformation mechanism. The vertical coverage density ($\Lambda$) represents the spatial solid fraction of the canopy along the vertical axis, mathematically defined as the ratio of cumulative blade chord heights per column to total stem height ($\Lambda = \sum h / H_s$).
+
+Coupled with variations in flow velocity, coverage density, and initial orientation, this multi-dimensional matrix generates a comprehensive $\mathrm{Ca}$ space that spans over four orders of magnitude ($0.015 \le \mathrm{Ca} \le 400$). This extensive parameter envelope not only characterizes wake dynamics across diverse $\mathrm{Re}$ ($1250 \le \mathrm{Re} \le 12500$) but, more critically, ensures a high-resolution capture of the critical hydro-elastic transition near $\mathrm{Ca} \approx 1$, where blades shift from static bluff bodies to dynamically reconfiguring streamers.
+
+\subsection{Vegetation Model Fabrication and Nomenclature}
+\label{subsec:model_fabrication}
+
+\textcolor{blue}{A series of physical vegetation models was fabricated to span the parameter range defined in Section~\ref{subsec:parameter_matrix}. The central stems were additively manufactured from rigid PLA to maintain a consistent geometry and negligible stem deformation across the experiments. Mounting slots were incorporated into each stem at prescribed angular positions, allowing the initial orientation of the blades to be controlled and reproduced among test configurations. A streamlined nose cone was attached to the lower end of the stem to reduce local flow disturbance and minimize the influence of end effects on the hydrodynamic measurements.}
+
+\textcolor{blue}{To cover several orders of magnitude in flexural rigidity, the blade elements were fabricated from different constituent materials and classified into three groups~:}
+\begin{enumerate}
+    \item Group A: Cut from commercial polyvinyl chloride (PVC) sheets to ensure uniform chord and length dimensions, approximating rigid-body behavior under low velocities.
+    \item Groups B and C: Fabricated via a silicone molding process. Liquid silicone with different mixing ratios was cast into 3D-printed negative molds and cured. This molding procedure ensured that all flexible silicone blades possessed identical three-dimensional geometries to those of the PVC blades, differing solely in their macroscopic stiffness.
+\end{enumerate}
+
+During assembly, all blades were securely anchored into the pre-fabricated stem slots using a water-resistant adhesive. \textcolor{blue}{To ensure that each vegetation configuration could be identified consistently throughout the hydrodynamic analysis, a three-part naming convention was adopted in the form $\mathrm{Stiffness}\_\mathrm{Coverage}\_\mathrm{Orientation}$. The three components were defined as follows~:}
+
+\begin{itemize}
+    \item \textcolor{blue}{Stiffness indicator: R denotes the relatively rigid PVC blades with the highest stiffness (Group A), M denotes the medium-stiffness silicone blades (Group B), and F denotes the flexible soft-silicone blades (Group C).}
+    \item \textcolor{blue}{Coverage indicator: 50 and 25 correspond to vertical coverage densities of $\Lambda = 0.50$ and $0.25$, respectively.}
+    \item \textcolor{blue}{Orientation indicator: 120 and 60 denote initial blade-orientation angles of $\theta = 120^\circ$ and $60^\circ$, respectively.}
+\end{itemize}
+
+\textcolor{blue}{For example, the designation M\_50\_60 identifies a model fitted with medium-stiffness silicone blades from Group B, arranged at a vertical coverage density of 50\% and an initial orientation angle of $60^\circ$.}
+
+\subsection{Instrumentation and Data Acquisition}
+\textcolor{blue}{The experimental system was instrumented to quantify the hydrodynamic loading on the vegetation models and characterize the surrounding flow field, including~:}
+\begin{itemize}
+\item \textcolor{blue}{Drag force measurement: Hydrodynamic forces were measured using a six-axis ATI Gamma load cell with a force resolution of 0.028 N. The load cell was installed between the towing carriage and the model-support frame so that the loads transmitted by the vegetation model were measured directly. Before each test series, the sensor was calibrated using certified weights to verify its response over the measurement range.}
+\item \textcolor{blue}{Blade-deflection monitoring: Flow-induced blade deformation was recorded using high-speed digital imaging at 200 frames per second. Retroreflective markers applied to the blade surfaces provided reference features for digital image correlation, from which time-resolved deflection profiles were extracted.}
+\item \textcolor{blue}{Data acquisition: Sensor signals were recorded using a National Instruments PXIe-1082 system equipped with 24-bit analog-to-digital converters. All sensor channels were sampled simultaneously at 1 kHz, allowing the force measurements to be temporally correlated with the blade-deformation records.}
+\end{itemize}
+
+\subsection{Experimental Protocol and Data Quality Control}
+\label{subsec:protocol}
+
+\textcolor{blue}{A consistent testing protocol was applied to improve measurement repeatability and limit systematic error. Before each series of vegetation-model tests, the load cell was zeroed and its dynamic response was checked under quiescent-water conditions. Baseline drag measurements were then obtained for the bare stem at every towing velocity used in the experiments. These measurements quantified the drag contribution of the stem and provided a velocity-specific reference that was subtracted from the total drag of the complete vegetation model, thereby isolating the hydrodynamic load generated by the blade assembly.}
+
+\textcolor{blue}{
+The towing tank has a total length of 5.2~m. To suppress impulsive starting waves, the carriage kinematics followed a trapezoidal spatial profile. Each test run consisted of three consecutive phases:}
+\textcolor{blue}{
+\begin{itemize}
+    \item Acceleration phase (1.0~m): the carriage gradually accelerated to the target speed, avoiding transient sloshing.
+    \item Steady-state phase (3.0~m): constant-velocity motion for core data acquisition.
+    \item Deceleration phase (1.0~m): smooth braking and safe stop at the end of the tank.
+\end{itemize}
+}
+\textcolor{blue}{
+During the steady-state phase, the models were tested over a comprehensive parameter matrix. Flow velocity ranged from 0.05~m/s to 0.50~m/s in steps of 0.05~m/s. To quantify measurement uncertainty, each combination of parameters was repeated three times independently for every configuration. Throughout the experiments, no direct blade-blade contact, collision, or entanglement was observed, even for the highly flexible Group~C configurations. The neighboring blades remained separated during flow-induced reconfiguration over all tested flow velocities and initial orientations. Therefore, blade contact and collision mechanics were not included in the present model.
+}
+\textcolor{blue}{
+In post-processing, force signals were extracted from the steady-state window of 3.0~m. To remove high-frequency noise from carriage vibrations and ambient fluid fluctuations, a low-pass filter was applied to the raw force time series. This filtering isolates the dominant low-frequency hydrodynamic response, ensuring that the calculated time-averaged drag accurately represents the true dynamic equilibrium state of the vegetation models under the given hydrodynamic conditions.
+}
+
+Through the integration of precise kinematic control, dynamic scaling based on $\mathrm{Ca}$, and rigorous signal filtering, this experimental framework ensures high fidelity and robust reproducibility. These empirical measurements lay a solid foundation for the validation of the theoretical FSI model discussed in the following sections.
+
+\section{Results and Discussion}
+
+\subsection{Blade Dominance in Total Drag}\label{subsec:blade_dominance}
+
+To evaluate the relative contribution of structural components to total hydrodynamic resistance in aquatic vegetation models, we conducted systematic drag measurements on three distinct physical model configurations that share identical stem geometry: (i) a rigid cylinder representing conventional homogeneous approximations, (ii) a realistic 3D-printed plant model with rigid blade elements, and (iii) a simplified physical model consisting of a rigid cylindrical stem coupled with blade strips of varying material properties and geometric parameters. All experiments were performed under fully submerged conditions within the biologically relevant Reynolds number range. Figure~\ref{fig:model} presents the measured drag forces and corresponding drag coefficients across the velocity spectrum ($U = 0.05\sim0.50$~$\mathrm{m/s}$).
+
+The drag coefficient is defined as:
+\begin{equation}\label{eq:cd_definition}
+C_d = \frac{F}{(1/2)\rho U^2 A_{\mathrm{ref}}},
+\end{equation}
+where $F$ denotes the measured drag force, $\rho$ is the fluid density, $U$ is the free-stream velocity, and $A_{\mathrm{ref}}$ represents the projected reference area. The reference area differs between model types based on their physical geometry: for the cylinder model, $A_{\mathrm{ref}} = D_s H_s$ (stem only, constant); for the other two plant-like models, $A_{\mathrm{ref}} = H_s \left[ D_s + 2 L |\sin\theta| \Lambda \right]$ accounts for the stem plus the effective frontal projection of the blade elements at their initial orientation $\theta$. Although the definitions of the reference area differ, the comparison $C_d$ remains physically fair. Each model employs a geometrically appropriate projection area for its own morphology, thus isolating intrinsic resistance characteristics from pure geometric scaling effects.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=1.0\linewidth]{modelnew.jpg}
+\caption{Measured absolute drag force (left axis) and drag coefficient (right axis) for three model configurations: (a) bare cylinder model, (b) realistic plant model, and (c) simplified foliated model with blades. The foliated models generate substantially higher absolute drag due to the blade projection area, yet exhibit a higher bulk $C_d$ curve. The reference lines denote benchmark drag coefficients reported by \citet{MAZA201316}, \citet{Stratigaki01122011} and \citet{Houser2015} for flexible vegetation canopies for comparison.}
+\label{fig:model}
+\end{figure}
+
+Three interconnected findings emerge from the experimental data in Figure~\ref{fig:model}. First, the drag force of the realistic plant model closely follows that of the simplified model throughout the velocity spectrum (left y-axis), with measured forces ranging from $0.05$~N at $U = 0.05$~$\mathrm{m/s}$ to $1.87$~N at $U = 0.50$~$\mathrm{m/s}$. In contrast, the cylinder model exhibits relatively small deviations at low velocities ($U < 0.15$~m/s, $\mathrm{Re} < 3.75 \times 10^3$). However, as the flow enters the typical hydrodynamic regime for coastal vegetation ($U \ge 0.15$~$\mathrm{m/s}$, $\mathrm{Re} \ge 3.75 \times 10^3$), its divergence becomes increasingly pronounced, reaching an absolute deviation of $1.28$~N at $U = 0.50$~$\mathrm{m/s}$. This systematic deviation directly stems from the cylinder model's lack of explicit blade representation.
+
+Second, the blade elements dominate the total resistance, a fundamental reason for the failure of the cylinder model. The blade contribution ratio $\eta_{\mathrm{blade}} = (F_{\mathrm{total}} - F_{\mathrm{stem}})/F_{\mathrm{total}}$, where $F_{\mathrm{stem}}$ was measured using a stem-only configuration, consistently exceeds 64\% in the biologically relevant velocity range considered here ($U \geq 0.2$~$\mathrm{m/s}$), which is comparable in magnitude to the flow conditions reported for flexible vegetation in natural-channels and floodplain environments. This behavior is observed for both plant-like models (Table~\ref{tab:blade_force_ratio}). The cylinder model, by definition lacking blade elements, yields $\eta_{\mathrm{blade}} \equiv 0\%$, denoted as '--' in the table. We emphasize that all tested configurations exhibited negligible structural deformation under the applied flow conditions; the observed drag differences arise from the additional geometric projection area provided by the blades, not from flow-induced reconfiguration. The persistent dominance of the blades ($>64\%$) demonstrates that homogenizing leafy vegetation into a single rigid cylinder neglects the primary resistance generation mechanism, which directly explains the physical origin of the systematic deviation of the cylinder model under the flow conditions examined here.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Blade contribution ratio $\eta_{\mathrm{blade}}$ at selected flow velocities}
+\label{tab:blade_force_ratio}
+\begin{tabular}{c c c c}
+\toprule
+$U$ (m/s) & Realistic Plant (\%) & Simplified Model (\%) & Cylinder Model \\
+\midrule
+0.05 & 94.8 & 91.2 & -- \\
+0.10 & 39.3 & 51.3 & -- \\
+0.15 & 50.3 & 45.0 & -- \\
+0.20 & 77.6 & 76.3 & -- \\
+0.25 & 65.6 & 63.5 & -- \\
+0.30 & 74.0 & 69.5 & -- \\
+0.35 & 79.3 & 77.6 & -- \\
+0.40 & 64.3 & 67.7 & -- \\
+0.45 & 72.6 & 72.1 & -- \\
+0.50 & 69.1 & 69.5 & -- \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.95\linewidth}
+\footnotesize
+\textit{Note:} Blade contribution ratio quantifies the proportion of total drag attributable to blade elements. Values consistently exceed 64\% across biologically relevant velocities ($U \geq 0.2$~m/s), confirming blade dominance. The cylinder model lacks explicit blade representation (denoted '--'). All configurations exhibited negligible deformation; dominance arises from geometric projection effects.
+\end{minipage}
+\end{table}
+
+Third, the Reynolds number dependence of drag coefficients further reveals fundamental differences among model types, particularly compared to the reference data plotted on the right y-axis of Figure~\ref{fig:model}. The cylinder model exhibits a distinct three-stage $C_d$ behavior: in the low-$\mathrm{Re}$ regime ($\mathrm{Re} < 3.75 \times 10^3$), $C_d$ shows strong oscillations due to the low signal-to-noise ratio of the small measured forces; in the intermediate-$\mathrm{Re}$ regime ($3.75 \times 10^3 \leq \mathrm{Re} < 7.5 \times 10^3$), $C_d$ decreases stepwise; in the high-$\mathrm{Re}$ regime ($7.5 \times 10^3 \leq \mathrm{Re} < 1.25 \times 10^4$), $C_d$ converges to $1.13 \pm 0.015$. This convergent value aligns with the classical reference line for sub-critical solid cylinders, validating the fundamental reliability of the present experimental setup. In contrast, both plant-like models show smoother $C_d-\mathrm{Re}$ relationships: in the intermediate-to-high $\mathrm{Re}$ regime, their $C_d$ converges to approximately $2.0$. This result not only systematically exceeds the bare cylinder baseline but also corroborates the vegetation-specific reference $C_d$ values reported in the literature for complex canopy structures. To objectively interpret this phenomenon, it is necessary to examine the physical implications of the different reference areas used. If the stem-only area was used as reference to calculate the drag coefficient for the foliated models, the apparent $C_d$ would be an order of magnitude higher, directly reflecting the massive absolute drag added by the blades. However, even when using the total initial geometric projection to calculate the bulk drag coefficient, the convergence value ($\sim 2.0$) still significantly exceeds that of the bare cylinder ($\sim 1.13$). This experimental fact, supported by the reference data, directly leads to a fundamental conclusion that the complex multi-blade geometric topology not only expands the total frontal area but intrinsically constitutes a higher-resistance shape per unit projected area compared to a solid cylindrical obstacle. The simplified model with explicit blade representation faithfully reproduces this critical drag characteristic of the realistic plant, whereas the cylinder model that lacks blade elements inevitably exhibits systematic deviations across the entire velocity spectrum.
+
+\textcolor{blue}{These findings establish two key principles for modeling vegetation resistance. Firstly, in models with composite shapes, blade components constitute the main resistance generating components, contributing more than two-thirds of the total resistance at most flow rates. Secondly, simplification of morphology must preserve the stem leaf binary structure; Homogenizing it into a single rigid element would erroneously characterize the physical resistance mechanism by ignoring the contribution of the blades. The stem leaf decoupling framework proposed in this article meets both requirements: it preserves clear leaf representations through the superposition principle while ensuring computational tractability. The highly consistent resistance between the simplified model and the real model confirms that the model can well characterize the stress situation of real plants under most flow velocity conditions.}
+
+
+\subsection{Influence of Leaf Parameters}
+\label{subsec:leaf_parameters}
+\textcolor{blue}{The results presented in Section~\ref{subsec:blade_dominance} demonstrate that the blade elements make a dominant contribution to the total vegetation drag. Building on this finding, the present subsection examines how the drag coefficient ($C_d$), responds independently to three blade-level parameters: vertical coverage density ($\Lambda$), initial blade orientation ($\theta$) and flexural rigidity ($EI$). These parameters represent complementary aspects of plant morphology and mechanical behavior. The coverage density describes blade abundance and vertical packing along the stem, while the initial orientation characterizes the spatial arrangement of the whorled blades relative to the incident flow. Flexural rigidity governs the resistance of each blade to bending and therefore its capacity for flow-induced reconfiguration. Examining these parameters separately allows the effects of blade abundance, spatial arrangement, and flexibility on the hydrodynamic response to be distinguished.}
+\textcolor{blue}{We aim to develop a physically grounded abstraction model for leafy aquatic vegetation, along with a compatible mechanical framework and solution methodology.} By analysing the evolution of $C_d$ with $\mathrm{Re}$ across various configurations, this subsection elucidates the influence mechanisms of individual parameters on the curves $C_d-\mathrm{Re}$. To ensure data reliability, all analyses are limited to the biologically relevant range for coastal vegetation ($3750 \leq \mathrm{Re} \leq 12500$).
+
+\subsubsection{Coverage Effect}\label{subsubsec:coverage_effect}
+
+To investigate the influence of blade spatial density along the stem height on hydrodynamic resistance, we compared two flow-facing configurations with varying vertical coverage densities, M\_50\_60 (high coverage, $\Lambda = 0.5$) and M\_25\_60 (low coverage, $\Lambda = 0.25$). Crucially, both configurations utilize the same material with moderate stiffness and possess the exact same total number of blades; the difference in coverage density is achieved solely by altering the vertical spacing of the blades along the stem. Figure~\ref{fig:coverage_cd} illustrates the evolution of the drag coefficient within $3750 \le \mathrm{Re} \le 12500$. As shown in the figure with distinct markers, both configurations exhibit a characteristic stepwise decay in $C_d$ as the flow velocity increases. This decay reflects the hydro-elastic reconfiguration in terms of bending and streamlining of the flexible blades. Specifically, the high-coverage configuration reaches a peak $C_d$ of approximately 2.80 at lower velocities where initial blade deformation is minimal, subsequently decreasing as the reconfiguration intensifies and converges to around 1.20 in the high-$\mathrm{Re}$ regime. In contrast, the low-coverage configuration consistently exhibits systematically higher $C_d$ throughout the spectrum, reaching a peak of approximately 4.38 and eventually converging to around 1.62.
+
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{fugailv_cd_new.jpg}
+\caption{Drag coefficient evolution with $\mathrm{Re}$ for configurations with identical total blade numbers but different vertical coverage. The blue line with markers represents the $C_d$ of the high vertical coverage (M\_50\_60, $\Lambda = 0.5$) while the orange line with markers represents the low vertical coverage (M\_25\_60, $\Lambda = 0.25$). The gray line plots the calculated $C_d^{Ratio}$. The red line plots $C_d^{Ratio} = 1$.}
+\label{fig:coverage_cd}
+\end{figure}
+
+To rigorously quantify the modulating effect of the vertical spatial distribution on the drag characteristics, we calculated the $C_d$ ratio between the two configurations ($C_d^{Ratio} = C_d^{M\_25\_60} / C_d^{M\_50\_60}$), plotted as the gray line in Figure~\ref{fig:coverage_cd}. The empirical data reveals that this deviation in bulk drag coefficient is not static but dynamically coupled with the deformation state of the blades. During the phase of maximum resistance with lower $\mathrm{Re}$ (when the blades remain largely in their initial extended posture), the ratio reaches approximately 1.56 ($=4.38 / 2.80$). As the flow velocity increases and the blades bend downstream into a morphologically stable high-$\mathrm{Re}$ regime, the $C_d$ of the sparse configuration maintains stably a value roughly 1.35 ($=1.62 / 1.20$) times that of the dense configuration.
+
+This persistent and dynamically evolving difference directly reflects the complex hydrodynamic interference induced by the vertical spatial arrangement of the blades. When the vertical spacing is significantly compressed with $\Lambda = 0.5$, the restricted physical space severely hinders the smooth penetration of fluid through the inter-blade gaps. Under this interference, the otherwise independent blade wakes entangle with each other, suppressing the extreme low-pressure zones and leading to a non-linear attenuation in drag generation. 
+
+\textcolor{blue}{Equation~\ref{eq:leaf_drag} assumes that the drag contributions of blades distributed along the vertical direction can be superimposed linearly through the blade count ($N_j$). Although this approximation does not explicitly resolve hydrodynamic interactions between vertically adjacent blades, it was adopted to limit model complexity and avoid introducing additional empirical parameters. As demonstrated by the validation in Section~\ref{subsec:new_drag_model}, the macroscopic drag response is governed primarily by two mechanisms: flow-induced hydro-elastic reconfiguration, resolved through the fluid-structure interaction solver, and wake shielding among blade columns, represented by $C_{s,j}$. By accounting explicitly for these mechanisms, the decoupled framework captures the dominant variation in drag observed under the tested conditions. The validation results therefore suggest that higher-order vertical interactions exert a secondary influence within the present parameter range. Retaining the linear superposition assumption reduces the risk of overfitting while preserving the principal physical processes and improving predictive performance relative to the conventional rigid-cylinder approximation.}
+
+\subsubsection{Position Effect}\label{subsec:position_effect}
+
+Following the coverage analysis, we further examine the role of initial blade spatial arrangement. Two configurations are compared, M\_50\_120 ($\theta = 120^\circ$) and M\_50\_60 ($\theta = 60^\circ$), where $\theta$ denotes the initial azimuthal angle of blade \textit{I} relative to the streamwise flow direction in the top-down view. As illustrated in Figure~\ref{fig:conceptual}, although their spatial azimuthal topologies differ, the two configurations possess identical initial frontal projected areas due to the rotational symmetry of the three-column whorl. Figure~\ref{fig:position_cd} shows the evolution of the drag coefficient within $3750 \le \mathrm{Re} \le 12500$.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{position_cd_new.jpg}
+\caption{Drag coefficient evolution with Reynolds number for different initial orientation configurations. M\_50\_120 represents initial angle of 120$^\circ$, M\_50\_60 represents initial angle of 60$^\circ$.}
+\label{fig:position_cd}
+\end{figure}
+
+The M\_50\_60 configuration ($\theta = 60^\circ$) exhibits a relatively high initial value of $C_d$ (approximately 2.8) in the low $\mathrm{Re}$ regime ($\mathrm{Re} < 5000$), which gradually decreases as $\mathrm{Re}$ increases, stabilizing around $C_d \approx 1.2$ when $\mathrm{Re} > 10000$. This monotonic decay reflects the continuous reconfiguration process of blades \textit{I} and \textit{III}. Initially, these blades have a large effective projected area due to their substantial angle with the flow; as velocity increases, blades \textit{I} and \textit{III} progressively bend downstream, reducing the effective projected area, and thus the
+drag coefficient.
+
+In contrast, the M\_50\_120 configuration ($\theta=120^\circ$) exhibits significant non-monotonic oscillatory behavior in $C_d$. At low Reynolds numbers ($\mathrm{Re}<5000$), $C_d$ remains approximately 1.4; when $\mathrm{Re}=4375$, $C_d$ increases to a peak of approximately 1.60; subsequently, it decreases with an increase in Reynolds number. This oscillatory characteristic stems from the multi-stage deformation mechanism of the blades. \textcolor{blue}{Initially, the local tangent angle of blade \textit{III} relative to the oncoming flow, denoted $\varphi$ (to be distinguished from the fixed initial orientation angle $\theta$ defined in Figure~\ref{fig:modelleaf}), is small (nearly parallel to the flow, yielding a small effective projected area); as velocity increases, blade \textit{III} gradually bends, causing $\varphi$ to approach $90^\circ$ (locally perpendicular to the flow, increasing the effective projected area), and thus increasing the drag coefficient; when velocity further increases ($\mathrm{Re}>7500$, corresponding to $U>0.3$~m/s), $\varphi$ exceeds $90^\circ$ relative to the oncoming flow, at which point blade \textit{III} begins to bend downstream, causing the effective projected area to decrease and $C_d$ to drop, ultimately reaching a minimum value of 1.06 at $\mathrm{Re}=12500$.} As blade \textit{III} deforms, its shielding effect on blade \textit{I} becomes increasingly pronounced, further influencing the overall
+resistance characteristics.
+
+Despite the identical initial projected areas for both configurations, their $C_d-\mathrm{Re}$ curves exhibit significant differences, demonstrating that initial blade orientation nonlinearly modulates resistance characteristics through its influence on deformation pathways. In particular, the deformation process of blade \textit{III} plays a critical role in overall resistance, as its angle variation directly determines the system's transition from the \textcolor{blue}{low-resistance state ($\varphi \approx 0^\circ$) to the high-resistance state ($\varphi \approx 90^\circ$) and back to the low-resistance state ($\varphi > 90^\circ$)} (as shown in Figure~\ref{fig:Rguijiao_20}).
+
+In summary, the initial spatial arrangement of the blades significantly influences the $C_d-\mathrm{Re}$ curves through the coupling of deformation pathways and shielding effects. Even under identical initial projected areas, different blade orientations yield distinctly different evolutionary trends (monotonic decay versus non-monotonic oscillation), highlighting the sensitivity of hydrodynamic response to geometric configuration. This sensitivity to initial configuration further demonstrates that conventional single-cylinder models do not capture the complex influence of the spatial arrangement of the blade on resistance characteristics. Such models ignore the detailed geometric arrangement of the blades and cannot represent the nonlinear response during blade deformation, resulting in systematic prediction errors when estimating vegetation resistance.
+
+\subsubsection{Stiffness Effect}
+\label{subsubsec:stiffness_effect}
+
+Following the geometric parameter analyses, we further examine the influence of blade mechanical properties. Three configurations are compared: Group A with high stiffness R\_50\_60, Group B with moderate stiffness M\_50\_60, and Group C with low stiffness F\_50\_60. These configurations share identical coverage density ($\Lambda = 0.5$) and initial orientation ($\theta = 60^\circ$), with only the stiffness of the blade varying. The selection of a high coverage density ($\Lambda = 0.5$) follows the analysis in Section~\ref{subsubsec:coverage_effect}. At this coverage level, the drag coefficients are generally elevated, making the differences of $C_d$ among stiffness groups more pronounced and facilitating the isolation of stiffness effects. The choice of initial orientation $60^\circ$ is based on the findings of Section~\ref{subsec:position_effect}. This orientation yields more monotonic force variations and effectively avoids interference from blade-blade shielding effects (quantitative analysis of shielding effects will be presented in Sections~\ref{subsubsec:shielding_validation} and \ref{subsec:deformation_angles}). Figure~\ref{fig:stiffness_cd} shows the evolution of the drag coefficient within $3750 \le \mathrm{Re} \le 12500$.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{stiffness_cd_new.jpg}
+\caption{Drag coefficient evolution with Reynolds number for different stiffness configurations. R\_50\_60 represents high-stiffness blades (Group A), M\_50\_60 represents moderately stiff blades (Group B), and F\_50\_60 represents low-stiffness blades (Group C). All configurations employ identical coverage density ($\Lambda = 0.5$) and initial orientation ($\theta = 60^\circ$) to isolate the independent influence of stiffness.}
+\label{fig:stiffness_cd}
+\end{figure}
+
+The high-stiffness blade group with $0.1536 < \mathrm{Ca} < 15.36$ (Group A) exhibits a non-monotonic trend: starting at $C_d \approx 1.7$ at $\mathrm{Re} = 3750$, peaking at $C_d \approx 2.1$ near $\mathrm{Re} = 6250$, and subsequently stabilizing around $C_d \approx 2.0$ with minor oscillations. This behavior originates from the limited deformation of rigid blades under flow, resulting in relatively small variations in effective projected area; the $C_d$ peak corresponds to the critical state in which the blade orientation is pushed toward perpendicularity to the flow. Detailed angle evolution data will be presented in Section~\ref{subsec:deformation_angles}.
+
+The moderately stiff blade group with $0.5408 < \mathrm{Ca} < 54.08$ (Group B) shows a distinct stepwise decreasing trend: decreasing from $C_d \approx 2.8$ at $\mathrm{Re} = 3750$ to $C_d \approx 1.2$ at $\mathrm{Re} = 12500$. The rate of decrease significantly slows at $\mathrm{Re} \approx 6250$, directly corresponding to the deceleration in the blade angle variation rate. Moderately stiff blades undergo intermediate deformation in flow; as velocity increases, the blades progressively bend downstream, reducing the effective projected area and drag coefficient, with convergence to a stable value occurring near $\mathrm{Re} = 11875$.
+
+The low-stiffness blade group with $4 < \mathrm{Ca} < 400$ (Group C) also exhibits a stepwise decrease, but with a significantly faster decay rate and a smaller convergent value: rapidly decreasing from $C_d \approx 2.7$ at $\mathrm{Re} = 3750$, decelerating markedly near $\mathrm{Re} \approx 7500$, and eventually stabilizing around $C_d \approx 0.85$. Highly flexible blades are extremely sensitive to flow variations and rapidly undergo large-angle reconfiguration to streamline and minimize resistance early in the velocity spectrum.
+
+Comparison of the three configurations reveals a dual modulation mechanism of stiffness in resistance evolution: (i) the higher stiffness shifts the critical Reynolds number for extrema $C_d$ to larger values (Group A exhibits a peak near $\mathrm{Re} = 6250$, while Groups B and C start near their maximums and immediately decay); (ii) the lower stiffness reduces the critical Reynolds number required for $C_d$ convergence to a stable state (Group C stabilizes near $\mathrm{Re} \approx 7500$, while Group B requires $\mathrm{Re} \approx 11875$). This difference  arises from stiffness-mediated control of flow-induced deformation extent: high-stiffness blades maintain larger effective projected areas for longer durations, whereas low-stiffness blades rapidly shed resistance through prompt reconfiguration. 
+
+This subsection systematically investigated the independent influences of three key parameters, coverage density, initial spatial arrangement, and stiffness, on the drag coefficient of individual vegetation models. Experimental results demonstrate that: (i) the coverage density primarily modulates the magnitude scale of $C_d$, exhibiting a nonlinear relationship with the drag coefficient, revealing complex fluid dynamic interactions among blades; (ii) the initial spatial arrangement governs the evolutionary morphology of $C_d-\mathrm{Re}$ curves through deformation pathways, producing distinctly different trends even under identical initial projected areas; (iii) stiffness controls the extent of flow-induced deformation, thus affecting the critical Reynolds number for the extrema $C_d$ and convergence characteristics. The independent roles of these three parameters collectively confirm that conventional cylinder models, which neglect fine-scale blade structures and their dynamic responses, cannot accurately represent the resistance characteristics of leafy vegetation. The stem-blade decoupled framework proposed in this study, by explicitly parameterizing blade geometry and mechanical properties, provides a physically more rigorous alternative for vegetation drag modeling.
+
+
+\subsection{New Drag Model Validation}
+\label{subsec:new_drag_model}
+
+\begin{table*}[!htbp]
+\centering
+\small
+\caption{Model performance comparison: Present model with shielding coefficient $C_s$ versus Luhar model across leaf orientations}
+\label{tab:model_comparison}
+\begin{tabular}{@{}l c c c c c c c c@{}}
+\toprule
+\textbf{Config.} & \textbf{NSE w/ $C_s$} & \textbf{NSE Luhar} & \textbf{NSE w/ (\%)} & \textbf{NSE w/o (\%)} & \textbf{KGE w/ $C_s$} & \textbf{KGE Luhar} & \textbf{KGE w/ (\%)} & \textbf{KGE w/o (\%)} \\
+\midrule
+\multicolumn{9}{@{}l@{}}{Group A} \\
+\midrule
+R\_50\_60  & \textbf{0.97} & 0.76 & 88.1 & 88.1 & \textbf{0.95} & 0.57 & 87.6 & 87.6 \\
+R\_50\_120 & \textbf{0.98} & 0.94 & 70.3 & 60.1 & \textbf{0.93} & 0.77 & 71.2 & 56.7 \\
+R\_25\_60  & \textbf{0.95} & 0.74 & 80.2 & 80.2 & \textbf{0.84} & 0.55 & 63.6 & 63.6 \\
+R\_25\_120 & \textbf{0.98} & 0.94 & 61.8 & 66.8 & \textbf{0.92} & 0.78 & 64.6 & 73.7 \\
+\midrule
+\multicolumn{9}{@{}l@{}}{Group B} \\
+\midrule
+M\_50\_60  & \textbf{0.97} & 0.81 & 84.2 & 84.2 & \textbf{0.89} & 0.70 & 63.8 & 63.8 \\
+M\_50\_120 & \textbf{0.97} & 0.97 & 13.5 & $-50.1$ & \textbf{0.95} & 0.86 & 62.8 & 16.6 \\
+M\_25\_60  & \textbf{0.98} & 0.91 & 79.6 & 79.6 & \textbf{0.92} & 0.84 & 49.3 & 49.3 \\
+M\_25\_120 & \textbf{0.93} & 0.91 & 21.0 & $-25.0$ & \textbf{0.87} & 0.84 & 21.4 & $-25.5$ \\
+\midrule
+\multicolumn{9}{@{}l@{}}{Group C} \\
+\midrule
+F\_50\_60  & \textbf{0.86} & 0.81 & 25.9 & 26.3 & \textbf{0.81} & 0.77 & 16.2 & 16.2 \\
+F\_50\_120 & \textbf{0.95} & 0.91 & 45.0 & 29.9 & \textbf{0.87} & 0.76 & 47.0 & 26.2 \\
+F\_25\_60  & \textbf{0.98} & 0.97 & 22.1 & 22.1 & \textbf{0.95} & 0.93 & 34.4 & 34.4 \\
+F\_25\_120 & \textbf{0.87} & 0.78 & 37.8 & 18.7 & \textbf{0.70} & 0.61 & 23.6 & 11.6 \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.9\textwidth}
+\small
+\textit{Note:} 'w/ $C_s$' present model with shielding coefficient; 'Luhar' Luhar \& Nepf (2011) model. 'w/' relative improvement with shielding; 'w/o' relative improvement without shielding ($C_s \equiv 1$). Negative values indicate neglecting shielding coefficient degrades prediction for specific configurations (e.g., M\_50\_120: NSE w/o = $-50.1\%$). Configurations ordered with $60^\circ$ cases preceding $120^\circ$ cases within each subgroup.
+\end{minipage}
+\end{table*}
+
+To systematically evaluate the effectiveness of the stem-leaf decoupled framework in predicting drag forces across various vegetation configurations, this subsection compares the present model with that of \citet{LUHAR20112003}. For foliated vegetation with composite morphology, we adapted the Luhar model as follows: total drag comprises stem drag and leaf drag components,
+\begin{equation}\label{eq:luhar_total}
+F_{\mathrm{Luhar}} = F_{\mathrm{stem}} + F_{\mathrm{leaf,Luhar}},
+\end{equation}
+where stem drag employs the identical formulation as in the present model (Eq.~\ref{eq:stem_drag}), while leaf drag incorporates a Cauchy number correction to approximate reconfiguration effects:
+\begin{equation}\label{eq:luhar_leaf_total}
+F_{\mathrm{leaf,Luhar}} = \sum_{j=1}^{N} F_{\mathrm{leaf,rigid},j} \cdot \mathrm{Ca}^{-1/3},
+\end{equation}
+with
+\begin{equation}\label{eq:luhar_leaf_rigid}
+F_{\mathrm{leaf,rigid},j} = \frac{1}{2} \rho C_{d,\mathrm{leaf}}^{\max} A_{\mathrm{proj,leaf},j} U^2.
+\end{equation}
+The correction term $\mathrm{Ca}^{-1/3}$ aims to approximate the flow-induced effects of flexible leaves. However, its physical basis originates from scaling laws for homogeneous flexible cantilevers \citep{LUHAR20112003}, which differ from the rigid stem-flexible leaf composite configuration investigated in this study.
+
+The performance of the model is quantified using the Nash-Sutcliffe efficiency (NSE) and Kling-Gupta efficiency (KGE). NSE is defined as:
+\begin{equation}\label{eq:nse}
+\mathrm{NSE} = 1 - \frac{\sum_{i=1}^{n} (F_{\mathrm{obs},i} - F_{\mathrm{sim},i})^2}{\sum_{i=1}^{n} (F_{\mathrm{obs},i} - \bar{F}_{\mathrm{obs}})^2},
+\end{equation}
+where $F_{\mathrm{obs}}$ and $F_{\mathrm{sim}}$ denote observed and simulated values, respectively, and $\bar{F}_{\mathrm{obs}}$ is the observed mean. NSE ranges from $(-\infty, 1]$, with values approaching 1 indicating superior variance explanation capability. KGE further decomposes model performance into three independent components: correlation ($r$), bias ratio ($\beta$) and variability ratio ($\gamma$):
+\begin{equation}\label{eq:kge}
+\mathrm{KGE} = 1 - \sqrt{(r-1)^2 + (\beta-1)^2 + (\gamma-1)^2},
+\end{equation}
+with
+\begin{equation}\label{eq:kge_components}
+\beta = \frac{\bar{F}_{\mathrm{sim}}}{\bar{F}_{\mathrm{obs}}}, \quad \gamma = \frac{\sigma_{\mathrm{sim}}/\bar{F}_{\mathrm{sim}}}{\sigma_{\mathrm{obs}}/\bar{F}_{\mathrm{obs}}}.
+\end{equation}
+NSE and KGE are selected as evaluation metrics due to their widespread acceptance in hydrodynamics. NSE emphasizes overall goodness-of-fit, while KGE additionally assesses systematic bias and variability matching, providing complementary perspectives on model performance across different flow regimes. The relative improvement percentage is defined as:
+\begin{equation}
+\Delta M = \frac{M_{\mathrm{present}} - M_{\mathrm{Luhar}}}{1 - M_{\mathrm{Luhar}}} \times 100\%, \quad M \in \{\mathrm{NSE}, \mathrm{KGE}\}
+\label{eq:relative_improvement}
+\end{equation}
+This metric quantifies the relative reduction in residual variance, with positive values indicating performance enhancement.
+
+As shown in Table~\ref{tab:model_comparison}, the present model demonstrates significant advantages across all 12 tested configurations. For Group A, NSE values of the present model range from 0.95 to 0.98, yielding relative improvements of 61.8\%$\sim$88.1\% over the Luhar model; KGE values range from 0.84 to 0.95, with relative improvements of 63.6\%$\sim$87.6\%. Groups B and C exhibit consistent trends, with 11 out of 12 configurations showing positive improvements and average relative improvements of +41.1\% (NSE) and +39.8\% (KGE). For $\theta = 60^\circ$ configurations (e.g., R\_50\_60, M\_50\_60), the performance gap between models is most pronounced (NSE improvement $>80\%$), as weak leaf-leaf shielding in these geometries isolates the difference in leaf drag representation.
+
+Figures~\ref{fig:groupA_force}$\sim$\ref{fig:groupC_force} present the drag force-velocity relationships for the three stiffness groups, comparing experimental measurements with model predictions. For Group A with $10^{-1} < \mathrm{Ca} < 10^{2}$, Figures~\ref{fig:groupA_force}(a$\sim$d) correspond to the configurations R\_50\_60, R\_50\_120, R\_25\_60 and R\_25\_120, respectively. Experimental measurements (blue) and predictions from the present model (purple) exhibit excellent agreement throughout the entire velocity range ($U = 0.05\sim0.50$~m/s), whereas the Luhar model (yellow) shows systematic deviations at intermediate-to-high velocities ($U > 0.30$~m/s). This discrepancy arises because the Luhar model employs a single scaling correction ($\mathrm{Ca}^{-1/3}$) that cannot accurately capture the geometric modulation of drag by leaf configuration. In contrast, the present model achieves high-fidelity predictions across the full velocity spectrum through explicit representation of leaf equilibrium configurations and shielding effects.
+
+\begin{figure*}[h]
+\centering
+\includegraphics[width=1.0\linewidth]{PVC-F-new.jpg}
+\caption{\textcolor{blue}{Group A drag-force predictions for different coverage densities and initial blade orientations: (a) R\_50\_60, (b) R\_50\_120, (c) R\_25\_60, and (d) R\_25\_120. Each main panel compares the experimental measurements with the rigid, Luhar, and present model predictions over the complete tested velocity range. Experimental measurements are represented by blue circular markers, the rigid model by a red dashed line, the Luhar model by a yellow dash-dotted line, and the present model by a purple solid line. The gray-shaded rectangle identifies the portion of the main panel enlarged in the inset. The inset provides a closer view of the selected intermediate-to-high velocity range, allowing differences among the experimental data and the three model predictions to be distinguished more clearly.}}
+\label{fig:groupA_force}
+\end{figure*}
+
+\begin{figure*}[h]
+\centering
+\includegraphics[width=1.0\linewidth]{Rguijiao-F-new.jpg}
+\caption{\textcolor{blue}{Group B drag-force predictions for different coverage densities and initial blade orientations: (a) M\_50\_60, (b) M\_50\_120, (c) M\_25\_60, and (d) M\_25\_120. Each main panel compares the experimental measurements with the rigid, Luhar, and present model predictions over the complete tested velocity range. Experimental measurements are represented by blue circular markers, the rigid model by a red dashed line, the Luhar model by a yellow dash-dotted line, and the present model by a purple solid line. The gray-shaded rectangle identifies the portion of the main panel enlarged in the inset. The inset provides a closer view of the selected intermediate-to-high velocity range, allowing differences among the experimental data and the three model predictions to be distinguished more clearly.}}
+\label{fig:groupB_force}
+\end{figure*}
+
+\begin{figure*}[h]
+\centering
+\includegraphics[width=1.0\linewidth]{guijiao-F-new.jpg}
+\caption{\textcolor{blue}{Group C drag-force predictions for different coverage densities and initial blade orientations: (a) F\_50\_60, (b) F\_50\_120, (c) F\_25\_60, and (d) F\_25\_120. Each main panel compares the experimental measurements with the rigid, Luhar, and present model predictions over the complete tested velocity range. Experimental measurements are represented by blue circular markers, the rigid model by a red dashed line, the Luhar model by a yellow dash-dotted line, and the present model by a purple solid line. The gray-shaded rectangle identifies the portion of the main panel enlarged in the inset. The inset provides a closer view of the selected intermediate-to-high velocity range, allowing differences among the experimental data and the three model predictions to be distinguished more clearly.}}
+\label{fig:groupC_force}
+\end{figure*}
+
+The incorporation of shielding effects further enhances predictive capability for specific configurations. In $\theta = 120^\circ$ configurations (e.g., R\_50\_120, R\_25\_120), the spatial arrangement between leaf \textit{I} and leaf \textit{III} induces significant wake shielding, and introducing the shielding coefficient $C_s$ provides additional accuracy gains of 6.7\%$\sim$10.5\% (comparison between 'NSE w/' and 'NSE w/o' columns in Table~\ref{tab:model_comparison}). However, the influence of shielding exhibits strong geometric dependence. In $\theta = 60^\circ$ configurations where leaf separation angles are large, shielding effects become negligible, rendering predictions with or without shielding nearly identical (e.g., NSE w/ = NSE w/o = 88.1\% for R\_50\_60).
+
+In summary, the stem-leaf decoupled model proposed in this study achieves high-accuracy drag prediction across a wide Reynolds number range ($3.75 \times 10^3 \le \mathrm{Re} \le 1.25 \times 10^4$) through explicit representation of leaf geometry and shielding effects. Its performance advantage stems from physical completeness: the homogenization assumption inherent to the Luhar model cannot distinguish heterogeneous stiffness distributions between stem and leaves, whereas the proposed framework, through the superposition principle (Eq.~\ref{eq:total_drag}) coupled with the shielding coefficient (Eq.~\ref{eq:shielding}), accurately characterizes the leaf-dominated resistance generation mechanism. Sections~\ref{subsubsec:comprehensive_analysis} $\sim$ \ref{subsubsec:shielding_validation} will provide detailed mechanistic analyses of the characteristics of $F-U$ curve, parameter sensitivity, and geometric regulation of shielding effects.
+
+\subsubsection{Comprehensive Drag Force Analysis}\label{subsubsec:comprehensive_analysis}
+
+Figures~\ref{fig:groupA_force} to \ref{fig:groupC_force} present a comprehensive comparison of experimental measurements and model predictions across high (Group A, $10^{-1} < \mathrm{Ca} < 10^{2}$), medium (Group B, $10^{-1} < \mathrm{Ca} < 10^{2}$), and high flexibility (Group C, $10^{1} < \mathrm{Ca} < 10^{3}$) configurations. In all corresponding figures, blue points represent experimental measurements ($F_{\mathrm{exp}}$), red curves denote rigid model predictions ($F_{\mathrm{rigid}} = F_{\mathrm{stem}} + F_{\mathrm{leaves}}^{\mathrm{rigid}}$), yellow curves correspond to the Luhar model predictions ($F_{\mathrm{Luhar}}$), and purple curves show predictions from the proposed model ($F_{\mathrm{total}}$). The four subfigures consistently map to: (a) 50\% coverage at $60^\circ$, (b) 50\% coverage at $120^\circ$, (c) 25\% coverage at $60^\circ$, and (d) 25\% coverage at $120^\circ$. 
+
+% 插入表格
+\begin{table}[htbp]
+\centering
+\caption{Summary of experimental drag force ranges across varying stiffness, initial orientations, and coverage densities.}
+\label{tab:drag_force_ranges}
+\begin{tabular}{llcc}
+\toprule
+\textbf{Group} & \textbf{$\theta$} & \textbf{$\Lambda$} & \textbf{$F_{\mathrm{exp}}$ Range (N)} \\
+\midrule
+\multirow{4}{*}{Group A} & \multirow{2}{*}{$60^\circ$}  & 50\% (R\_50\_60)  & 0.017 $\sim$ 4.03 \\
+                                &                              & 25\% (R\_25\_60)  & 0.100 $\sim$ 2.59 \\ \cmidrule{2-4}
+                                & \multirow{2}{*}{$120^\circ$} & 50\% (R\_50\_120) & 0.070 $\sim$ 3.08 \\
+                                &                              & 25\% (R\_25\_120) & 0.004 $\sim$ 2.08 \\
+\midrule
+\multirow{4}{*}{Group B} & \multirow{2}{*}{$60^\circ$}  & 50\% (M\_50\_60)  & 0.030 $\sim$ 2.28 \\
+                                  &                              & 25\% (M\_25\_60)  & 0.070 $\sim$ 1.52 \\ \cmidrule{2-4}
+                                  & \multirow{2}{*}{$120^\circ$} & 50\% (M\_50\_120) & 0.070 $\sim$ 2.11 \\
+                                  &                              & 25\% (M\_25\_120) & 0.030 $\sim$ 1.16 \\
+\midrule
+\multirow{4}{*}{Group C}    & \multirow{2}{*}{$60^\circ$}  & 50\% (F\_50\_60)  & 0.080 $\sim$ 1.65 \\
+                                  &                              & 25\% (F\_25\_60)  & 0.020 $\sim$ 1.12 \\ \cmidrule{2-4}
+                                  & \multirow{2}{*}{$120^\circ$} & 50\% (F\_50\_120) & 0.040 $\sim$ 1.14 \\
+                                  &                              & 25\% (F\_25\_120) & 0.060 $\sim$ 0.92 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+When comparing configurations with different coverage densities under identical initial orientations (e.g., subfigures (a) versus (c) and (b) versus (d) across all groups), the experimental drag trends remain qualitatively consistent. The primary effect of reducing coverage from 50\% to 25\% is the attenuation of drag amplitude, the quantitative ranges of which are summarized in Table~\ref{tab:drag_force_ranges}. Across all configurations, the rigid model (red) systematically overestimates experimental drag throughout the velocity range due to its neglect of flow-induced leaf reconfiguration. 
+
+In contrast, comparing configurations with different initial orientations under identical coverage densities (subfigures (a) versus (b) and (c) versus (d)) reveals complex physical behaviors that challenge traditional theoretical frameworks. For Group A, particularly in the $120^\circ$ orientation configurations (Figure~\ref{fig:groupA_force}(b) and \ref{fig:groupA_force}(d)), a distinct non-quadratic power-law relationship between drag and velocity emerges. Most prominently at $\mathrm{Re} = 8125$ ($U = 0.325$~m/s), the drag growth rate substantially decelerates. The Luhar model experiences a sharp decline in predictive performance beyond this threshold, as its single scaling correction ($\mathrm{Ca}^{-1/3}$) cannot capture this nonlinear evolution. This behavior originates from the two-stage deformation process of leaf \textit{III} coupled with wake shielding: leaf \textit{III} initially rotates toward perpendicularity, causing rapid drag increase, then bends beyond $90^\circ$ at higher velocities, generating shielding that attenuates drag growth. The proposed explicit solution captures these mechanisms perfectly, achieving NSE values of 0.95$\sim$0.98 (representing improvements of 61.8\%$\sim$88.1\% over the Luhar model) and KGE values of 0.84$\sim$0.95 (improving by 63.6\%$\sim$87.6\%).
+
+For Group B, comparing the $60^\circ$ and $120^\circ$ orientations highlights structural limitations in existing homogenization approaches. In the $60^\circ$ orientation configurations (Figure~\ref{fig:groupB_force}(a) and \ref{fig:groupB_force}(c)), the Luhar model shows significant underestimation. This stems from its theoretical derivation based on the assumption that leaves initially orient perpendicular to the flow ($\theta = 90^\circ$), failing to accurately represent the multi-stage deformation starting from $60^\circ$. Furthermore, configurations M\_50\_60 and M\_50\_120 are horizontally symmetric, possessing identical $\mathrm{Ca}$ at equivalent velocities. The Luhar model's homogenization yields nearly identical predictions for these symmetric pairs, completely missing the physical disparities driven by initial angles. Conversely, the proposed model accurately differentiates these orientation-driven dynamics (detailed in \ref{sec:appendix_b}), delivering NSE of 0.97$\sim$0.98 (improving by 79.6\%$\sim$84.2\%) and KGE of 0.89$\sim$0.92 (improving by 49.3\%$\sim$63.8\%) for $60^\circ$ setups, while maintaining superior accuracy for $120^\circ$ setups (NSE improving by 13.5\%$\sim$21.0\%, KGE by 21.4\%$\sim$62.8\%).
+
+For the highly flexible Group C, the resistance evolution exhibits a smoother power-law relationship compared to Groups A and B, approximately following $F \propto U^{4/3}$ and showing qualitative agreement with \citet{LUHAR20112003}. However, systematic quantitative deviations persist in the Luhar model, which consistently underestimates experimental resistance for $60^\circ$ setups and significantly overestimates it for $120^\circ$ setups in the intermediate-to-high velocity range ($U > 0.30$~m/s). Under extreme flexibility conditions, leaves rapidly reach stable configurations with minor variations in effective projected area. The proposed framework maintains robust numerical stability in these high-$\mathrm{Ca}$ regions, accurately resolving large-deformation equilibrium states without relying on small-deformation assumptions (detailed in \ref{app:numerical_method}). Consequently, it achieves NSE values of 0.86$\sim$0.98 for $60^\circ$ setups (improving by 22.1\%$\sim$25.9\%) and 0.87$\sim$0.95 for $120^\circ$ setups (improving by 37.8\%$\sim$45.0\%), proving its reliability as a comprehensive drag assessment tool across diverse parameter spaces.
+
+\subsubsection{Shielding Coefficient Validation}
+\label{subsubsec:shielding_validation}
+
+The impact of incorporating the shielding effect on model prediction accuracy exhibits pronounced geometric dependence. As shown in Table~\ref{tab:model_comparison}, for configurations with initial blade orientation of $60^\circ$ (e.g., R\_50\_60 and M\_50\_60), the relative improvements with shielding (NSE w/) and without shielding (NSE w/o) are nearly identical (e.g., R\_50\_60: 88.1\% vs. 88.1\%), indicating that blade-blade angular separation is sufficiently large ($\Delta\theta > 60^\circ$) in these configurations, rendering wake interference negligible. In contrast, for initial orientation $120^\circ$ configurations (e.g., R\_50\_120 and R\_25\_120), the shielding effect significantly enhances the prediction accuracy: the NSE relative improvement for R\_50\_120 increasing from 60.1\% (without shielding) to 70.3\% (with shielding), and the KGE relative improvement increasing from 56.7\% to 71.2\%. This enhancement originates from wake shielding between leaf \textit{I} and leaf \textit{III}. When $\Delta\theta \le 60^\circ$, downstream blades reside within the wake shadow zone of upstream blades, experiencing reduced effective inflow velocity and consequently attenuated drag.
+
+For medium-flexibility configurations M\_50\_120 and M\_25\_120, the relative improvements without shielding become negative (NSE w/o = $-50.1\%$ and $-25.0\%$), indicating that neglecting the shielding effect actually degrades the model performance below that of the Luhar model. This phenomenon confirms that for specific geometric configurations, the shielding effect is not merely an auxiliary mechanism for accuracy enhancement but a necessary component of physical modeling. Forcing $C_s \equiv 1$ leads to a systematic overestimation of drag on downstream blades.
+
+The physical reliability of the shielding coefficient depends on the accurate prediction of the blade deformation angles. As will be validated in Section~\ref{subsec:deformation_angles} (Table~\ref{tab:model_angle}), the proposed numerical solver demonstrates excellent agreement with the measured equilibrium configurations in all flow velocities and stiffness groups (overall angular deviations $<8^\circ$). This robust angular prediction accuracy provides a reliable geometric input for the calculation of the shielding coefficient, ensuring the physical self-consistency of the shielding effect.
+
+To identify the optimal functional form for the shielding coefficient, we systematically evaluated multiple formulations that include linear, quadratic, exponential, and square root. Balancing physical interpretability with predictive robustness, we ultimately selected the bounded linear form. Detailed performance comparisons of different functional forms are presented in \ref{sec:appendix_d}.
+
+In summary, incorporation of the shielding coefficient $C_s$ significantly improves the accuracy of the model prediction and its effectiveness rooted in the physically accurate prediction of the angles of the blade deformation. The geometric dependence of shielding effects further confirms that vegetation drag modeling must explicitly account for detailed blade spatial arrangements; homogenization assumptions inevitably introduce systematic errors.
+
+\subsection{Kinematic Validation of Leaf Reconfiguration}
+\label{subsec:deformation_angles}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.9\linewidth]{bianxing.png}
+\caption{Leaf deformation patterns at $U = 0.2$~m/s for the $\theta=60^\circ$ configuration. (a) Schematic of angle definitions: tracking markers $\theta_1$ and $\theta_2$ characterize leaf \textit{I}; (b$\sim$d) sequentially present the flow-induced responses for Groups A$\sim$C.}
+\label{fig:deformation_02}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.9\linewidth]{bianxing2.png}
+\caption{Leaf deformation patterns at $U = 0.3$~m/s for the $\theta=120^\circ$ configuration. Layout follows Figure~\ref{fig:deformation_02}, defining tracking markers $\theta_3$ and $\theta_4$ for leaf \textit{III}, and $\theta_5$ and $\theta_6$ for leaf \textit{I}, illustrating the spatial evolution of wake shielding at elevated velocities.}
+\label{fig:deformation_03}
+\end{figure*}
+
+\textcolor{blue}{To assess the geometric fidelity of the stem–leaf decoupling framework, this subsection systematically compares model-predicted equilibrium configurations of the leaves with measurements obtained via high-speed imaging. Figures~\ref{fig:deformation_02} and \ref{fig:deformation_03} display snapshots of the deformation process at flow velocities of $0.2$~m/s (initial orientation of $60^\circ$) and $0.3$~m/s (initial orientation of $120^\circ$), respectively. To track spatial orientation, multiple observation markers ($\theta_i$) were established along the span of the leaves. Figure~\ref{fig:deformation_02}(a) defines the observation angles ($\theta_1$) and ($\theta_2$) for Leaf \textit{I} in the ($60^\circ$) configuration. Similarly, Figure~\ref{fig:deformation_03}(a) defines ($\theta_3$) and ($\theta_4$) for \textit{III}, as well as ($\theta_5$) and ($\theta_6$) for \textit{I}, in the ($120^\circ$) configuration. Table~\ref{tab:model_angle} provides quantitative comparisons between the predicted angles $\theta_{i,\mathrm{ref}}$ and the experimentally measured angles $\theta_i$ across various flow velocities, materials, and orientation configurations.}
+
+\textcolor{blue}{Experimental results demonstrate that the proposed numerical solver exhibits reliable convergence and accurate predictions over a wide range of $\mathrm{Ca}$. To clarify the underlying physical mechanisms, the behavior of each stiffness group is discussed separately.}
+
+
+\begin{table*}[!t]
+\centering
+\small
+\caption{Comparison of experimentally measured ($\theta_i$) and model-predicted ($\theta_{i,\mathrm{ref}}$) leaf characteristic angles across flow velocities, stiffness groups, and initial orientations}
+\label{tab:model_angle}
+\begin{tabular}{@{}l c c c c c c c c c c c c@{}}
+\toprule
+\textbf{Config.} & \textbf{$\theta_{1}$} & \textbf{$\theta_{1,\mathrm{ref}}$} & \textbf{$\theta_{2}$} & \textbf{$\theta_{2,\mathrm{ref}}$} & \textbf{$\theta_{3}$} & \textbf{$\theta_{3,\mathrm{ref}}$} & \textbf{$\theta_{4}$} & \textbf{$\theta_{4,\mathrm{ref}}$} & \textbf{$\theta_{5}$} & \textbf{$\theta_{5,\mathrm{ref}}$} & \textbf{$\theta_{6}$} & \textbf{$\theta_{6,\mathrm{ref}}$}  \\
+\midrule
+\multicolumn{13}{@{}l@{}}{Group A} \\
+\midrule
+R\_50\_60 (0.2m/s, $\mathrm{Re} = 5000$)  & 67 & 70.44 & 80 & 74.75 & -- & -- & -- & -- & -- & -- & -- & -- \\
+R\_50\_60 (0.3m/s, $\mathrm{Re} = 7500$)  & 84 & 83.12 & 107 & 92.07 & -- & -- & -- & -- & -- & -- & -- & -- \\
+R\_50\_60 (0.4m/s, $\mathrm{Re} = 10000$)  & 96 & 93.41 & 118 & 105.37 & -- & -- & -- & -- & -- & -- & -- & -- \\
+R\_50\_120 (0.2m/s, $\mathrm{Re} = 5000$) & -- & -- & -- & -- & 19 & 21.67 & 29 & 22.37 & 130 & 126.26 & 142 & 128.82 \\
+R\_50\_120 (0.3m/s, $\mathrm{Re} = 7500$) & -- & -- & -- & -- & 40 & 27.26 & 57 & 30.34 & 131 & 130.75 & 145 & 135.04 \\
+R\_50\_120 (0.4m/s, $\mathrm{Re} = 10000$) & -- & -- & -- & -- & 58 & 59.09 & 93 & 73.03 & 135 & 134.50 & 146 & 140.11 \\
+\midrule
+\multicolumn{13}{@{}l@{}}{Group B} \\
+\midrule
+M\_50\_60 (0.2m/s, $\mathrm{Re} = 5000$)  & 96 & 90.68 & 102 & 101.9 & -- & -- & -- & -- & -- & -- & -- & -- \\
+M\_50\_60 (0.3m/s, $\mathrm{Re} = 7500$)  & 111 & 104.18 & 123 & 118.51 & -- & -- & -- & -- & -- & -- & -- & -- \\
+M\_50\_60 (0.4m/s, $\mathrm{Re} = 10000$)  & 119 & 112.55 & 134 & 128.14 & -- & -- & -- & -- & -- & -- & -- & -- \\
+M\_50\_120 (0.2m/s, $\mathrm{Re} = 5000$) & -- & -- & -- & -- & 29 & 52.32 & 31 & 64.46 & 143 & 133.46 & 148 & 138.72 \\
+M\_50\_120 (0.3m/s, $\mathrm{Re} = 7500$) & -- & -- & -- & -- & 79 & 79.51 & 97 & 97.35 & 142 & 138.88 & 150 & 145.87 \\
+M\_50\_120 (0.4m/s, $\mathrm{Re} = 10000$) & -- & -- & -- & -- & 94 & 92.80 & 113 & 112.09 & 149 & 142.61 & 158 & 150.55 \\
+\midrule
+\multicolumn{13}{@{}l@{}}{Group C} \\
+\midrule
+F\_50\_60 (0.2m/s, $\mathrm{Re} = 5000$)  & 118 & 120.81 & 137 & 137.11 & -- & -- & -- & -- & -- & -- & -- & -- \\
+F\_50\_60 (0.3m/s, $\mathrm{Re} = 7500$)  & 127 & 129.91 & 143 & 146.25 & -- & -- & -- & -- & -- & -- & -- & -- \\
+F\_50\_60 (0.4m/s, $\mathrm{Re} = 10000$)  & 131 & 135.68 & 149 & 151.56 & -- & -- & -- & -- & -- & -- & -- & -- \\
+F\_50\_120 (0.2m/s, $\mathrm{Re} = 5000$) & -- & -- & -- & -- & 96 & 120.80 & 119 & 137.11 & 140 & 146.52 & 148 & 155.18 \\
+F\_50\_120 (0.3m/s, $\mathrm{Re} = 7500$) & -- & -- & -- & -- & 100 & 129.91 & 130 & 146.25 & 140 & 151.07 & 152 & 160.12 \\
+F\_50\_120 (0.4m/s, $\mathrm{Re} = 10000$) & -- & -- & -- & -- & 109 & 135.68 & 139 & 151.56 & 147 & 154.09 & 156 & 163.08 \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.9\textwidth}
+\small
+\textit{Note:} $\theta_i$ denotes experimentally measured angles at specific tracking markers along the blades. For the $60^\circ$ configuration, $\theta_1$ and $\theta_2$ characterize leaf \textit{I}. For the $120^\circ$ configuration, $\theta_3$ and $\theta_4$ characterize leaf \textit{III}, while $\theta_5$ and $\theta_6$ characterize leaf \textit{I}. $\theta_{i,\mathrm{ref}}$ denotes the corresponding model-predicted angles. Overall angular deviations remain below $8^\circ$, providing a geometric guarantee for accurate drag and shielding coefficient calculations. Configurations are grouped by stiffness level and initial orientation.
+\end{minipage}
+\end{table*}
+
+\textcolor{blue}{(1) Group A: Under these conditions, the leaves deform primarily through small-deflection bending. The predicted leaf profiles agree closely with the experimentally measured marker positions. As shown in Table~\ref{tab:model_angle}, the maximum discrepancy for all characteristic angles remains within $5^\circ$. For example, for the R\_50\_120 case at $U=0.4$~m/s, $\theta_5 = 135^\circ$, compared with the predicted value $\theta_{5,\mathrm{ref}} = 134.50^\circ$. This reproduction is fully consistent with the peak in $C_d$ observed in Section~\ref{subsubsec:stiffness_effect}. As the leaf orientation approaches $90^\circ$, the effective projected area reaches a local maximum, resulting in a corresponding peak in the drag coefficient. The model accurately captures these subtle variations in leaf orientation, enabling a physically consistent evaluation of the projected area and avoiding the systematic overestimation associated with conventional cylindrical models that neglect effects of deformation. These results further confirm that the "leaf-dominated" behavior in Section~\ref{subsec:blade_dominance} originates from the actual deformation of the leaves rather than being an artifact of empirical parameter tuning.}
+
+\textcolor{blue}{(2) Group B: As the stiffness decreased, the blades entered a non-linear reconfiguration zone. Although the deformation became substantially more complex, the model predictions remained in close agreement with the measurements, with the overall angular discrepancy consistently limited to approximately $6^\circ \sim 8^\circ$. This accurate tracking of blade orientation provides a clear explanation for the stepwise decay in $C_d$ reported in Section~\ref{subsubsec:stiffness_effect}. In particular, the inflection in the $C_d$ curve near $\mathrm{Re} \approx 6250$ corresponds to a critical geometric transition in the $120^\circ$ configuration. Once the flow speed exceeds this threshold, the tracking angle $\theta_4$ on the upstream leaf \textit{III} increases beyond $90^\circ$, reaching $97^\circ$ at $\mathrm{Re}=7500$. This geometric threshold indicates that the blade has passed its maximum projected area normal to the incoming flow and has begun to bend downstream, resulting in a rapid reduction in effective frontal area. Meanwhile, deformation of the downstream leaf \textit{I} temporarily approaches saturation, with $\theta_6$ remaining nearly unchanged, increasing only slightly from $148^\circ$ to $150^\circ$. More importantly, the model's ability to capture this asynchronous deformation accurately ensures a reliable prediction of the relative angular difference, $\Delta\theta$, between the blade rows. This, in turn, allows the shielding coefficient $C_s$, validated in Section~\ref{subsubsec:shielding_validation}, to act at the appropriate hydrodynamic phase. The resulting geometric fidelity also explains why, for the $\theta=120^\circ$ configuration, neglecting the shielding effect leads to poorer model performance than the Luhar baseline. An inaccurate estimate of $\Delta\theta$ would misrepresent the wake-induced momentum deficit and consequently produce a systematic overestimation of the drag acting on the downstream blades.}
+
+(3) Group C: This represents the most numerically challenging large-deformation regime. Under elevated flow velocities, highly flexible leaves undergo severe curling and structural wrapping. In such extreme geometrically nonlinear FSI problems, ensuring the convergence of the numerical solver is notoriously difficult, as traditional small-deflection approximations inevitably lead to severe numerical oscillation or outright divergence. Benefiting from the inverse hyperbolic sine geometric mapping and adaptive relaxation strategies detailed in \ref{app:numerical_method}, the present model successfully overcomes these convergence bottlenecks. The predicted equilibrium angles remain in excellent agreement with the experimental data (deviations strictly controlled within $8^\circ$), even when characteristic angles deflect massively from their initial resting postures. 
+
+Crucially, this robust geometric fidelity explicitly elucidates the specific $C_d$ convergence behavior observed in subsection~\ref{subsubsec:stiffness_effect}. The drag coefficient reaches a stable near-plateau early in the velocity spectrum (around $\mathrm{Re} \approx 7500$). This hydrodynamic stabilization is perfectly corroborated by the microscopic angular tracking in Table~\ref{tab:model_angle}: as the Reynolds number crosses 7500, the variation in characteristic angles significantly decelerates ($\theta_1$ in F\_50\_60 shifts marginally from $127^\circ$ to $131^\circ$). This kinematic deceleration confirms that highly compliant leaves rapidly curl into a stable, streamlined area-locking state. Once this structural saturation is achieved, the effective projected area remains nearly constant. The framework accurately captures this flattening of the $C_d-\mathrm{Re}$ curve, successfully circumventing the inherent predictive failures of conventional macroscopic models in high-$\mathrm{Ca}$ regimes.
+
+The precise prediction of leaf deformation angles serves as the geometric cornerstone to ensure the accuracy of the estimate of the total drag force. Within the theoretical framework in this study, both the effective projected area and the drag coefficient of each leaf explicitly depend on the local deflection angle $\theta$. Angular prediction errors are nonlinearly amplified into force prediction deviations through trigonometric relationships, particularly in the critical region near $\theta \approx 90^\circ$ where the projected area becomes highly sensitive to angular perturbations. The consistently sub-$8^\circ$ angular accuracy validated across all stiffness groups ensures the physical self-consistency of projected area integration and hydrodynamic load calculations. This geometric reliability explains the superior statistical performance reported in subsection~\ref{subsec:new_drag_model} (NSE $> 0.86$, KGE $> 0.70$ in all 12 configurations). 
+
+In summary, the excellent agreement between the experimental and predicted angles confirms the robustness of the proposed computational method in handling strong geometric nonlinearities. From posture modulation at low-$\mathrm{Ca}$, through shielding activation at moderate-$\mathrm{Ca}$, to area-locking at high-$\mathrm{Ca}$, the framework achieves a complete validation loop: from geometry input to wake modulation, and finally to force prediction. This cross-regime consistency not only proves the applicability of the stem-leaf decoupled approach across broad hydrodynamic conditions but also establishes a reliable computational foundation for scaling single-plant mechanics to complex canopy-scale coastal hydrodynamic simulations.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+\textcolor{blue}{This study investigated hydrodynamic drag on aquatic vegetation with composite morphology by distinguishing the contributions of a relatively rigid stem and flexible blades. A stem-blade decoupled framework was developed and evaluated against towing-tank measurements, with an iterative fluid-structure interaction solver used to resolve large flow-induced blade deformation. The combined experimental and theoretical analysis clarified how multi-blade geometry, hydroelastic reconfiguration, and wake shielding interact to regulate plant-scale drag in marine macrophytes. The principal findings and their broader implications are summarized as follows:}
+
+First, blade elements predominantly dictate total drag generation, fundamentally challenging traditional homogenization assumptions. Experimental evidence explicitly demonstrates that, within biologically relevant flow regimes, the flexible canopy contributes more than 64\% of the total hydrodynamic load. Purely rigid cylinder models not only severely underestimate the absolute drag by an order of magnitude but also fail to capture the blade-dominated hydrodynamic signatures. By explicitly resolving leaf-scale hydro-elasticity through component-specific FSI, the proposed model successfully captures the area-locking state of flexible leaves in the high-$\mathrm{Ca}$ regime. This localized mechanistic resolution explicitly explains the observed $C_d$ plateaus that classical macroscopic scaling laws typically fail to predict, highlighting a necessary paradigm shift in vegetation hydrodynamics.
+
+Second, initial spatial arrangement and material stiffness jointly dictate complex hydro-elastic reconfiguration pathways, reflecting a sophisticated bio-physical survival strategy. During flow-induced reconfiguration, the evolution of the drag coefficient exhibits high geometric and mechanical sensitivity. For instance, blades with large attack angles experience an intermediate high-resistance posture before fully aligning with the flow, producing pronounced non-monotonic oscillations in the $C_d-\mathrm{Re}$ curves. 
+
+Third, the decoupled framework and shielding correction significantly enhance hydrodynamic predictive fidelity for nature-based solutions. By combining the Euler-Bernoulli beam equation with an explicit intra-canopy wake shielding coefficient $C_s$, the iterative solver successfully decouples the velocity-invariant form drag of the rigid stem from the evolving hydro-elastic drag of the foliage. This robustly improves prediction accuracy (NSE $> 0.84$) and reduces prediction errors by more than 60\% compared to classical empirical models on a broad spectrum of Cauchy numbers. Consequently, this physics-based drag parameterization enables engineers to rapidly assess flow resistance based on measurable plant traits (e.g., flexural rigidity $EI$ and phyllotactic orientation $\theta$) in macroscopic shallow-water simulations.
+
+Despite its robust performance, the current model intentionally prioritizes first-order horizontal dynamics and formally assumes linear drag superposition along the vertical axis to maintain computational economy. As observed, highly dense canopies ($\Lambda = 0.5$) can trigger mild vertical gap flow suppression. Therefore, future work will focus on expanding the current shielding formulation into a fully three-dimensional spatial interference matrix, uncoupling the vertical gap flow dynamics from the horizontal hydro-elastic reconfiguration to resolve extreme morphological complexities in dense, multi-layered marsh and seagrass canopies. 
+\textcolor{blue}{In addition, the present formulation idealizes the stem as rigid; extending the framework to incorporate a degree of stem flexibility, and thereby capturing the coupled large deformation response of both stem and leaves, remains an important direction for more compliant vegetation species in future work.}
+
+In summary, the mechanisms established herein bridge the gap between plant hydro-elasticity and macroscopic vegetation resistance. By shifting the paradigm from homogenized bulk scaling to component-specific mechanics, this framework provides a robust, physically grounded quantitative tool. It empowers coastal engineers to optimize the design of nature-based solutions and accurately assess flow resistance under steady currents. Furthermore, by providing reliable configuration-dependent $C_d$ inputs, the proposed stem-blade decoupled framework serves as a critical mechanical foundation for Morison-based hydrodynamic assessments of bio-fouled marine infrastructures in energetic ocean environments.
+
+
+\section*{Acknowledgments}
+This study is supported by the Key Research and Development Program of Zhejiang Province (Grant No. 2023C03133), Guangdong Basic and Applied Basic Research Foundation (Grant No. 2024A1515240014) and National Key R\&D Program of China (Grant No. 2026YFE0104400). 
+\textcolor{blue}{Y. Zhu and R. Li wish to thank Dr. Ratthakrit Reabroy from Kasetsart University for discussions and language improvement, with the support of National Key R\&D Program of China (Grant No. 2026YFE0212700).}   
+
+\bibliographystyle{elsarticle-harv-nodoi} 
+\bibliography{ref}
+
+
+\appendix
+\section{Numerical Implementation and Robustness Enhancement for Large Deformations}\label{app:numerical_method}
+
+This appendix details the numerical implementation of the stem-leaf decoupled framework. Although the Euler-Bernoulli beam equation (Eq.~\ref{eq:beam_eq}) admits analytical solutions under specific boundary conditions, the leaf-flow coupled system lacks closed-form solutions due to geometric nonlinearity and shielding effects. We therefore employ the finite difference method (FDM) combined with adaptive relaxation iteration to construct a steady-state FSI solver. This approach achieves robust computation of large leaf deformations across a broad $\mathrm{Ca}$ range ($0.015 < \mathrm{Ca} < 400$) while maintaining computational efficiency.
+
+\subsection{Spatial Discretization and Iteration Algorithm}
+
+The leaf is discretized into $N = 200$ nodes along the arc length coordinate, with a dimensionless position $\hat{s} = s/L \in [0,1]$. Central differencing approximates the second derivative:
+\begin{equation}
+\left.\frac{\mathrm{d}^2\theta}{\mathrm{d}\hat{s}^2}\right|_{\hat{s}_i} \approx \frac{\theta_{i+1} - 2\theta_i + \theta_{i-1}}{(\Delta\hat{s})^2}, \quad \Delta\hat{s} = \frac{1}{N-1}.
+\end{equation}
+Boundary conditions are enforced via ghost nodes: the clamped end ($\hat{s}=0$) satisfies $\theta_0 = \theta_{\mathrm{initial}}$; the free end ($\hat{s}=1$) employs mirror symmetry ($\theta_{N+1} = \theta_{N-1}$) to ensure zero bending moment. Discretization transforms the beam equation into a linear system $\mathbf{A}\boldsymbol{\theta} = \mathbf{b}$, where $\mathbf{A}$ is a tridiagonal matrix and $\mathbf{b}$ is a nonlinear load vector dependent on the current angle distribution.
+
+The solution procedure adopts a dual-loop iteration architecture. In the outer loop (load stepping), the target velocity $U_{\mathrm{target}}$ is decomposed into $N_{\mathrm{steps}}$ incremental steps, with the $m$-th step velocity $U^{(m)} = U_{\mathrm{target}} \cdot m/N_{\mathrm{steps}}$. The converged solution from the previous step serves as the initial guess for the current step, effectively avoiding numerical divergence caused by path jumping in large deformations. In the inner loop (relaxed iteration), for a fixed velocity $U^{(m)}$, the angle field is updated via adaptive relaxation until convergence:
+    \begin{equation}
+    \theta_{k+1} = (1-\alpha_k)\theta_k + \alpha_k \theta_{\mathrm{new}}, \quad \alpha_k \in [0.05, 0.8].
+    \end{equation}
+The relaxation factor $\alpha_k$ is dynamically adjusted based on residual evolution: when $\|\theta_{k+1}-\theta_k\|_\infty$ oscillates, $\alpha_k \leftarrow 0.5\alpha_k$; when residuals decay monotonically, $\alpha_k \leftarrow \min(1.02\alpha_k, 0.8)$. Convergence is achieved when $\|\theta_{k+1}-\theta_k\|_\infty < 10^{-4}$.
+
+The complete execution flow of this dual-loop architecture is summarized in Algorithm~\ref{alg:solver} within the main text. To optimize computational efficiency, the architecture adaptively adjusts $N_{\mathrm{steps}}$ from 12 (soft materials) to 1 (rigid materials), producing an average iteration count of $28 \pm 7$ and a computation time of less than $0.8$~s per velocity step (Intel i7-12700H).
+
+\subsection{Robustness Enhancement Strategies for Large Deformations}
+
+To address the numerical instabilities prevalent in highly flexible materials ($E < 10^5$~Pa) under high flow velocities, we implement a four-fold robustness framework.
+
+\begin{enumerate}
+    \item Geometric mapping correction: The small-deflection assumption $\theta \approx \mathrm{d}w/\mathrm{d}x$ fails during leaf curling. We employ an inverse hyperbolic sine mapping to convert numerical slopes to physical angles:
+    \begin{equation}
+    \theta_{\mathrm{phys}} = \mathrm{asinh}\left(c_1 \cdot \frac{\mathrm{d}w}{\mathrm{d}x}\right) \cdot c_2
+    \end{equation}
+    where $c_1 = 0.56$, $c_2 = 0.9$ (soft materials) or $c_1 = 0.84$, $c_2 = 1.1$ (rigid materials). This mapping exhibits logarithmic growth at large slopes, preventing non-physical angle jumps (e.g., instantaneous exceedance of $90^\circ$) and ensuring numerical stability of $\sin\theta$ evaluation.
+    
+    \item Perturbed cold start: Theoretical singularities ($\theta_{\mathrm{initial}} = 0^\circ$ or $180^\circ$) yield zero initial normal force, leading to trivial solutions. We introduce a $3^\circ$ perturbation before the first iteration:
+    \begin{equation}
+    \theta_{\mathrm{init}}(x) = \theta_{\mathrm{initial}} + 3^\circ \cdot \sin(\pi x/L)
+    \end{equation}
+    This perturbation generates sufficient initial hydrodynamic loading to guide iterations toward physical equilibrium without affecting the final convergent solution.
+    
+    \item Stiffness-aware relaxation: The initial relaxation factor $\alpha_0$ is automatically set based on Young's modulus $E$: $\alpha_0 = 0.35$ for $E > 10^7$~Pa; $\alpha_0 = 0.15$ for $E < 10^5$~Pa. This strategy balances convergence speed and stability, preventing oscillatory divergence in soft material simulations.
+    
+    \item Bounded shielding coefficient: To avoid excessive drag attenuation from shielding effects, the shielding coefficient is constrained with a lower bound. This constraint ensures downstream leaves retain at least 40\% of baseline drag, consistent with PIV-observed maximum velocity deficit in wakes.
+\end{enumerate}
+
+In summary, the solver achieves high-fidelity numerical simulation of hydrodynamic responses in stem-leaf composite configurations through the synergistic integration of discretization accuracy control, adaptive iteration strategies, and large-deformation robustness enhancements. This method relies solely on the numerical solution of physical equations without empirical parameter fitting, providing a reliable computational tool for studies of the vegetation drag mechanisms.
+
+\section{Comparative Analysis with the Luhar Scaling Framework}
+\label{sec:appendix_b}
+
+Following the scaling methodology proposed by \citet{LUHAR20112003}, we evaluated the relationship between the normalized force ratio $F/F_r$ and the $\mathrm{Ca}$ on a log-log scale. The reconfiguration behavior is characterized by a power-law relationship:
+\begin{equation}
+\frac{F}{F_r} = \alpha \cdot \mathrm{Ca}^b
+\label{eq:power_law}
+\end{equation}
+where $b$ is the reconfiguration exponent, determined by the slope of a linear regression on the transformed coordinates:
+\begin{equation}
+\ln \left( \frac{F}{F_r} \right) = b \cdot \ln(\mathrm{Ca}) + \ln(\alpha)
+\label{eq:log_linear}
+\end{equation}
+
+A regression performed on the high-$\mathrm{Re}$ regime reveals a consistent average slope of $b = -1.440$. While this confirms the general applicability of Cauchy-based scaling for predicting macroscopic trends, our results (Figure~\ref{fig:logca}) reveal a fundamental limitation of traditional ``master curve'' approaches. Specifically, for a given $\mathrm{Ca}$, the experimental force ratios do not collapse onto a single line but exhibit a pronounced hierarchical stratification. This vertical offset indicates that leaf-scale parameters such as initial orientation angle ($\theta$), vertical coverage density ($\Lambda$) and material stiffness exert a first-order influence on drag modulation that cannot be captured by a single dimensionless group.
+
+As highlighted in the investigations by \citet{ZHANG2021103192}, these complex interactions often manifest as an extensive gray zone of uncertainty in empirical scaling. Our findings demonstrate that while traditional models provide a useful macroscale approximation, they inevitably mask the sensitivity of the hydrodynamic response to fine-scale morphological variations. For instance, two configurations with identical $\mathrm{Ca}$ can exhibit significantly different $F/F_r$ values due to their distinct deformation pathways.
+
+This observation underscores the critical superiority of the numerical framework proposed in this study. Unlike the singular-parameter scaling laws, our physical model integrating the FDM with an explicit stem-blade decoupled formulation provides the necessary structural resolution to resolve these offsets. By capturing the localized hydro-elastic responses of individual blade columns, the model ensures high predictive fidelity across diverse vegetation architectures and flow regimes.
+
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{logca.png}
+\caption{Log-log representation of the experimental force ratio ($F/F_r$) versus Cauchy number ($\mathrm{Ca}$) for all tested configurations. The distinct vertical offsets highlight the stratification caused by leaf morphology and orientation.}
+\label{fig:logca}
+\end{figure*}
+
+\section{Model Validation and Deformation Analysis}
+\label{sec:appendix_c}
+
+To further validate the predictive fidelity of the proposed numerical framework, this section presents a comprehensive comparison between the simulated steady-state deformations and experimental observations. Figure~\ref{fig:PVC_20} to \ref{fig:GUIJIAO_20} illustrate the morphological reconfiguration of the blades across various configurations. For each figure, the three subpanels from left to right represent the results at flow velocities of $U = 0.2, 0.3,0.4~\mathrm{m/s}$, respectively. 
+
+
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth, height=0.38\textheight, keepaspectratio]{PVC-20.jpg}
+\caption{Steady-state deformation comparison for the PVC blades (Group A, $\Lambda = 50\%$). Subfigures (a$\sim$c) correspond to the forward orientation (R\_50\_120) at flow velocities $U = 0.2, 0.3, 0.4~\mathrm{m/s}$, respectively. Subfigures (d$\sim$f) illustrate the backward orientation (R\_50\_60) under the same respective flow velocities.}
+\label{fig:PVC_20}
+\end{figure*}
+
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth, height=0.38\textheight, keepaspectratio]
+{Rguijiao-20.jpg}
+\caption{Steady-state deformation comparison for the medium stiffness silicone blades (Group B, $\Lambda = 50\%$). Subfigures (a$\sim$c) correspond to the forward orientation (M\_50\_120) at flow velocities $U = 0.2, 0.3, 0.4~\mathrm{m/s}$, respectively. Subfigures (d$\sim$f) illustrate the backward orientation (M\_50\_60) under the same respective flow velocities.}
+\label{fig:Rguijiao_20}
+\end{figure*}
+
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth, height=0.38\textheight, keepaspectratio]{GUIJIAO-20.jpg}
+\caption{Steady-state deformation comparison for the highly flexible silicone blades (Group C, $\Lambda = 50\%$). Subfigures (a$\sim$c) correspond to the forward orientation (F\_50\_120) at flow velocities $U = 0.2, 0.3, 0.4~\mathrm{m/s}$, respectively. Subfigures (d$\sim$f) illustrate the backward orientation (F\_50\_60) under the same respective flow velocities.}
+\label{fig:GUIJIAO_20}
+\end{figure*}
+
+\section{Sensitivity Analysis of the Shielding Coefficient}
+\label{sec:appendix_d}
+
+
+\begin{table*}[htbp]
+\centering
+\caption{Model performance comparison: NSE and KGE across different shielding functions ($C_s$)}
+\label{tab:model_comparison_functions}
+% 使用 resizebox 将表格宽度强行锁定为页面文本宽度,实现绝对居中
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l *{4}{c} *{4}{c}@{}}
+\toprule
+\multirow{2}{*}{\textbf{Configuration}} & \multicolumn{4}{c}{\textbf{NSE}} & \multicolumn{4}{c}{\textbf{KGE}} \\
+\cmidrule(lr){2-5} \cmidrule(l){6-9}
+ & \textbf{Linear} & Quadratic & Exponential & Square Root & \textbf{Linear} & Quadratic & Exponential & Square Root \\
+\midrule
+\multicolumn{9}{@{}l@{}}{\textbf{Group A}} \\
+\midrule
+R\_50\_60  & \textbf{0.971} & 0.971 & 0.971 & 0.971 & \textbf{0.946} & 0.946 & 0.946 & 0.946 \\
+R\_50\_120 & \textbf{0.981} & 0.981 & 0.973 & 0.981 & \textbf{0.934} & 0.929 & 0.909 & 0.928 \\
+R\_25\_60  & \textbf{0.948} & 0.948 & 0.948 & 0.948 & \textbf{0.837} & 0.837 & 0.837 & 0.837 \\
+R\_25\_120 & \textbf{0.975} & 0.978 & 0.965 & 0.977 & \textbf{0.920} & 0.936 & 0.887 & 0.933 \\
+\midrule
+\multicolumn{9}{@{}l@{}}{\textbf{Group B}} \\
+\midrule
+M\_50\_60  & \textbf{0.969} & 0.969 & 0.969 & 0.969 & \textbf{0.890} & 0.890 & 0.890 & 0.890 \\
+M\_50\_120 & \textbf{0.974} & 0.970 & 0.979 & 0.970 & \textbf{0.948} & 0.933 & 0.966 & 0.929 \\
+M\_25\_60  & \textbf{0.981} & 0.981 & 0.981 & 0.981 & \textbf{0.918} & 0.918 & 0.918 & 0.918 \\
+M\_25\_120 & \textbf{0.931} & 0.927 & 0.935 & 0.923 & \textbf{0.875} & 0.866 & 0.883 & 0.856 \\
+\midrule
+\multicolumn{9}{@{}l@{}}{\textbf{Group C}} \\
+\midrule
+F\_50\_60  & \textbf{0.857} & 0.857 & 0.857 & 0.857 & \textbf{0.809} & 0.809 & 0.809 & 0.809 \\
+F\_50\_120 & \textbf{0.948} & 0.948 & 0.947 & 0.948 & \textbf{0.872} & 0.872 & 0.872 & 0.867 \\
+F\_25\_60  & \textbf{0.977} & 0.977 & 0.977 & 0.977 & \textbf{0.954} & 0.954 & 0.954 & 0.954 \\
+F\_25\_120 & \textbf{0.871} & 0.870 & 0.872 & 0.865 & \textbf{0.704} & 0.703 & 0.705 & 0.697 \\
+\bottomrule
+\end{tabular}%
+} % 结束 resizebox
+
+\vspace{1ex} % 表格与注释之间留出一点透气空间
+\begin{minipage}{\textwidth}
+\small
+\textit{Note:} 'Linear', 'Quadratic', 'Exponential', and 'Square Root' denote the present model utilizing linear, quadratic, exponential, and square-root formulations for the shielding coefficient ($C_s$), respectively. All values are rounded to three decimal places. Configurations are ordered with $60^\circ$ cases preceding $120^\circ$ cases within each subgroup.
+\end{minipage}
+\end{table*}
+
+To systematically evaluate how the model's predictive accuracy responds to the mathematical formulation of the shielding coefficient ($C_s$), this section compares four representative bounded decay functions. In all model variants, an empirical lower bound of $0.4$ is introduced to represent the maximum drag reduction under extreme wake interference, while an upper bound of $1.0$ ensures no unphysical force amplification occurs. To ensure concise mathematical notation within the double-column layout while naturally enforcing the physical separation limit, we first define a non-negative normalized angular alignment parameter:
+\begin{equation}
+\zeta = \max\left(0,\; 1 - \frac{\Delta\theta}{\theta_{\mathrm{ref}}}\right),
+\end{equation}
+where $\Delta\theta$ is the azimuthal deviation angle between the downstream and upstream blades, and $\theta_{\mathrm{ref}} = 120^\circ$ is the reference threshold angle. The bounding of $\zeta \ge 0$ is critical to prevent domain errors in nonlinear formulations (e.g., imaginary roots) when columns are completely separated ($\Delta\theta > \theta_{\mathrm{ref}}$). 
+
+The four candidate formulations are mathematically structured by defining a generalized geometric decay function $f(\zeta)$:
+\begin{equation}
+C_s = \max\left[0.4,\;  1.0 - \chi f(\zeta))\right]
+\label{eq:cs_general}
+\end{equation}
+where $\chi$ denotes the shielding intensity coefficient. The specific candidate forms for $f(\zeta)$ are evaluated as follows:
+
+\begin{subequations}
+\label{eq:cs_formulations}
+\begin{align}
+\mathrm{Linear~(Adopted):} \quad & f(\zeta) = \zeta \label{eq:cs_linear} \\
+\mathrm{Quadratic:} \quad & f(\zeta) = \zeta^2 \label{eq:cs_quad} \\
+\mathrm{Square Root:} \quad & f(\zeta) = \sqrt{\zeta} \label{eq:cs_sqrt} \\
+\mathrm{Exponential:} \quad & f(\zeta) = \frac{\mathrm{e}^\zeta - 1}{\mathrm{e} - 1} \label{eq:cs_exp}
+\end{align}
+\end{subequations}
+
+Table~\ref{tab:model_comparison_functions} summarizes the statistical performance (NSE and KGE) across all tested configurations using these four functions. A critical observation is the pronounced insensitivity of the macroscopic predictions to the specific mathematical curvature of the $C_s$ decay function. Across the $60^\circ$ configurations, where spatial separation largely bypasses upstream wake interference, the statistical metrics remain perfectly identical across all formulations.
+
+More importantly, in the highly complex $120^\circ$ configurations where wake interference is intensely activated, the performance deviations among the four functions remain remarkably marginal. For instance, in the Group A configuration (R\_50\_120), the linear function yields an optimal KGE of 0.934, outperforming the exponential (0.909) and quadratic (0.929) forms. While the exponential form occasionally provides a negligible statistical edge in specific highly flexible cases (e.g., yielding a KGE of 0.966 versus the linear 0.948 in M\_50\_120), it fails to offer a consistent global advantage. Similarly, in Group C (F\_25\_120), all functions converge to nearly identical predictions (NSE $\approx 0.87$, KGE $\approx 0.70$).
+
+This high degree of insensitivity yields a crucial physical insight: the primary FSI dynamics are fundamentally governed by the high-resolution finite difference solver and the Euler-Bernoulli framework, rather than being overly reliant on secondary empirical tuning. As long as the general phase-decay trend and the physical lower bound ($0.4$) of the wake interference are properly prescribed, the exact geometric shape of the shielding function has a negligible impact on global macroscopic fidelity. 
+
+Given this demonstrated behavior, the bounded linear function emerges as the optimal choice. This selection is not merely a matter of convenience; it represents a deliberate balance between predictive fidelity and computational economy. By avoiding the iterative evaluation of transcendental functions (e.g., exponentials) within the FSI solver, which is executed thousands of times during the spatial and load-stepping loops, the linear approach significantly minimizes computational overhead. 
+
+\end{document}

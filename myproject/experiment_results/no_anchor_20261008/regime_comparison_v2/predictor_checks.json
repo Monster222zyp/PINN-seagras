@@ -1,0 +1,14 @@
+{
+  "no_anchor": {
+    "list_and_numeric_string_parity": true,
+    "empty_batch": true,
+    "extensionless_output_does_not_overwrite_input": true,
+    "blocked_training_matlab_imports_pass": true
+  },
+  "few_anchor": {
+    "list_and_numeric_string_parity": true,
+    "empty_batch": true,
+    "extensionless_output_does_not_overwrite_input": true,
+    "blocked_training_matlab_imports_pass": true
+  }
+}

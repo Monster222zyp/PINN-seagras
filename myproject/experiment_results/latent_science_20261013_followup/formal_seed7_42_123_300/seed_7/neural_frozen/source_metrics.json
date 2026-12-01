@@ -1,0 +1,21 @@
+{
+  "seed": 7,
+  "arm": "neural_frozen",
+  "train": {
+    "n": 114,
+    "r2": 0.6564401121718353,
+    "rmse": 0.4831785073868729,
+    "mae": 0.31167506548613755
+  },
+  "val": {
+    "n": 38,
+    "r2": 0.6167361773279192,
+    "rmse": 0.4358882150563937,
+    "mae": 0.25738431195314393
+  },
+  "best_epoch": 300,
+  "best_val_force_objective": 0.3441002468493216,
+  "num_parameters": 385,
+  "elapsed_seconds": 5.151125040953048,
+  "roundtrip_exact": true
+}

@@ -1,0 +1,31 @@
+{
+  "method": "Independent standard-library source recomputation; no import of plotting generator. math.fsum, math.sqrt and statistics.stdev.",
+  "checks": 2542,
+  "maximum_absolute_numerical_difference": 8.526512829121202e-14,
+  "all_configuration_metrics_verified": true,
+  "per_seed_metrics_verified": true,
+  "group_means_verified": true,
+  "all_eight_PVC_guijiao_comparisons_verified": true,
+  "all_rankings_verified": true,
+  "plotted_points_source_values_and_provenance_exact": true,
+  "normal_labels_preserved": true,
+  "plotted_mark_counts": {
+    "force_N/experiment": 51,
+    "force_N/matlab": 51,
+    "residual_N/matlab": 51,
+    "force_N/modular": 80,
+    "residual_N/modular": 80
+  },
+  "protected_sources_and_references_unchanged": true,
+  "all_asset_hashes_verified": true,
+  "existing_output_directory_refusal_verified": true,
+  "pdf_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nEHYZHW+STIXGeneral-Regular           CID TrueType      Identity-H       yes yes yes     35  0\nFOHVCW+STIXGeneral-Regular           CID TrueType      Identity-H       yes yes yes     42  0\nBDMEDN+STIXGeneral-Italic            CID TrueType      Identity-H       yes yes yes     49  0\n",
+  "pdf_info": "Title:           PVC conventional test diagnostic\nCreator:         plot_pvc_comparison.py\nProducer:        Matplotlib pdf backend v3.11.1\nCustom Metadata: no\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           1\nEncrypted:       no\nPage size:       850.394 x 504.567 pts\nPage rot:        0\nFile size:       29697 bytes\nOptimized:       no\nPDF version:     1.4\n",
+  "visual_inspection": {
+    "opened": [
+      "pvc_force_residual_preview.png",
+      "pvc_force_residual_pdf_render.png"
+    ],
+    "findings": "Both actual PNG-derived preview and Poppler PDF render inspected. No clipped labels or marks; clear legend, common force/residual scales, visible zero, readable STIX text and distinct markers. Natural overlap remains at near-identical predictions and is disclosed; all appearances are present."
+  }
+}

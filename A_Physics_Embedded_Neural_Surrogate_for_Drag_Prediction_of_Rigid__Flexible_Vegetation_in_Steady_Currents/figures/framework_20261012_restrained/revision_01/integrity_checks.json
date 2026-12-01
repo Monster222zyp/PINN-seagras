@@ -1,0 +1,10 @@
+{
+  "overwrite_refused": true,
+  "overwrite_return_code": 2,
+  "overwrite_message": "plot_framework.py: error: Output directory already exists; choose a fresh revision. No asset was changed.",
+  "all_preexisting_assets_unchanged": true,
+  "all_metadata_asset_hashes_match": true,
+  "asset_hashes_checked": 10,
+  "script_snapshot_matches_generator": true,
+  "no_training_or_model_test_executed": true
+}

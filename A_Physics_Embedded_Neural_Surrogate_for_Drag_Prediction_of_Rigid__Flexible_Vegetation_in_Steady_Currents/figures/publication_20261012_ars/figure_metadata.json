@@ -1,0 +1,345 @@
+{
+  "schema_version": 1,
+  "source_directory": "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/regime_comparison_v2",
+  "output_directory": "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/publication_20261012_ars",
+  "reproduce_command": "/Users/zyp/miniforge3/bin/python /Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/scripts/plot_publication_figures.py --source /Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/regime_comparison_v2 --output /Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/publication_20261012_ars",
+  "overwrite_policy": "Output directory must not exist; all written files use exclusive creation. For another run choose a fresh --output.",
+  "source_sha256": {
+    "results.json": "455a1c5ae854c661df2aa7c734bb0c962752fed33d7e7e5454aa0e46377d17f5",
+    "predictions.csv": "aea462308ca2ab78913bc9c488a391b15a2fd943930455223953c4e778d8b4b9",
+    "six_group_test_metrics.csv": "402dc2c31b9004c1177d4b428951802a916c5168b9e2483c90c0c92f4372d5bb",
+    "six_group_test_summary.json": "a27683580f6a6fa99823e6eb2d1819dbb275e8da2e9ec5617a0e308b544f12d0"
+  },
+  "script_sha256": "a78f632be326d5879adbbba6a37066b52af2ee24c709cea42ebf50d8c5c1415e",
+  "runtime": {
+    "python": "3.13.13",
+    "numpy": "2.5.1",
+    "matplotlib": "3.11.1",
+    "backend": "Agg"
+  },
+  "font": {
+    "family": "STIXGeneral",
+    "path": "/Users/zyp/miniforge3/lib/python3.13/site-packages/matplotlib/mpl-data/fonts/ttf/STIXGeneral.ttf",
+    "pdf_fonttype": 42,
+    "labels_headers_pt": 9,
+    "ticks_legends_pt": 8.5,
+    "panel_letters_pt": 10
+  },
+  "dimensions": {
+    "target_curves": {
+      "width_mm": 183.462,
+      "height_mm": 130.0,
+      "png_pixels": [
+        4333,
+        3070
+      ],
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ]
+    },
+    "test_errors": {
+      "width_mm": 183.462,
+      "height_mm": 78.0,
+      "png_pixels": [
+        4333,
+        1842
+      ],
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ]
+    },
+    "normal_six_groups": {
+      "width_mm": 183.462,
+      "height_mm": 98.0,
+      "png_pixels": [
+        4333,
+        2314
+      ],
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ]
+    }
+  },
+  "style": {
+    "matlab": {
+      "color": "#2a78d6",
+      "marker": "o",
+      "linestyle": "--",
+      "label": "MATLAB"
+    },
+    "modular": {
+      "color": "#eb6834",
+      "marker": "s",
+      "linestyle": "-",
+      "label": "Modular (no anchor)"
+    },
+    "few_anchor": {
+      "color": "#873b9c",
+      "marker": "^",
+      "linestyle": "-.",
+      "label": "Eight-anchor"
+    }
+  },
+  "palette": {
+    "surface": "#ffffff",
+    "categorical_pairs": "all",
+    "validator": "dataviz/scripts/validate_palette.js",
+    "observed_validation": "PASS all checks on white: lightness, chroma, all-pairs CVD (minimum 9.7; tritan 20.6), normal vision (minimum 18.8), all mark contrasts >= 3:1.",
+    "secondary_encoding": "Distinct line styles and markers, labeled legends, and complete CSV numerical companions."
+  },
+  "geometry_mapping": {
+    "0": {
+      "width_mm": 20,
+      "orientation_label": 0
+    },
+    "1": {
+      "width_mm": 20,
+      "orientation_label": 180
+    },
+    "2": {
+      "width_mm": 10,
+      "orientation_label": 0
+    },
+    "3": {
+      "width_mm": 10,
+      "orientation_label": 180
+    }
+  },
+  "geometry_mapping_provenance": "Existing saved-results plotting script plot_regime_comparison.py and manuscript geometry ordering; no original angles changed.",
+  "figures": {
+    "target_curves": {
+      "data": "target_curves_data.csv",
+      "row_filter": "predictions.csv: regime == transfer; 76 rows sorted by geometry then U",
+      "panel_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "model_columns": [
+        "matlab",
+        "modular",
+        "few_anchor"
+      ],
+      "observation_column": "F_exp",
+      "common_test": "split == test: 68 total, 17 per panel; excludes all anchors for all methods",
+      "anchors": "split == anchor: 8 total, 2 per panel; U = 0.475 and 0.500 m/s; open black diamonds",
+      "line_semantics": "Connect the 19 saved predictions per curve only; no smoothing, fitting, interpolation, or extra predictions.",
+      "target76": "Separate full-target evaluation for MATLAB and no-anchor modular only; no calibrated target76 score.",
+      "axis_limits": {
+        "velocity_m_s": [
+          0.04,
+          0.515
+        ],
+        "force_20mm_N": [
+          0,
+          2.6
+        ],
+        "force_10mm_N": [
+          0,
+          1.8
+        ]
+      },
+      "shading_m_s": [
+        0.475,
+        0.5
+      ]
+    },
+    "test_errors": {
+      "data": "test_errors_data.csv",
+      "metric": "rmse",
+      "all_points": 15,
+      "transfer_rows": "Five overall estimates from common68 (3 methods) and target76 (2 methods), verified against results.json",
+      "conventional_rows": "Ten pooled estimates from normal[*].test for MATLAB/modular; 48 rows per split",
+      "seed_order": [
+        1,
+        7,
+        42,
+        123,
+        200
+      ],
+      "horizontal_limits_N": [
+        0.08,
+        0.165
+      ],
+      "direct_labels": "Only five transfer estimates, four decimals",
+      "connector_semantics": "Each gray line joins the two methods on identical rows within one split."
+    },
+    "normal_six_groups": {
+      "seed_data": "normal_six_groups_seed_data.csv",
+      "interval_data": "normal_six_groups_intervals.csv",
+      "metrics": [
+        "r2",
+        "rmse"
+      ],
+      "group_order": [
+        [
+          "PVC",
+          20
+        ],
+        [
+          "PVC",
+          10
+        ],
+        [
+          "Rguijiao",
+          20
+        ],
+        [
+          "Rguijiao",
+          10
+        ],
+        [
+          "guijiao",
+          20
+        ],
+        [
+          "guijiao",
+          10
+        ]
+      ],
+      "seed_order": [
+        1,
+        7,
+        42,
+        123,
+        200
+      ],
+      "aggregation": "Unweighted mean of five per-split group metrics; sample SD uses ddof=1; horizontal intervals are mean +/- sample SD, not standard errors or confidence intervals.",
+      "counts": "180 training/48 test rows per split; 8 test rows per material-width group, 4 per orientation",
+      "individual_marks": "Faint, smaller seed markers use fixed vertical offsets; there is no random jitter or seed selection.",
+      "group_y": [
+        0.0,
+        1.0,
+        2.25,
+        3.25,
+        4.5,
+        5.5
+      ],
+      "method_y_offsets": {
+        "matlab": -0.145,
+        "modular": 0.145
+      },
+      "seed_y_offsets": {
+        "1": -0.095,
+        "7": -0.0475,
+        "42": 0.0,
+        "123": 0.0475,
+        "200": 0.095
+      },
+      "r2_limits": [
+        0.84,
+        1.0
+      ],
+      "rmse_limits_N": [
+        0,
+        0.28
+      ]
+    }
+  },
+  "formulas": {
+    "rmse": "sqrt(mean((prediction - observation)^2))",
+    "r2": "1 - sum((prediction - observation)^2) / sum((observation - mean(observation))^2)",
+    "mae": "mean(abs(prediction - observation))"
+  },
+  "scientific_boundaries": [
+    "All comparisons are exploratory.",
+    "Five overlapping conventional splits measure partition variation, not uncertainty from independent experiments.",
+    "Source and synthetic solver labels are used during training; no-anchor inference itself requires no MATLAB.",
+    "Optional eight-anchor calibration changes frozen output scales; common68 excludes every calibration anchor for all methods.",
+    "No fitting, inference, calibration, or model/seed selection is performed by this script.",
+    "Modular improves two target curves and worsens two relative to MATLAB, on both common68 and target76.",
+    "PVC20 is an exception: MATLAB/modular mean RMSE 0.2085/0.2105 N and mean R2 0.9640/0.9633."
+  ],
+  "verification": {
+    "max_absolute_metric_difference": 0.0,
+    "scalar_metric_checks": 357,
+    "conventional_test_appearances": 240,
+    "unique_conventional_test_rows": 155,
+    "pairwise_split_overlap": [
+      {
+        "seed_a": 1,
+        "seed_b": 7,
+        "shared_rows": 11
+      },
+      {
+        "seed_a": 1,
+        "seed_b": 42,
+        "shared_rows": 10
+      },
+      {
+        "seed_a": 1,
+        "seed_b": 123,
+        "shared_rows": 12
+      },
+      {
+        "seed_a": 1,
+        "seed_b": 200,
+        "shared_rows": 10
+      },
+      {
+        "seed_a": 7,
+        "seed_b": 42,
+        "shared_rows": 12
+      },
+      {
+        "seed_a": 7,
+        "seed_b": 123,
+        "shared_rows": 9
+      },
+      {
+        "seed_a": 7,
+        "seed_b": 200,
+        "shared_rows": 14
+      },
+      {
+        "seed_a": 42,
+        "seed_b": 123,
+        "shared_rows": 12
+      },
+      {
+        "seed_a": 42,
+        "seed_b": 200,
+        "shared_rows": 13
+      },
+      {
+        "seed_a": 123,
+        "seed_b": 200,
+        "shared_rows": 7
+      }
+    ],
+    "target_modular_minus_matlab_curve_rmse": {
+      "common68": {
+        "0": 0.005601964486837516,
+        "1": -0.06026698421056191,
+        "2": -0.0037217162900075595,
+        "3": 0.011679758752762712
+      },
+      "target76": {
+        "0": 0.00570230432181594,
+        "1": -0.05239471824001728,
+        "2": -0.008291332680275501,
+        "3": 0.02404655211685091
+      }
+    }
+  },
+  "generated_sha256": {
+    "normal_six_groups.pdf": "cc63e51c890cbae5c88a6bf6dc998d5c5887025a7a59b7f27e5faa00c10b7cb9",
+    "normal_six_groups.png": "8e5d2cc52d3b341fe9b93f8a0f146b88bbbd57ae6763d8aa5f2953f450a3327b",
+    "normal_six_groups_intervals.csv": "4c765bfc7d5c56befbf5ed1bad85cd223a0ecf503f2e833c5dc98b3dd69c4001",
+    "normal_six_groups_seed_data.csv": "537a9d0b07a77b9e0d1ec550fe4f47869d2241e7a911f862064a17f857d14b39",
+    "predictions.csv": "aea462308ca2ab78913bc9c488a391b15a2fd943930455223953c4e778d8b4b9",
+    "results.json": "455a1c5ae854c661df2aa7c734bb0c962752fed33d7e7e5454aa0e46377d17f5",
+    "six_group_test_metrics.csv": "402dc2c31b9004c1177d4b428951802a916c5168b9e2483c90c0c92f4372d5bb",
+    "six_group_test_summary.json": "a27683580f6a6fa99823e6eb2d1819dbb275e8da2e9ec5617a0e308b544f12d0",
+    "target_curves.pdf": "e6ca7fa4322819b6a8a5ec6b55bc598a1d8e1f7f48dfc80d1697dd8ad2665863",
+    "target_curves.png": "eedd8630dd6841e7d31bd41a55055b7a206d2c1ab52077420c5cb4e2b2d673d8",
+    "target_curves_data.csv": "07f3922693eb59ffbd2b9f8bdae34eb3fec84a66c84bbed1f5689049d9d93253",
+    "test_errors.pdf": "fc6421c4d9dae3c8c3e66be0fa297405a87b046a4201fd5015d5a74e24b60301",
+    "test_errors.png": "14bda8bb638e6e02928725bfc11d6a8ecd8d1c1862e111fb909ab48ecc530489",
+    "test_errors_data.csv": "0d236b2fafcece9e309f72b6b07df441a90cf5a816ecee264c0c50a65751079c"
+  }
+}

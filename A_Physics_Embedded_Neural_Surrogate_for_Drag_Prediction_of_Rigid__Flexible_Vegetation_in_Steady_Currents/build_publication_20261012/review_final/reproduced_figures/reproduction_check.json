@@ -1,0 +1,14 @@
+{
+  "target_curves": {
+    "pdf": true,
+    "png": true
+  },
+  "test_errors": {
+    "pdf": true,
+    "png": true
+  },
+  "normal_six_groups": {
+    "pdf": true,
+    "png": true
+  }
+}

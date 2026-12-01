@@ -1,0 +1,46 @@
+\documentclass[border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,txfonts,tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\begin{document}
+\begin{minipage}{183.462mm}
+\centering
+\begin{tikzpicture}[
+x=1mm,y=1mm,
+block/.style={draw=black,line width=0.6pt,rounded corners=1.5pt,
+  fill=white,minimum height=19mm,inner xsep=2mm,inner ysep=2mm,
+  align=center,font=\fontsize{9}{11}\selectfont},
+training/.style={block,fill=gray!6,minimum height=17mm},
+flow/.style={-{Latex[length=1.8mm,width=1.2mm]},line width=0.6pt},
+key/.style={font=\fontsize{8.5}{10}\selectfont,align=left}
+]
+\node[key,anchor=west] at (0,42) {Training only (dashed arrows)};
+\node[training,text width=76mm] (solver) at (40,28)
+  {Source + synthetic solver labels\\Column forces and tip angles; source-only teacher selection};
+\node[training,text width=86mm] (source) at (136,28)
+  {Source MATLAB totals + measurements\\Fit 8 gain coefficients; select $\alpha$ on source OOF error};
+\node[block,text width=22mm] (inputs) at (13,0)
+  {Physical inputs\\$U,E,h,\boldsymbol\theta,\ldots$};
+\node[block,text width=34mm] (rbf) at (48,0)
+  {Angle-specific RBFs\\Normalized column force and tip angle};
+\node[block,text width=34mm] (assembly) at (89,0)
+  {Restore force scale\\Fixed shielding\\+ stem drag};
+\node[block,text width=35mm] (gain) at (130.5,0)
+  {Source correction\\8 gain coefficients\\+ $\alpha$ blend};
+\node[block,text width=24mm] (total) at (167,0)
+  {Total force\\$\widehat F_{\mathrm{modular}}$};
+\node[block,text width=70mm,minimum height=16mm,fill=gray!6] (few) at (144,-29)
+  {Optional frozen-output calibration: $\gamma_g p$\\2 experimental anchors per geometry};
+\node[key,anchor=west,text width=93mm] at (0,-25)
+  {Runtime (solid arrows): physical inputs + fitted artifact.\\No MATLAB execution or target solver labels required.};
+\draw[flow,dashed] (solver.south) -- (48,15) -- (rbf.north);
+\draw[flow,dashed] (source.south) -- (130.5,15) -- (gain.north);
+\draw[flow] (inputs) -- (rbf);
+\draw[flow] (rbf) -- (assembly);
+\draw[flow] (assembly) -- (gain);
+\draw[flow] (gain) -- (total);
+\draw[flow] (total.south) -- (167,-16) -| (few.north);
+\end{tikzpicture}
+\par\vspace{3mm}{\fontsize{8.5}{10}\selectfont Training uses source/synthetic solver labels; the fitted runtime path requires no MATLAB execution.\par}
+\end{minipage}
+\end{document}

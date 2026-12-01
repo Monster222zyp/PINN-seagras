@@ -1,0 +1,47 @@
+This is BibTeX, Version 0.99e (TeX Live 2026)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: oe-revise2-clean.aux
+The style file: ../elsarticle-harv-nodoi.bst
+Database file #1: ../ref.bib
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+You've used 40 entries,
+            2930 wiz_defined-function locations,
+            916 strings with 14069 characters,
+and the built_in function-call counts, 28675 in all, are:
+= -- 2122
+> -- 1280
+< -- 16
++ -- 508
+- -- 450
+* -- 3350
+:= -- 4222
+add.period$ -- 120
+call.type$ -- 40
+change.case$ -- 351
+chr.to.int$ -- 40
+cite$ -- 40
+duplicate$ -- 1987
+empty$ -- 1962
+format.name$ -- 588
+if$ -- 5250
+int.to.chr$ -- 1
+int.to.str$ -- 1
+missing$ -- 431
+newline$ -- 215
+num.names$ -- 160
+pop$ -- 627
+preamble$ -- 1
+purify$ -- 310
+quote$ -- 0
+skip$ -- 539
+stack$ -- 0
+substring$ -- 1341
+swap$ -- 1619
+text.length$ -- 1
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 360
+warning$ -- 0
+while$ -- 168
+width$ -- 0
+write$ -- 575

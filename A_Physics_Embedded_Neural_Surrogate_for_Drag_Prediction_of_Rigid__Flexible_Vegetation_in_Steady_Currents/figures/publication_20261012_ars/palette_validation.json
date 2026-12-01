@@ -1,0 +1,17 @@
+{
+  "palette": {"MATLAB": "#2a78d6", "Modular": "#eb6834", "Eight-anchor": "#873b9c"},
+  "surface": "#ffffff",
+  "command": "ELECTRON_RUN_AS_NODE=1 /Applications/Comate.app/Contents/MacOS/Electron /private/tmp/claude-501/bundled-skills/2.1.258/9abc34eb3f58e3d3b9e7f1bf41017c01/dataviz/scripts/validate_palette.js '#2a78d6,#eb6834,#873b9c' --mode light --surface '#ffffff' --pairs all",
+  "executed": true,
+  "result": "ALL CHECKS PASS",
+  "checks": {
+    "lightness": "All three within L 0.43–0.77",
+    "chroma": "All three >= 0.1",
+    "cvd": "Minimum all-pairs Delta E 9.7 (deutan); tritan minimum 20.6",
+    "normal_vision": "Minimum all-pairs Delta E 18.8",
+    "contrast": "All three >= 3:1 against white"
+  },
+  "secondary_encodings": "Distinct dashed/solid/dash-dot lines and circle/square/triangle markers; legends use near-black text.",
+  "scope": "Method colors in the three quantitative figures. Schematic architecture colors have separate stage semantics. This test does not certify accessibility for every viewer or display.",
+  "revision": "Replaced #1baf7a green (2.82:1 contrast) with #873b9c purple. Underlying figure data and geometry are unchanged."
+}

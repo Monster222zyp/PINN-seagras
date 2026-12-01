@@ -1,0 +1,776 @@
+Rc files read (in order):
+  NONE
+Latexmk: This is Latexmk, John Collins, 9 March 2026. Version 4.88.
+Latexmk: Changing directory to '/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/'
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Changed files or newly in use/created:
+  manuscript.tex
+Category 'changed_user':
+  manuscript.tex
+
+------------
+Run number 1 of rule 'pdflatex'
+------------
+------------
+Running '/Users/zyp/texlive/2026/bin/universal-darwin/pdflatex  -interaction=nonstopmode -halt-on-error -recorder -output-directory="build_publication_latent_20261015"  "manuscript.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./manuscript.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/elsarticle/elsarticle.cls
+Document Class: elsarticle 2026/01/09, 3.5: Elsevier Ltd
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/base/fontenc.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/l3kernel/expl3.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def))
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/l3packages/xparse/xparse.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/base/size10.clo))
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/graphics/graphicx.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/graphics/keyval.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/graphics/graphics.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/graphics/trig.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+(build_publication_latent_20261015/manuscript.spl)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/natbib/natbib.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/geometry/geometry.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/base/fleqn.clo))
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/txfonts/txfonts.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/amsmath/amstext.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/multirow/multirow.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/siunitx/siunitx.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/translations/translations.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/infwarerr/infwarerr.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)))
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/tools/array.sty))
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/url/url.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.te
+x)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def
+) (/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/pgf.revision.tex)))
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfil
+tered.code.tex))
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-pdftex.d
+ef
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-p
+df.def)))
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.
+code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.
+code.tex))
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex
+)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.
+tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic
+.code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigo
+nometric.code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.rando
+m.code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.compa
+rison.code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.
+code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round
+.code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.
+code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integ
+erarithmetics.code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex)
+) (/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfint.code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.co
+de.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconst
+ruct.code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage
+.code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.co
+de.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicst
+ate.code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransform
+ations.code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.cod
+e.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.c
+ode.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathproce
+ssing.code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.co
+de.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.cod
+e.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.cod
+e.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.
+code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.co
+de.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretranspare
+ncy.code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.
+code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.
+tex)))
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.cod
+e.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.
+tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version
+-0-65.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version
+-1-18.sty))
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/pgf/utilities/pgffor.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex)
+) (/Users/zyp/texlive/2026/texmf-dist/tex/latex/pgf/math/pgfmath.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex))
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex))
+
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.cod
+e.tex
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothan
+dlers.code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.cod
+e.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/librarie
+s/tikzlibrarytopaths.code.tex)))
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/libraries/pgflibraryarrows.
+meta.code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/librarie
+s/tikzlibrarypositioning.code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/librarie
+s/tikzlibraryshapes.geometric.code.tex
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibrary
+shapes.geometric.code.tex))
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pdfescape/pdfescape.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/hyperref/nameref.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/refcount/refcount.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/gettitlestring/gettitlestring.s
+ty (/Users/zyp/texlive/2026/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/hyperref/puenc.def)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/bitset/bitset.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty)))
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+))) (/Users/zyp/texlive/2026/texmf-dist/tex/latex/txfonts/t1txr.fd)
+(build_publication_latent_20261015/manuscript.aux)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/txfonts/omltxmi.fd)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/txfonts/omstxsy.fd)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/txfonts/omxtxex.fd)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/txfonts/utxexa.fd)
+(/Users/zyp/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/Users/zyp/texlive/2026/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/translations/translations-basic-d
+ictionary-english.trsl) (build_publication_latent_20261015/manuscript.out)
+(build_publication_latent_20261015/manuscript.out)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/txfonts/ot1txr.fd)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/txfonts/utxmia.fd)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/txfonts/utxsyc.fd)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/txfonts/ts1txr.fd)
+Underfull \vbox (badness 10000) has occurred while \output is active [1{/Users/
+zyp/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/Users/zyp/texli
+ve/2026/texmf-dist/fonts/enc/dvips/base/8r.enc}]
+Underfull \vbox (badness 10000) has occurred while \output is active [1{/Users/
+zyp/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc}]
+Underfull \hbox (badness 3128) in paragraph at lines 95--96
+\T1/txr/m/n/10 selected rep-re-sen-ta-tion ab-la-tions, while doc-u-ment-ing
+(./tables/publication_20261012/dataset.tex) [2] [3]
+Underfull \hbox (badness 10000) in paragraph at lines 257--259
+\T1/txr/m/n/10 where $\OMS/txsy/m/n/10 A[]$ \T1/txr/m/n/10 con-tains that ge-om
+-e-try's two an-chors.
+
+Underfull \hbox (badness 10000) in paragraph at lines 257--259
+\T1/txr/m/n/10 This step uses tar-get ex-per-i-men-tal to-tal forces only,
+
+Underfull \hbox (badness 6893) in paragraph at lines 257--259
+\T1/txr/m/n/10 with no tar-get solver la-bels. The fit-ted gains are
+
+Underfull \hbox (badness 10000) in paragraph at lines 257--259
+\T1/txr/m/n/10 0.985204, 0.962094, 0.859810, and 0.907977 for
+
+Underfull \hbox (badness 2922) in paragraph at lines 257--259
+\OT1/txr/m/n/10 (\OML/txmi/m/it/10 h; []\OT1/txr/m/n/10 ) = (0\OML/txmi/m/it/10
+ :\OT1/txr/m/n/10 02\OML/txmi/m/it/10 ; \OT1/txr/m/n/10 0)\OML/txmi/m/it/10 ; \
+OT1/txr/m/n/10 (0\OML/txmi/m/it/10 :\OT1/txr/m/n/10 02\OML/txmi/m/it/10 ; \OT1/
+txr/m/n/10 180)\OML/txmi/m/it/10 ; \OT1/txr/m/n/10 (0\OML/txmi/m/it/10 :\OT1/tx
+r/m/n/10 01\OML/txmi/m/it/10 ; \OT1/txr/m/n/10 0)\OML/txmi/m/it/10 ; \OT1/txr/m
+/n/10 (0\OML/txmi/m/it/10 :\OT1/txr/m/n/10 01\OML/txmi/m/it/10 ; \OT1/txr/m/n/1
+0 180)$\T1/txr/m/n/10 , re-
+[4] [5 <./figures/framework_20261012_restrained/revision_01/framework.pdf>]
+Underfull \hbox (badness 1852) in paragraph at lines 315--316
+[]\T1/txr/m/n/10 The ag-gre-gate im-prove-ment is not uni-form across ge-
+
+Underfull \hbox (badness 1024) in paragraph at lines 315--316
+\T1/txr/m/n/10 ome-tries. On the 17 non-anchor ob-ser-va-tions per curve,
+
+Underfull \hbox (badness 2781) in paragraph at lines 315--316
+\T1/txr/m/n/10 the 20-mm label-0 and 10-mm label-180 con-fig-u-ra-tions.
+
+Underfull \hbox (badness 3068) in paragraph at lines 315--316
+\T1/txr/m/n/10 The cor-re-spond-ing MATLAB/no-anchor RMSE pairs are
+
+Underfull \hbox (badness 1127) in paragraph at lines 315--316
+\T1/txr/m/n/10 and 0.061351/0.073031 N. The model thus im-proves two
+(./tables/publication_20261012/transfer_matched.tex)
+Underfull \hbox (badness 1331) in paragraph at lines 329--330
+\T1/txr/m/n/10 bound for all three seeds, so the source scores are ev-i-
+
+Underfull \hbox (badness 1817) in paragraph at lines 329--330
+\T1/txr/m/n/10 than ev-i-dence of con-ver-gence. \T1/cmtt/m/n/10 angle_frozen \
+T1/txr/m/n/10 achieved
+[6] (./tables/publication_20261015/latent_followup_source.tex)
+(./tables/publication_20261015/latent_followup_summary.tex)
+(./tables/publication_20261015/latent_followup_per_config.tex)
+Underfull \hbox (badness 1472) in paragraph at lines 351--352
+[]\T1/txr/m/n/10 Across the five 180/48 splits, mean pooled test $\OML/txmi/m/i
+t/10 R[]$ \T1/txr/m/n/10 is
+(./tables/publication_20261012/normal_test.tex)
+Underfull \hbox (badness 1033) in paragraph at lines 355--356
+\T1/txr/m/n/10 0.956040 for PVC, Rgui-jiao, and gui-jiao, com-pared with
+(./tables/publication_20261012/six_groups.tex) [7]
+(./tables/publication_20261012/representation_ablation.tex)
+(./tables/publication_20261012/robust_correction.tex) [8 <./figures/publication
+_20261012_final/target_curves.pdf>] [9 <./figures/latent_followup_20261015/late
+nt_followup_target_curves.pdf>]
+
+LaTeX Warning: Reference `app:latent_pilot' on page 10 undefined on input line 
+414.
+
+[10]
+Underfull \vbox (badness 10000) has occurred while \output is active [11]
+[12 <./figures/publication_20261012_final/test_errors.pdf>] [13 <./figures/meth
+od_differences_20261012/revision_01/normal_group_gains.pdf>] [14 <./figures/met
+hod_differences_20261012/revision_01/normal_group_detail.pdf>]
+Underfull \hbox (badness 1400) in paragraph at lines 447--448
+\T1/txr/m/n/10 anchor sur-ro-gate reaches $\OML/txmi/m/it/10 R[] \OT1/txr/m/n/1
+0 = 0\OML/txmi/m/it/10 :\OT1/txr/m/n/10 974759$ \T1/txr/m/n/10 and RMSE $\OT1/t
+xr/m/n/10 =
+
+Underfull \hbox (badness 1810) in paragraph at lines 447--448
+\T1/txr/m/n/10 MAT-LAB. Eight high-velocity an-chors worsen RMSE to
+
+Underfull \hbox (badness 3168) in paragraph at lines 454--455
+[][]\T1/txr/m/n/10 [TODO: Con-firm au-thor con-tri-bu-tions and up-date the
+
+Underfull \hbox (badness 10000) in paragraph at lines 460--461
+\T1/cmtt/m/n/10 results.json\T1/txr/m/n/10 , \T1/cmtt/m/n/10 tables.tex\T1/txr/
+m/n/10 , \T1/cmtt/m/n/10 split_manifest.json\T1/txr/m/n/10 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 460--461
+\T1/cmtt/m/n/10 protocol.json\T1/txr/m/n/10 , se-lec-tion records, point-wise p
+re-dic-
+
+Underfull \hbox (badness 3439) in paragraph at lines 460--461
+\T1/txr/m/n/10 tions, and fit-ted ar-ti-facts. The pro-to-col records code
+
+Underfull \hbox (badness 10000) in paragraph at lines 460--461
+\T1/cmtt/m/n/10 regime_predictor.py\T1/txr/m/n/10 ; \T1/cmtt/m/n/10 representat
+ion_ablation_v2
+
+Underfull \hbox (badness 1953) in paragraph at lines 460--461
+\T1/txr/m/n/10 con-tains the ab-la-tion re-sults, se-lec-tions, pre-dic-tions, 
+and
+
+Underfull \hbox (badness 4441) in paragraph at lines 460--461
+\T1/txr/m/n/10 regime re-sults. The sep-a-rate \T1/cmtt/m/n/10 robust_component
+s_v2
+
+Underfull \hbox (badness 10000) in paragraph at lines 460--461
+\T1/txr/m/n/10 bun-dle records the flexible-correction search, orig-i-nal
+
+Underfull \hbox (badness 7685) in paragraph at lines 460--461
+\T1/txr/m/n/10 ex-per-i-men-tal row iden-ti-fiers, pre-dic-tions, and ver-i-fi-
+ca-
+
+Underfull \hbox (badness 1917) in paragraph at lines 460--461
+\T1/txr/m/n/10 tion. The solver-embedded la-tent follow-up is archived
+
+Underfull \hbox (badness 5939) in paragraph at lines 460--461
+\T1/txr/m/n/10 in \T1/cmtt/m/n/10 latent_science_20261013_followup\T1/txr/m/n/1
+0 , in-clud-ing its
+
+Underfull \hbox (badness 6961) in paragraph at lines 460--461
+\T1/txr/m/n/10 pre-registered man-i-fest, source-only check-points, freeze
+(./tables/publication_20261012/normal_train.tex) [15]
+
+LaTeX Warning: Reference `tab:latent_pilot_summary' on page 16 undefined on inp
+ut line 480.
+
+
+LaTeX Warning: Reference `fig:latent_pilot_curves' on page 16 undefined on inpu
+t line 480.
+
+(./tables/publication_20261015/latent_pilot_summary.tex)
+Underfull \hbox (badness 2529) in paragraph at lines 493--493
+[]\T1/txr/bx/n/10 Historical la-tent physics-embedded neu-ral
+[16]
+Underfull \vbox (badness 3690) has occurred while \output is active [17 <../myp
+roject/experiment_results/latent_science_20261013/pilot_comparison/figures/targ
+et_force_residual.pdf>] [18] [19]
+(build_publication_latent_20261015/manuscript.aux)
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `manuscript.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+ )
+(see the transcript file for additional information)
+pdfTeX warning (dest): name{figure.83} has been referenced but does not exist, 
+replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.97} has been referenced but does not exi
+st, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.81} has been referenced but does not exi
+st, replaced by a fixed one
+
+</Users/zyp/texlive/2026/texmf-dist/fonts/type1/public/txfonts/rtcxr.pfb></User
+s/zyp/texlive/2026/texmf-dist/fonts/type1/public/txfonts/rtxbmi.pfb></Users/zyp
+/texlive/2026/texmf-dist/fonts/type1/public/txfonts/rtxi.pfb></Users/zyp/texliv
+e/2026/texmf-dist/fonts/type1/public/txfonts/rtxmi.pfb></Users/zyp/texlive/2026
+/texmf-dist/fonts/type1/public/txfonts/rtxr.pfb></Users/zyp/texlive/2026/texmf-
+dist/fonts/type1/public/cm-super/sftt0800.pfb></Users/zyp/texlive/2026/texmf-di
+st/fonts/type1/public/cm-super/sftt1000.pfb></Users/zyp/texlive/2026/texmf-dist
+/fonts/type1/public/txfonts/txbsy.pfb></Users/zyp/texlive/2026/texmf-dist/fonts
+/type1/public/txfonts/txex.pfb></Users/zyp/texlive/2026/texmf-dist/fonts/type1/
+public/txfonts/txsy.pfb></Users/zyp/texlive/2026/texmf-dist/fonts/type1/urw/tim
+es/utmb8a.pfb></Users/zyp/texlive/2026/texmf-dist/fonts/type1/urw/times/utmr8a.
+pfb></Users/zyp/texlive/2026/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on build_publication_latent_20261015/manuscript.pdf (20 pages, 3
+82481 bytes).
+Transcript written on build_publication_latent_20261015/manuscript.log.
+Latexmk: Getting log file 'build_publication_latent_20261015/manuscript.log'
+Latexmk: Examining 'build_publication_latent_20261015/manuscript.fls'
+Latexmk: Examining 'build_publication_latent_20261015/manuscript.log'
+Latexmk: References changed.
+Latexmk: References changed.
+Latexmk: Log file says output to 'build_publication_latent_20261015/manuscript.pdf'
+Latexmk: Log file says output to 'build_publication_latent_20261015/manuscript.pdf'
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Changed files or newly in use/created:
+  build_publication_latent_20261015/manuscript.aux
+  build_publication_latent_20261015/manuscript.out
+
+------------
+Run number 2 of rule 'pdflatex'
+------------
+------------
+Running '/Users/zyp/texlive/2026/bin/universal-darwin/pdflatex  -interaction=nonstopmode -halt-on-error -recorder -output-directory="build_publication_latent_20261015"  "manuscript.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./manuscript.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/elsarticle/elsarticle.cls
+Document Class: elsarticle 2026/01/09, 3.5: Elsevier Ltd
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/base/fontenc.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/l3kernel/expl3.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def))
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/l3packages/xparse/xparse.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/base/size10.clo))
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/graphics/graphicx.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/graphics/keyval.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/graphics/graphics.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/graphics/trig.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+(build_publication_latent_20261015/manuscript.spl)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/natbib/natbib.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/geometry/geometry.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/base/fleqn.clo))
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/txfonts/txfonts.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/amsmath/amstext.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/multirow/multirow.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/siunitx/siunitx.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/translations/translations.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/infwarerr/infwarerr.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)))
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/tools/array.sty))
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/url/url.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.te
+x)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def
+) (/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/pgf.revision.tex)))
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfil
+tered.code.tex))
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-pdftex.d
+ef
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-p
+df.def)))
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.
+code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.
+code.tex))
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex
+)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.
+tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic
+.code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigo
+nometric.code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.rando
+m.code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.compa
+rison.code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.
+code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round
+.code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.
+code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integ
+erarithmetics.code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex)
+) (/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfint.code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.co
+de.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconst
+ruct.code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage
+.code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.co
+de.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicst
+ate.code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransform
+ations.code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.cod
+e.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.c
+ode.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathproce
+ssing.code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.co
+de.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.cod
+e.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.cod
+e.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.
+code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.co
+de.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretranspare
+ncy.code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.
+code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.
+tex)))
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.cod
+e.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.
+tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version
+-0-65.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version
+-1-18.sty))
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/pgf/utilities/pgffor.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex)
+) (/Users/zyp/texlive/2026/texmf-dist/tex/latex/pgf/math/pgfmath.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex))
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex))
+
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.cod
+e.tex
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothan
+dlers.code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.cod
+e.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/librarie
+s/tikzlibrarytopaths.code.tex)))
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/libraries/pgflibraryarrows.
+meta.code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/librarie
+s/tikzlibrarypositioning.code.tex)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/librarie
+s/tikzlibraryshapes.geometric.code.tex
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibrary
+shapes.geometric.code.tex))
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/pdfescape/pdfescape.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/hyperref/nameref.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/refcount/refcount.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/gettitlestring/gettitlestring.s
+ty (/Users/zyp/texlive/2026/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/hyperref/puenc.def)
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/bitset/bitset.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty)))
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+
+(/Users/zyp/texlive/2026/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+))) (/Users/zyp/texlive/2026/texmf-dist/tex/latex/txfonts/t1txr.fd)
+(build_publication_latent_20261015/manuscript.aux)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/txfonts/omltxmi.fd)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/txfonts/omstxsy.fd)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/txfonts/omxtxex.fd)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/txfonts/utxexa.fd)
+(/Users/zyp/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/Users/zyp/texlive/2026/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/translations/translations-basic-d
+ictionary-english.trsl) (build_publication_latent_20261015/manuscript.out)
+(build_publication_latent_20261015/manuscript.out)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/txfonts/ot1txr.fd)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/txfonts/utxmia.fd)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/txfonts/utxsyc.fd)
+(/Users/zyp/texlive/2026/texmf-dist/tex/latex/txfonts/ts1txr.fd)
+Underfull \vbox (badness 10000) has occurred while \output is active [1{/Users/
+zyp/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/Users/zyp/texli
+ve/2026/texmf-dist/fonts/enc/dvips/base/8r.enc}]
+Underfull \vbox (badness 10000) has occurred while \output is active [1{/Users/
+zyp/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc}]
+Underfull \hbox (badness 3128) in paragraph at lines 95--96
+\T1/txr/m/n/10 selected rep-re-sen-ta-tion ab-la-tions, while doc-u-ment-ing
+(./tables/publication_20261012/dataset.tex) [2] [3]
+Underfull \hbox (badness 10000) in paragraph at lines 257--259
+\T1/txr/m/n/10 where $\OMS/txsy/m/n/10 A[]$ \T1/txr/m/n/10 con-tains that ge-om
+-e-try's two an-chors.
+
+Underfull \hbox (badness 10000) in paragraph at lines 257--259
+\T1/txr/m/n/10 This step uses tar-get ex-per-i-men-tal to-tal forces only,
+
+Underfull \hbox (badness 6893) in paragraph at lines 257--259
+\T1/txr/m/n/10 with no tar-get solver la-bels. The fit-ted gains are
+
+Underfull \hbox (badness 10000) in paragraph at lines 257--259
+\T1/txr/m/n/10 0.985204, 0.962094, 0.859810, and 0.907977 for
+
+Underfull \hbox (badness 2922) in paragraph at lines 257--259
+\OT1/txr/m/n/10 (\OML/txmi/m/it/10 h; []\OT1/txr/m/n/10 ) = (0\OML/txmi/m/it/10
+ :\OT1/txr/m/n/10 02\OML/txmi/m/it/10 ; \OT1/txr/m/n/10 0)\OML/txmi/m/it/10 ; \
+OT1/txr/m/n/10 (0\OML/txmi/m/it/10 :\OT1/txr/m/n/10 02\OML/txmi/m/it/10 ; \OT1/
+txr/m/n/10 180)\OML/txmi/m/it/10 ; \OT1/txr/m/n/10 (0\OML/txmi/m/it/10 :\OT1/tx
+r/m/n/10 01\OML/txmi/m/it/10 ; \OT1/txr/m/n/10 0)\OML/txmi/m/it/10 ; \OT1/txr/m
+/n/10 (0\OML/txmi/m/it/10 :\OT1/txr/m/n/10 01\OML/txmi/m/it/10 ; \OT1/txr/m/n/1
+0 180)$\T1/txr/m/n/10 , re-
+[4] [5 <./figures/framework_20261012_restrained/revision_01/framework.pdf>]
+Underfull \hbox (badness 1852) in paragraph at lines 315--316
+[]\T1/txr/m/n/10 The ag-gre-gate im-prove-ment is not uni-form across ge-
+
+Underfull \hbox (badness 1024) in paragraph at lines 315--316
+\T1/txr/m/n/10 ome-tries. On the 17 non-anchor ob-ser-va-tions per curve,
+
+Underfull \hbox (badness 2781) in paragraph at lines 315--316
+\T1/txr/m/n/10 the 20-mm label-0 and 10-mm label-180 con-fig-u-ra-tions.
+
+Underfull \hbox (badness 3068) in paragraph at lines 315--316
+\T1/txr/m/n/10 The cor-re-spond-ing MATLAB/no-anchor RMSE pairs are
+
+Underfull \hbox (badness 1127) in paragraph at lines 315--316
+\T1/txr/m/n/10 and 0.061351/0.073031 N. The model thus im-proves two
+(./tables/publication_20261012/transfer_matched.tex)
+Underfull \hbox (badness 1331) in paragraph at lines 329--330
+\T1/txr/m/n/10 bound for all three seeds, so the source scores are ev-i-
+
+Underfull \hbox (badness 1817) in paragraph at lines 329--330
+\T1/txr/m/n/10 than ev-i-dence of con-ver-gence. \T1/cmtt/m/n/10 angle_frozen \
+T1/txr/m/n/10 achieved
+[6] (./tables/publication_20261015/latent_followup_source.tex)
+(./tables/publication_20261015/latent_followup_summary.tex)
+(./tables/publication_20261015/latent_followup_per_config.tex)
+Underfull \hbox (badness 1472) in paragraph at lines 351--352
+[]\T1/txr/m/n/10 Across the five 180/48 splits, mean pooled test $\OML/txmi/m/i
+t/10 R[]$ \T1/txr/m/n/10 is
+(./tables/publication_20261012/normal_test.tex)
+Underfull \hbox (badness 1033) in paragraph at lines 355--356
+\T1/txr/m/n/10 0.956040 for PVC, Rgui-jiao, and gui-jiao, com-pared with
+(./tables/publication_20261012/six_groups.tex) [7]
+(./tables/publication_20261012/representation_ablation.tex)
+(./tables/publication_20261012/robust_correction.tex) [8 <./figures/publication
+_20261012_final/target_curves.pdf>] [9 <./figures/latent_followup_20261015/late
+nt_followup_target_curves.pdf>] [10]
+Underfull \vbox (badness 10000) has occurred while \output is active [11]
+[12 <./figures/publication_20261012_final/test_errors.pdf>] [13 <./figures/meth
+od_differences_20261012/revision_01/normal_group_gains.pdf>] [14 <./figures/met
+hod_differences_20261012/revision_01/normal_group_detail.pdf>]
+Underfull \hbox (badness 1400) in paragraph at lines 447--448
+\T1/txr/m/n/10 anchor sur-ro-gate reaches $\OML/txmi/m/it/10 R[] \OT1/txr/m/n/1
+0 = 0\OML/txmi/m/it/10 :\OT1/txr/m/n/10 974759$ \T1/txr/m/n/10 and RMSE $\OT1/t
+xr/m/n/10 =
+
+Underfull \hbox (badness 1810) in paragraph at lines 447--448
+\T1/txr/m/n/10 MAT-LAB. Eight high-velocity an-chors worsen RMSE to
+
+Underfull \hbox (badness 3168) in paragraph at lines 454--455
+[][]\T1/txr/m/n/10 [TODO: Con-firm au-thor con-tri-bu-tions and up-date the
+
+Underfull \hbox (badness 10000) in paragraph at lines 460--461
+\T1/cmtt/m/n/10 results.json\T1/txr/m/n/10 , \T1/cmtt/m/n/10 tables.tex\T1/txr/
+m/n/10 , \T1/cmtt/m/n/10 split_manifest.json\T1/txr/m/n/10 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 460--461
+\T1/cmtt/m/n/10 protocol.json\T1/txr/m/n/10 , se-lec-tion records, point-wise p
+re-dic-
+
+Underfull \hbox (badness 3439) in paragraph at lines 460--461
+\T1/txr/m/n/10 tions, and fit-ted ar-ti-facts. The pro-to-col records code
+
+Underfull \hbox (badness 10000) in paragraph at lines 460--461
+\T1/cmtt/m/n/10 regime_predictor.py\T1/txr/m/n/10 ; \T1/cmtt/m/n/10 representat
+ion_ablation_v2
+
+Underfull \hbox (badness 1953) in paragraph at lines 460--461
+\T1/txr/m/n/10 con-tains the ab-la-tion re-sults, se-lec-tions, pre-dic-tions, 
+and
+
+Underfull \hbox (badness 4441) in paragraph at lines 460--461
+\T1/txr/m/n/10 regime re-sults. The sep-a-rate \T1/cmtt/m/n/10 robust_component
+s_v2
+
+Underfull \hbox (badness 10000) in paragraph at lines 460--461
+\T1/txr/m/n/10 bun-dle records the flexible-correction search, orig-i-nal
+
+Underfull \hbox (badness 7685) in paragraph at lines 460--461
+\T1/txr/m/n/10 ex-per-i-men-tal row iden-ti-fiers, pre-dic-tions, and ver-i-fi-
+ca-
+
+Underfull \hbox (badness 1917) in paragraph at lines 460--461
+\T1/txr/m/n/10 tion. The solver-embedded la-tent follow-up is archived
+
+Underfull \hbox (badness 5939) in paragraph at lines 460--461
+\T1/txr/m/n/10 in \T1/cmtt/m/n/10 latent_science_20261013_followup\T1/txr/m/n/1
+0 , in-clud-ing its
+
+Underfull \hbox (badness 6961) in paragraph at lines 460--461
+\T1/txr/m/n/10 pre-registered man-i-fest, source-only check-points, freeze
+(./tables/publication_20261012/normal_train.tex) [15]
+(./tables/publication_20261015/latent_pilot_summary.tex)
+Underfull \hbox (badness 2529) in paragraph at lines 493--493
+[]\T1/txr/bx/n/10 Historical la-tent physics-embedded neu-ral
+[16]
+Underfull \vbox (badness 3690) has occurred while \output is active [17 <../myp
+roject/experiment_results/latent_science_20261013/pilot_comparison/figures/targ
+et_force_residual.pdf>] [18] [19]
+(build_publication_latent_20261015/manuscript.aux) )
+(see the transcript file for additional information)</Users/zyp/texlive/2026/te
+xmf-dist/fonts/type1/public/txfonts/rtcxr.pfb></Users/zyp/texlive/2026/texmf-di
+st/fonts/type1/public/txfonts/rtxbmi.pfb></Users/zyp/texlive/2026/texmf-dist/fo
+nts/type1/public/txfonts/rtxi.pfb></Users/zyp/texlive/2026/texmf-dist/fonts/typ
+e1/public/txfonts/rtxmi.pfb></Users/zyp/texlive/2026/texmf-dist/fonts/type1/pub
+lic/txfonts/rtxr.pfb></Users/zyp/texlive/2026/texmf-dist/fonts/type1/public/cm-
+super/sftt0800.pfb></Users/zyp/texlive/2026/texmf-dist/fonts/type1/public/cm-su
+per/sftt1000.pfb></Users/zyp/texlive/2026/texmf-dist/fonts/type1/public/txfonts
+/txbsy.pfb></Users/zyp/texlive/2026/texmf-dist/fonts/type1/public/txfonts/txex.
+pfb></Users/zyp/texlive/2026/texmf-dist/fonts/type1/public/txfonts/txsy.pfb></U
+sers/zyp/texlive/2026/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></Users/zyp/t
+exlive/2026/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></Users/zyp/texlive/202
+6/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on build_publication_latent_20261015/manuscript.pdf (20 pages, 3
+82103 bytes).
+Transcript written on build_publication_latent_20261015/manuscript.log.
+Latexmk: Getting log file 'build_publication_latent_20261015/manuscript.log'
+Latexmk: Examining 'build_publication_latent_20261015/manuscript.fls'
+Latexmk: Examining 'build_publication_latent_20261015/manuscript.log'
+Latexmk: Log file says output to 'build_publication_latent_20261015/manuscript.pdf'
+Latexmk: Log file says output to 'build_publication_latent_20261015/manuscript.pdf'
+Latexmk: All targets (build_publication_latent_20261015/manuscript.pdf) are up-to-date
+Latexmk: Undoing directory change
+

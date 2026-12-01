@@ -1,0 +1,119 @@
+{
+  "python": "/Users/zyp/miniforge3/bin/python",
+  "numpy_version": "2.5.1",
+  "csv_metric_recomputation": {
+    "method": "csv.DictReader + math.fsum; does not call base.metrics",
+    "rows": 76,
+    "per_curve_n": 19,
+    "metric_comparisons": 120,
+    "maximum_absolute_difference": 1.1102230246251565e-16,
+    "absolute_tolerance": 1e-12,
+    "passed": true
+  },
+  "csv_labels_match_mat": true,
+  "target_label_isolation": {
+    "all_target_y_columns_delta": 1000.0,
+    "full_pipeline_rerun": true,
+    "selection_exactly_equal": true,
+    "all_predictions_exactly_equal": true
+  },
+  "source_whole_velocity_folds": [
+    {
+      "fold": 0,
+      "train_n": 120,
+      "validation_n": 32,
+      "velocity_overlap": false
+    },
+    {
+      "fold": 1,
+      "train_n": 120,
+      "validation_n": 32,
+      "velocity_overlap": false
+    },
+    {
+      "fold": 2,
+      "train_n": 120,
+      "validation_n": 32,
+      "velocity_overlap": false
+    },
+    {
+      "fold": 3,
+      "train_n": 120,
+      "validation_n": 32,
+      "velocity_overlap": false
+    },
+    {
+      "fold": 4,
+      "train_n": 128,
+      "validation_n": 24,
+      "velocity_overlap": false
+    }
+  ],
+  "curve_metadata": {
+    "0": {
+      "width_m": 0.02,
+      "target_initial_angles_deg": [
+        [
+          20.0,
+          120.0,
+          240.0
+        ]
+      ]
+    },
+    "1": {
+      "width_m": 0.02,
+      "target_initial_angles_deg": [
+        [
+          60.0,
+          180.0,
+          300.0
+        ]
+      ]
+    },
+    "2": {
+      "width_m": 0.01,
+      "target_initial_angles_deg": [
+        [
+          60.0,
+          120.0,
+          240.0
+        ]
+      ]
+    },
+    "3": {
+      "width_m": 0.01,
+      "target_initial_angles_deg": [
+        [
+          60.0,
+          180.0,
+          300.0
+        ]
+      ]
+    }
+  },
+  "regression_checks": {
+    "all_48_candidates_fail": "passed",
+    "all_modes_unidentifiable_csv": "passed",
+    "full_source_refit_failure_fallback": "passed",
+    "existing_directories_reject_overwrite": "passed"
+  },
+  "no_synthetic_failures": [
+    {
+      "error_type": "LinAlgError",
+      "error": "Singular matrix. The matrix of monomials evaluated at the data point coordinates does not have full column rank (2/3).",
+      "count": 32
+    }
+  ],
+  "sha256": {
+    "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/representation_ablation.py": "b02582c0e6554ef2c853aef3eead46626815883bde48a8ddbcea2bcaa6c9b84e",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/component_distillation.py": "aaaa5583efa3d7deef9bc5f8d94b9b27f4b04a4cd8a3b7050b8b4dda7bf7d8be",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/source_only_distillation.py": "e72619f650c8e5ea4e854aac881e91a3e65ec10cf970ea3b0459176edf168fac",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/data/pinn_training_data.mat": "79c55a367e4b9b54169ea11a425239ef437dd48d94113090ad1d3e38494aaff9",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/data/pinn_training_data_synth.mat": "605bfa7d081b87ffbdfee8f76cafcf0885432fc77b2e1914cb15f9c603b89f84",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/representation_ablation_v2/predictions.csv": "105950378cc8c665c5deb82a57692a9df1d271990b658157e2e612bab75f45be",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/representation_ablation_v2/selection.json": "69b761ead2f9ed74a70845af8a016c0a98d182b47866de0850d71cc4f947893c",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/representation_ablation_v2/results.json": "7a61c86b6de599fe5ce35996242fdb2e2c8f32c8fdcf8b13c33865f4f8bf6a85",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/representation_ablation_v2/csv_metrics_recomputed.csv": "4d1cffde26ae070d994fbc2678def4db5e163d68910cc051b8a0a1f2c7b27e14"
+  },
+  "scipy_version": "1.18.0"
+}

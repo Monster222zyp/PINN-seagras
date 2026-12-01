@@ -1,0 +1,69 @@
+{
+  "status": "pass",
+  "source_hashes_unchanged": true,
+  "exact_detailed_csv_point_checks": 158,
+  "all_40_modular_test_appearances_present_in_both_quantities": true,
+  "per_seed_deltas_and_all_12_mean_sample_sd_intervals_independently_checked": true,
+  "existing_output_refusal_test": {
+    "returncode": 2,
+    "message_contains": "Refusing existing output directory"
+  },
+  "pdf_render_engine": "Poppler pdftoppm",
+  "pdf_render_dpi": 220,
+  "images_opened_and_visually_inspected": [
+    "normal_group_gains_pdf_render.png",
+    "normal_group_detail_pdf_render.png"
+  ],
+  "visual_findings": {
+    "gains": "All six groups and five paired values per group visible; zero references, negative PVC20 mean, and mean +/- SD are legible; no clipping or label collisions.",
+    "detail": "Both orientations retain all held-out predictions and shared scales; signed residuals expose improvement and worsening. Marker offsets are disclosed. No clipping or label collisions."
+  },
+  "figures": {
+    "normal_group_gains": {
+      "pdf_page_size_pts": [
+        520.05,
+        286.299
+      ],
+      "embedded_font_rows": [
+        "GLIIIY+STIXGeneral-Regular           CID TrueType      Identity-H       yes yes yes     17  0",
+        "FHSVDR+STIXGeneral-Regular           CID TrueType      Identity-H       yes yes yes     24  0",
+        "GHKBDO+STIXGeneral-Italic            CID TrueType      Identity-H       yes yes yes     31  0"
+      ],
+      "pdf_raster_image_count": 0,
+      "svg_raster_image_count": 0,
+      "png": {
+        "size_pixels": [
+          4333,
+          2385
+        ],
+        "dpi": [
+          599.9988,
+          599.9988
+        ]
+      }
+    },
+    "normal_group_detail": {
+      "pdf_page_size_pts": [
+        520.05,
+        425.197
+      ],
+      "embedded_font_rows": [
+        "DXZXUV+STIXGeneral-Regular           CID TrueType      Identity-H       yes yes yes     25  0",
+        "FHSVDR+STIXGeneral-Regular           CID TrueType      Identity-H       yes yes yes     32  0",
+        "BDMEDN+STIXGeneral-Italic            CID TrueType      Identity-H       yes yes yes     39  0"
+      ],
+      "pdf_raster_image_count": 0,
+      "svg_raster_image_count": 0,
+      "png": {
+        "size_pixels": [
+          4333,
+          3543
+        ],
+        "dpi": [
+          599.9988,
+          599.9988
+        ]
+      }
+    }
+  }
+}

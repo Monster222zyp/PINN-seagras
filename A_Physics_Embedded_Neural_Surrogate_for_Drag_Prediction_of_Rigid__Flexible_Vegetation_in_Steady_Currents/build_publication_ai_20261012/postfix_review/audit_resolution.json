@@ -1,0 +1,47 @@
+{
+  "status": "PASS_WITH_DISCLOSED_EDITORIAL_ITEMS",
+  "scope": "Targeted follow-up of the independent final publication audit; original reports preserved. No experiments or model runs.",
+  "pdf": "build_publication_ai_20261012/manuscript.pdf",
+  "pdf_sha256": "afc84206df9c6a99ff57c63560651071b4ef277e7539ffd8700851f1292b701d",
+  "manuscript_sha256": "bfa0cc3123e391113262611619a6ad2ef5b795db46ca2ef0fecb0f26a62137a8",
+  "trace": "build_publication_ai_20261012/figure_table_trace_final.json",
+  "trace_sha256": "c3efec632cf76d21798890b14854c1f59ad3377f61ea7175d9eecf7cb6899ac5",
+  "independent_numeric_report": "build_publication_ai_20261012/review/numeric_audit.json",
+  "independent_visual_report": "build_publication_ai_20261012/review/final_visual_review.json",
+  "numeric_review": {
+    "status": "PASS",
+    "scalar_comparisons": 2151,
+    "maximum_absolute_difference": 4.440892098500626e-16,
+    "comparison_manifest_files_unchanged": 38,
+    "limitation": "Training summaries were recomputed from saved per-seed metrics; pointwise training predictions are unavailable."
+  },
+  "resolved_findings": [
+    {
+      "finding": "Six stale manuscript hash bindings in figure_table_trace.json.",
+      "resolution": "Use figure_table_trace_final.json, generated against the current manuscript. Recursive comparison shows exactly six changes: the top-level manuscript SHA-256 and five figure source_tex SHA-256 values. Captions, citing paragraphs, asset records and all other trace content are identical.",
+      "final_trace_hash_records_verified": 50,
+      "uncited_artifacts": 0,
+      "status": "RESOLVED"
+    },
+    {
+      "finding": "Email placeholder printed literal LaTeX commands on physical PDF page 2.",
+      "resolution": "Moved the author-confirmation TODO from ead into the normal correspondence footnote and rebuilt. Opened changed page-02.png and page-03.png with the image Read tool; neither has clipping, text overlap or table collisions. Literal command text is absent.",
+      "pages_visually_rechecked": [2, 3],
+      "additional_framework_page_inspected": 5,
+      "other_pages_pixel_identical_to_independently_reviewed_pdf": 13,
+      "status": "RESOLVED"
+    }
+  ],
+  "build": {
+    "pages": 15,
+    "latex_package_warnings": 0,
+    "overfull_boxes": 0,
+    "underfull_hboxes": 23,
+    "underfull_vboxes": 3
+  },
+  "remaining_limitations": [
+    "Author/correspondence, CRediT, funding, competing interests, release information and preceding-study bibliography TODOs remain for the authors.",
+    "Decorative teal has documented 2.82:1 contrast against white; dark labels, outlines, icons and stage numbers provide secondary identification. The quantitative blue/orange/purple palette passed its separate validator.",
+    "Presentation and trace verification do not establish submission readiness or remove the scientific limitations stated in the manuscript."
+  ]
+}

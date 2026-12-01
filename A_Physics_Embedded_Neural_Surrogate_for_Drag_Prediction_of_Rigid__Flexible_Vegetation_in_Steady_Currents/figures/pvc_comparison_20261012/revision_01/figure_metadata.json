@@ -1,0 +1,135 @@
+{
+  "source_directory": "/Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/regime_comparison_v2",
+  "source_sha256": {
+    "predictions.csv": "aea462308ca2ab78913bc9c488a391b15a2fd943930455223953c4e778d8b4b9",
+    "six_group_test_metrics.csv": "402dc2c31b9004c1177d4b428951802a916c5168b9e2483c90c0c92f4372d5bb",
+    "six_group_test_summary.json": "a27683580f6a6fa99823e6eb2d1819dbb275e8da2e9ec5617a0e308b544f12d0"
+  },
+  "read_only_reference_sha256": {
+    "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/PUBLICATION_REVIEW_CRITERIA.md": "8d830cfaeb490dc6814f6df6035982dc5de6ed4e5771cabb6ff01ecfb466346b",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/scripts/plot_method_differences.py": "1d023f9424b971f6674603b8eb3a19a26ff9866085b9848aece7ea5cb61caa21",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/method_differences_20261012/revision_01/analysis.json": "3785deb4c8d9c455658d8337fcb3aa67a1a08e966ae6363d0a02b03a76db67b3",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/method_differences_20261012/revision_01/asset_sha256.json": "22368c9f107e2e553092a36262f8a0094c3c33aa8d7faafd9510cdaa5f77edad",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/method_differences_20261012/revision_01/figure_metadata.json": "4c3e0360909f3db61bd9ab3afc76f2c49ff3ea1149150c07c5a3a220ec02991e",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/method_differences_20261012/revision_01/formulas.json": "9c3f9b9621df57b3f464335fdcae31001d14f7a2dad9c5b5660ad5206f803938",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/method_differences_20261012/revision_01/independent_checks.json": "fd918e7da0c6ee99e9b240056614de52254d8d2db5075aeb24140f7c081b19a2",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/method_differences_20261012/revision_01/independent_verification.json": "6fdcacf1bdbcf7581ea19cd07649e5fed9c9f8a5e068dcb4aa29e1ac2b218bdb",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/method_differences_20261012/revision_01/layout_checks.json": "58f889754c2d5711d23d5406ab7ac77f97ec4a15d9ce9ab6db69edc4c7590032",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/method_differences_20261012/revision_01/normal_group_detail.pdf": "a7dc91f3db65e52f383c90a938ba0b2c3dedc13339593d6b1d4034a30db6c4ff",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/method_differences_20261012/revision_01/normal_group_detail.png": "16510bd6e14535fb9dc0ad689328199a6ded79e51778208bc3c9853007400327",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/method_differences_20261012/revision_01/normal_group_detail.svg": "c82bf365844e0011f73f5e0543ec0ebd4163584d72dcab74028963ee4b12ed89",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/method_differences_20261012/revision_01/normal_group_detail_pdf_render.png": "6905f5375669b13173f19c83517413795ce14facf608521c102c40c2e3a0c6b7",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/method_differences_20261012/revision_01/normal_group_detail_points.csv": "12aa02cd1338b531e984d846cb1cb38aa3b075be5e6e719eff020e79ce816cfe",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/method_differences_20261012/revision_01/normal_group_detail_preview.png": "7f69ac125f28e4a02bb4a3673e0ae7a0eb37245d7391ea26647846219a99b46c",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/method_differences_20261012/revision_01/normal_group_detail_test_appearances.csv": "91f97a631a9be8fde422b50667a7d8e322604c274671cbd5230ab233d845ce33",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/method_differences_20261012/revision_01/normal_group_gains.pdf": "80fad10c133ace1ea9970f08ca9ce374f3f2f743e31a032703280726447c6502",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/method_differences_20261012/revision_01/normal_group_gains.png": "c432e75375a6c9d84aeb1e6965f92030e7123c9941c1b649807e3141f356fed9",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/method_differences_20261012/revision_01/normal_group_gains.svg": "33e4dc1a9b8b5b407b5b1a9cc4617c69aba2f6a8f768242c87601ddab2f3aaed",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/method_differences_20261012/revision_01/normal_group_gains_intervals.csv": "d5dbe6c499bab64582dab895a35bf8721fc99e10b93285b28771ece3b144fb86",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/method_differences_20261012/revision_01/normal_group_gains_pdf_render.png": "7864b7508d0a25ba6dc5ebe8af6e77d6ab1c5c0a14e3d7c79eae716d1a4cfe51",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/method_differences_20261012/revision_01/normal_group_gains_per_seed.csv": "920a7fd4e7b7c92a4b604e6dfbebc47e8f53650115b283e4c8005881428cd744",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/method_differences_20261012/revision_01/normal_group_gains_preview.png": "0e5e9472a927a8dd43e9fcd3388eb307eca6cfba65b7520e356cea013c6e02ea",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/method_differences_20261012/revision_01/numerical_checks.json": "8fde09fecf27a2976d6218ae4f0010256b47ca2938eeb49df5ce1a9f28f973b6",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/method_differences_20261012/revision_01/palette_validation.json": "f27f6270876fbb63eaa1b64002f6873115ef13edb63d7db250938013ef5de9c9",
+    "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/method_differences_20261012/revision_01/proposed_captions.json": "755aa1c17ed4140b0abed284f056d5b2610515beb873ad60aa4a6700567d7fb3"
+  },
+  "script_path": "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/pvc_comparison_20261012/revision_01/plot_pvc_comparison.py",
+  "script_sha256": "d53eaa0d93557c3528729005e282368ccd93584bf8a01e8ec8ecfb3616598df0",
+  "reproduce_command": "/Users/zyp/miniforge3/bin/python /Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/pvc_comparison_20261012/revision_01/plot_pvc_comparison.py --source /Users/zyp/Documents/GitHub/PINN-seagras/myproject/experiment_results/no_anchor_20261008/regime_comparison_v2 --output /Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/pvc_comparison_20261012/revision_02 --palette-validator /private/tmp/claude-501/bundled-skills/2.1.258/9abc34eb3f58e3d3b9e7f1bf41017c01/dataviz/scripts/validate_palette.js --node '/Applications/AI\u5de5\u5177\u7bb1.app/Contents/Resources/AIToolsServer/node_runtime/node'",
+  "overwrite_policy": "Reject existing output directory, even if empty; choose a fresh revision.",
+  "runtime": {
+    "python": "3.13.13",
+    "numpy": "2.5.1",
+    "matplotlib": "3.11.1"
+  },
+  "font": {
+    "family": "STIXGeneral",
+    "path": "/Users/zyp/miniforge3/lib/python3.13/site-packages/matplotlib/mpl-data/fonts/ttf/STIXGeneral.ttf",
+    "minimum_pt": 8.5,
+    "pdf_fonttype": 42
+  },
+  "pdffonts_output": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nEHYZHW+STIXGeneral-Regular           CID TrueType      Identity-H       yes yes yes     35  0\nFOHVCW+STIXGeneral-Regular           CID TrueType      Identity-H       yes yes yes     42  0\nBDMEDN+STIXGeneral-Italic            CID TrueType      Identity-H       yes yes yes     49  0\n",
+  "dimensions": {
+    "physical_width_mm": 300.0,
+    "physical_height_mm": 178.0,
+    "png_pixels": [
+      5314,
+      3153
+    ],
+    "png_dpi": [
+      450.0118,
+      450.0118
+    ]
+  },
+  "display": {
+    "seed_offsets_m_s": {
+      "1": -0.008,
+      "7": -0.004,
+      "42": 0.0,
+      "123": 0.004,
+      "200": 0.008
+    },
+    "axis_limits": {
+      "U_display_m_s": [
+        0.025,
+        0.525
+      ],
+      "force_N": [
+        -0.16,
+        4.4
+      ],
+      "residual_N": [
+        -0.6,
+        0.6
+      ]
+    },
+    "line_connections": false
+  },
+  "geometry_mapping": {
+    "0": {
+      "width_mm": 20,
+      "orientation_label": 0
+    },
+    "1": {
+      "width_mm": 20,
+      "orientation_label": 180
+    },
+    "2": {
+      "width_mm": 10,
+      "orientation_label": 0
+    },
+    "3": {
+      "width_mm": 10,
+      "orientation_label": 180
+    }
+  },
+  "geometry_mapping_provenance": "Unchanged mapping read from reviewed plot_method_differences.py; labels are not reinterpreted angles.",
+  "pdf_render_command": "/opt/homebrew/bin/pdftoppm -singlefile -scale-to 2000 -png /Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/pvc_comparison_20261012/revision_01/pvc_force_residual.pdf /Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/pvc_comparison_20261012/revision_01/pvc_force_residual_pdf_render",
+  "formulas": {
+    "per_seed_rmse_N": "sqrt(mean_i((prediction_i - F_exp_i)^2)); 4 held-out rows per configuration per seed",
+    "mean_rmse_N": "mean_s(per_seed_rmse_N); five seeds, NOT pooled-appearance RMSE",
+    "paired_rmse_gain_N": "RMSE_MATLAB_s - RMSE_Modular_s; positive favors Modular",
+    "mean_paired_gain_N": "mean_s(paired_rmse_gain_N)",
+    "gain_sample_sd_N": "sample SD of the five paired gains, ddof=1; NOT a confidence interval",
+    "relative_rmse_gain_pct": "100 * (mean_s(RMSE_MATLAB_s) - mean_s(RMSE_Modular_s)) / mean_s(RMSE_MATLAB_s)",
+    "separation_appearance_mean_N": "mean_(row,seed) abs(Modular_row,seed - MATLAB_row); 20 held-out appearances/configuration",
+    "separation_row_balanced_mean_N": "mean_unique_row(mean_eligible_seed(abs(Modular_row,seed - MATLAB_row))); equal weight for each distinct row; primary separation ranking",
+    "separation_of_row_mean_prediction_N": "mean_unique_row(abs(mean_eligible_seed(Modular_row,seed) - MATLAB_row)); secondary summary, may cancel across seeds",
+    "normalized_row_balanced_separation_pct": "100 * separation_row_balanced_mean_N / mean_unique_row(F_exp); scale diagnostic, NOT an accuracy metric",
+    "matched_U_comparison": "Use intersection of existing sampled U values in both configurations; equal weight per U, mean abs separation over eligible predictions at each U. No interpolation.",
+    "signed_residual_N": "prediction - F_exp",
+    "display_U": "true U + seed offset for Modular only; experiment and MATLAB retain true U"
+  },
+  "scope": "Conventional tests with all materials in training; saved Modular RBF predictions; transfer excluded.",
+  "protected_assets_unchanged": true,
+  "not_performed": [
+    "training",
+    "inference",
+    "model loading",
+    "MATLAB",
+    "source edits",
+    "angle changes",
+    "manuscript edits",
+    "production plot edits"
+  ]
+}

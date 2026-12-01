@@ -1,0 +1,207 @@
+{
+  "pdf": "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/build_publication_20261012/manuscript.pdf",
+  "pdf_sha256": "6baa16a19ca44403cd773b70a3bec22b74ebcd2572a0ba36b32d4c7e517e34c3",
+  "manuscript_sha256": "e62a8ca0aeb863d664abf3a3a85ce79f1928e66132548a1ced73f338a8752f69",
+  "pages": 14,
+  "build_exit_code": 0,
+  "latex_package_warnings": [],
+  "overfull_count": 0,
+  "underfull_hbox_count": 23,
+  "underfull_vbox_count": 5,
+  "unresolved_references": [],
+  "unresolved_citations": [],
+  "duplicate_labels": [],
+  "reference_count": 24,
+  "label_count": 61,
+  "citation_keys": 8,
+  "figure_numbers": {
+    "modular_architecture": "1",
+    "target_curves": "2",
+    "test_errors": "3",
+    "normal_six_groups": "4",
+    "architecture": "B.5"
+  },
+  "all_22_pdf_fonts_embedded": true,
+  "assets": {
+    "target_curves": {
+      "pdf": "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/publication_20261012/target_curves.pdf",
+      "pdf_size_mm": [
+        183.4620833333333,
+        130.0000222222222
+      ],
+      "png_pixels": [
+        4333,
+        3070
+      ],
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "embedded_fonts": true,
+      "raster_image_objects": 0
+    },
+    "test_errors": {
+      "pdf": "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/publication_20261012/test_errors.pdf",
+      "pdf_size_mm": [
+        183.4620833333333,
+        77.99987222222222
+      ],
+      "png_pixels": [
+        4333,
+        1842
+      ],
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "embedded_fonts": true,
+      "raster_image_objects": 0
+    },
+    "normal_six_groups": {
+      "pdf": "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/publication_20261012/normal_six_groups.pdf",
+      "pdf_size_mm": [
+        183.4620833333333,
+        97.99990277777778
+      ],
+      "png_pixels": [
+        4333,
+        2314
+      ],
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "embedded_fonts": true,
+      "raster_image_objects": 0
+    },
+    "modular_architecture": {
+      "pdf": "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/build_publication_20261012/diagrams/modular_architecture.pdf",
+      "pdf_size_mm": [
+        183.4620833333333,
+        88.7694722222222
+      ],
+      "png_pixels": [
+        4334,
+        2097
+      ],
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "embedded_fonts": true,
+      "raster_image_objects": 0
+    },
+    "historical_neural_architecture": {
+      "pdf": "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/build_publication_20261012/diagrams/historical_neural_architecture.pdf",
+      "pdf_size_mm": [
+        183.4620833333333,
+        60.269613888888884
+      ],
+      "png_pixels": [
+        4334,
+        1424
+      ],
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "embedded_fonts": true,
+      "raster_image_objects": 0
+    }
+  },
+  "visual_review": "14-page contact sheet and individual pages with dataset, all seven result tables, three numerical figures and both architecture diagrams inspected; no clipping or overlap; no terminal float-only page.",
+  "final_rebuild_pixels_unchanged": {
+    "page-01.png": true,
+    "page-14.png": true,
+    "page-02.png": true,
+    "page-03.png": true,
+    "page-07.png": true,
+    "page-13.png": true,
+    "page-12.png": true,
+    "page-06.png": true,
+    "page-10.png": true,
+    "page-04.png": true,
+    "page-05.png": true,
+    "page-11.png": true,
+    "page-08.png": true,
+    "page-09.png": true
+  },
+  "layout_bounds": "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/build_publication_20261012/review_final/layout_bounds.json",
+  "table_metric_checks": {
+    "absolute_tolerance": 2e-12,
+    "comparisons": {
+      "raw_metadata": {
+        "comparisons": 228,
+        "max_abs_difference": 0.0
+      },
+      "transfer_from_predictions": {
+        "comparisons": 15,
+        "max_abs_difference": 1.1102230246251565e-16
+      },
+      "normal_test_from_predictions": {
+        "comparisons": 120,
+        "max_abs_difference": 1.1102230246251565e-16
+      },
+      "normal_aggregate_from_per_seed": {
+        "comparisons": 48,
+        "max_abs_difference": 2.220446049250313e-16
+      },
+      "six_groups_from_predictions": {
+        "comparisons": 180,
+        "max_abs_difference": 1.1102230246251565e-16
+      },
+      "six_groups_aggregate_from_per_seed": {
+        "comparisons": 72,
+        "max_abs_difference": 2.220446049250313e-16
+      },
+      "ablation_from_predictions": {
+        "comparisons": 24,
+        "max_abs_difference": 1.3877787807814457e-17
+      },
+      "robust_from_predictions": {
+        "comparisons": 9,
+        "max_abs_difference": 1.1102230246251565e-16
+      }
+    },
+    "inputs_unchanged": true,
+    "training_verification_boundary": "Means/SDs independently recomputed from saved per-seed training metrics; no training pointwise predictions available."
+  },
+  "independent_training_50_digit": {
+    "comparisons": 48,
+    "max_absolute_difference": 1.1102230246251565e-16
+  },
+  "provenance": {
+    "baseline": "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/build_publication_20261012/original_file_hashes.json",
+    "tracked_files": 429,
+    "unchanged": 428,
+    "preexisting_generator_deviation": {
+      "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/scripts/plot_publication_figures.py": {
+        "recorded": "39f73f06d86baae7e68616a3bbf795ecd2c9e430be3060dfe008c2b752ea155f",
+        "current": "11b9f4fa73d57223cf6cc9eb1df2f736ef5529c30ed65228c4b36a078007c68b"
+      }
+    },
+    "experiment_data_predictions_selections_and_provenance_figures_unchanged": true,
+    "recorded_generator_snapshot": "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/build_publication_20261012/review_final/plot_publication_figures_recorded.py",
+    "recorded_generator_sha256": "39f73f06d86baae7e68616a3bbf795ecd2c9e430be3060dfe008c2b752ea155f",
+    "exact_pdf_png_reproduction": {
+      "target_curves": {
+        "pdf": true,
+        "png": true
+      },
+      "test_errors": {
+        "pdf": true,
+        "png": true
+      },
+      "normal_six_groups": {
+        "pdf": true,
+        "png": true
+      }
+    }
+  },
+  "remaining_issues": [
+    "28 cosmetic Underfull diagnostics (23 horizontal, 5 vertical); visually reviewed, no overflow.",
+    "Author, correspondence, contributions, funding, competing-interest, release and previous-paper bibliographic TODOs remain.",
+    "Production plotting script has a preexisting purple-palette/legend revision; use the hash-matched review snapshot to reproduce the approved green figure bundle.",
+    "Eight-anchor green contrast is 2.82:1; labeled legends, distinct markers/styles, and numerical companions retained."
+  ]
+}

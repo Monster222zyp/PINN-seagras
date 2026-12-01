@@ -1,0 +1,35 @@
+{
+  "selected_revision": "revision_01",
+  "status": "accepted_after_actual_image_inspection",
+  "inspection_method": "Read tool opened the actual PNG rasterized independently from the exported PDF by Poppler pdftoppm at 220 dpi.",
+  "inspected_image": "/Users/zyp/Documents/GitHub/PINN-seagras/A_Physics_Embedded_Neural_Surrogate_for_Drag_Prediction_of_Rigid__Flexible_Vegetation_in_Steady_Currents/figures/framework_20261012_restrained/revision_01/framework_pdf_render.png",
+  "inspected_image_sha256": "b479c0ba90ebf875abd5510606be582d2ed0193e8a87c7ea04e9c77d5b0b4ce3",
+  "pdf_sha256": "41bd66ce8cc8209991ada63fb958bae517b64be25f2a33b69214017a41fbf30d",
+  "canvas_mm": [183.462, 90.0],
+  "png_600dpi_pixels": [4333, 2125],
+  "minimum_base_text_pt": 8.5,
+  "minimum_math_character_pt": 8.05,
+  "minimum_text_contrast_ratio": 9.739769120526205,
+  "minimum_rule_contrast_ratio": 3.4522201871078138,
+  "minimum_connector_to_text_bbox_clearance_mm": 1.0715277777777672,
+  "pdf_fonts_embedded": 7,
+  "pdf_fonts_total": 7,
+  "pdf_raster_image_objects": 0,
+  "editable_svg_text_nodes": 31,
+  "svg_embedded_images": 0,
+  "visual_findings": [],
+  "observations": [
+    "Four aligned unboxed serif stages; thin rules and generous white space establish hierarchy.",
+    "No rounded cards, shadows, layered sheets, decorative icons, badges, or category colors.",
+    "Main inference arrows align with the physical inputs, decoded RBF responses, assembly equation, and corrected total-force equation.",
+    "Dashed fitting annotations terminate above the RBF and source-correction stages without touching labels.",
+    "The physical-input bypass has separate assembly and gain branches; the junction is explicit.",
+    "Optional calibration receives measured anchors through a dashed path and frozen predictions through a separate solid path.",
+    "Source-model freezing and two anchors per geometry are visible; explanatory details remain in the caption.",
+    "All formulas, hats, subscripts, arrowheads, and text are visible in the independent PDF rasterization."
+  ],
+  "limitations": [
+    "Include at native manuscript text width to preserve the documented font sizes.",
+    "Editing the SVG requires STIXGeneral and the corresponding STIX mathematical fonts."
+  ]
+}
